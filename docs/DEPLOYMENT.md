@@ -18,3 +18,7 @@ Rollback: stop dispatch and pause notifications, revert Vercel to last verified 
 ## Canonical source and consolidation checkpoint
 
 Canonical Git remote is https://github.com/raghavvxts/evolvyn.git. Preserve original commits and push without force; Vercel will eventually deploy from this repository, but no Vercel linkage or deployment exists yet. Six-system grouping and personal-memory proposals add no service or paid dependency. No Supabase migration beyond 0001/0002 exists. Provision/test a disposable project before enabling any memory, cross-system jobs or live notifications. Follow-on reconnaissance does not authorize bypassing the UI skill gate or moving the final security audit earlier.
+
+## Personal context setup
+
+Apply CLI-created 20261219203147_personal_memory.sql after 0001/0002 in a disposable project first. Keep app_private unexposed; confirm PostgREST grants/public invoker wrappers and Secure user sessions, preference RPC single-row representation, RLS, view invoker behavior and concurrent correction/erase/export locks. No additional environment variables or provider account is required for manual memory. Default collection/personalization is off; do not backfill users to enabled. Reset retains minimum epoch metadata; define backup retention/deletion policy before collecting real private history. Do not enable AI/imports/channel memory commands until their consent/epoch gates and deletion invalidation are implemented. Migration is locally embedded-tested only; no hosted project exists yet.

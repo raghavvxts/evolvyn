@@ -71,3 +71,7 @@ No schema or state migration was executed this checkpoint. Destructive rewrites 
 6. User-editable configuration, then explicit UI skill selection and visual implementation; final hardening/security audit and verified cloud deployment follow. Never activate paid usage silently.
 
 Next concrete implementation task: design/test the smallest memory + evidence + preferences backend migration/API slice, retaining existing auth/queue and the exact preferences in PRODUCT-SYSTEMS.md. Live project provisioning/region/domain/recipient/provider decisions are separate setup work; no current decision justifies discarding existing code.
+
+## Subsequent implementation checkpoint
+
+The manual evidence/personal-memory/preferences backend has since been implemented additively. See PERSONAL-MEMORY.md, MEMORY-API.md and the current HANDOFF.md for actual scope and checks. The Phase 0 inventory above describes its original e5047ce baseline; automated intelligence, live providers and UI remain pending.

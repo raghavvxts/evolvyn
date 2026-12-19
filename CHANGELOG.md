@@ -25,3 +25,11 @@
 - Preserved exact worldwide/unpaid career and seven-category shopping preferences.
 - Added mandatory personal development memory specification separating exposure/practice from evidenced capability, with consent/correction/export/deletion and proficiency-aware recommendations.
 - Recorded missing implementations and technical debt; no application code, database migration, UI or cloud activation changed in this checkpoint.
+
+## 2026-12-20 — Evidence, personal memory and preferences backend
+
+- Added validated owner APIs for preferences and manual records/evidence/skill claims, including inspection, correction, paginated consistent export, item deletion and complete erase.
+- Preserved worldwide/unpaid/zero-stipend and all shopping defaults; partial updates retain other fields, with explicit separate collection/personalization consent.
+- Added an additive CLI-created migration with five RLS tables, same-owner references, private transactional mutations/public invoker wrappers, version/epoch fencing and a freshness-aware invoker skill view.
+- Prevented reading/guided/assisted/disputed/expired evidence from establishing demonstrated skills; labeled current assessments as user-attested. Evidence edits/deletion invalidate dependent claims.
+- Added SQL/RLS lifecycle/schema tests and extended production HTTP authentication/CSRF smoke tests. All migration files now load in shared test fixtures. No UI, AI/importer job or new paid service.

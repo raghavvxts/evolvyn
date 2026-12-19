@@ -104,8 +104,23 @@ export function databaseError(error: {
   const code = error.message;
   if (code === "rate_limited") throw new HttpError(429, code);
   if (code === "job_not_found") throw new HttpError(404, code);
-  if (["module_disabled", "job_not_retryable"].includes(code))
+  if (
+    [
+      "module_disabled",
+      "job_not_retryable",
+      "version_conflict",
+      "profile_changed",
+      "memory_disabled",
+    ].includes(code)
+  )
     throw new HttpError(409, code);
-  if (error.code === "22023") throw new HttpError(400, "invalid_input");
+  if (error.code === "23505") throw new HttpError(409, "version_conflict");
+  if (error.code === "23503") throw new HttpError(400, "invalid_reference");
+  if (
+    ["22023", "22007", "22008", "22P02", "23514", "23502"].includes(
+      error.code ?? "",
+    )
+  )
+    throw new HttpError(400, "invalid_input");
   throw new HttpError(503, "database_unavailable");
 }

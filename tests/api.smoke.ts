@@ -97,6 +97,13 @@ test("production HTTP routes enforce auth, CSRF, worker secret and validation", 
     assert.equal((await health.json()).liveConnectivity, "not_checked");
     for (const path of [
       "/api/v1/session",
+      "/api/v1/preferences",
+      "/api/v1/memory",
+      "/api/v1/memory/records",
+      "/api/v1/memory/evidence",
+      "/api/v1/memory/skills",
+      "/api/v1/memory/export",
+      "/api/v1/memory/records/11111111-1111-4111-8111-111111111111",
       "/api/v1/modules",
       "/api/v1/jobs",
       "/api/v1/modules/briefing/history",
@@ -104,6 +111,27 @@ test("production HTTP routes enforce auth, CSRF, worker secret and validation", 
       const response = await fetch(`${base}${path}`);
       assert.equal(response.status, 401, path);
       assert.equal((await response.json()).error, "unauthorized");
+    }
+    for (const [path, method] of [
+      ["/api/v1/preferences", "PATCH"],
+      ["/api/v1/preferences", "DELETE"],
+      ["/api/v1/memory", "DELETE"],
+      ["/api/v1/memory/records/11111111-1111-4111-8111-111111111111", "PUT"],
+      [
+        "/api/v1/memory/evidence/11111111-1111-4111-8111-111111111111",
+        "DELETE",
+      ],
+    ] as const) {
+      const cross = await fetch(`${base}${path}`, {
+        method,
+        headers: { origin: "https://evil.example" },
+      });
+      assert.equal(cross.status, 403);
+      const noSession = await fetch(`${base}${path}`, {
+        method,
+        headers: { origin: "https://life.example" },
+      });
+      assert.equal(noSession.status, 401);
     }
     const config = await fetch(`${base}/api/v1/modules/briefing/config`, {
       method: "PUT",

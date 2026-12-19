@@ -31,3 +31,7 @@ Example config body (all fields parsed and defaulted by Zod before the SQL RPC):
 ```
 
 No client-supplied user IDs, next_run_at or raw database mutations. User-facing APIs carry the Supabase session and RLS; worker RPCs are inaccessible to ordinary users. Cookie auth/PKCE and deployment configuration: AUTH.md. Queue behavior: JOBS.md.
+
+## Personal context endpoints
+
+Evidence, personal memory, scoped user-attested skill claims and versioned preferences are implemented. See [MEMORY-API.md](MEMORY-API.md) for all inspect/PUT correction/export/DELETE routes, strict inputs, epoch/version conflict handling and consent/reset/erase semantics. These reuse the existing verified user client, Origin enforcement and no-store responses. Memory collection starts off; reading records never infer skills. All original module APIs remain unchanged.

@@ -1,6 +1,6 @@
 # Personal development memory
 
-Status: mandatory product requirement and proposed backend model. No memory tables, APIs, ingestion or recommendations are implemented in this checkpoint. This is distinct from AGENTS.md/HANDOFF.md (developer continuity) and chat history (conversation logs).
+Status: manual memory/evidence/skill-claim persistence, preferences, inspect/correct/export/delete controls and PostgreSQL RLS tests are implemented. No cloud database deployment, automated imports, recommendations or external skill verification yet. This is distinct from AGENTS.md/HANDOFF.md (developer continuity) and chat history (conversation logs).
 
 ## Purpose and ownership
 
@@ -16,14 +16,14 @@ Each proficiency claim identifies skill/scope, claimed versus evidenced level, a
 
 Do not model exposure→practice→mastery as an automatic progression. A copied tutorial, course completion, page view, AI-generated explanation or repository star cannot upgrade demonstrated proficiency. Evidence can support one narrow topic while leaving prerequisites unknown. Missing evidence means unknown, not incapable. Stale evidence prompts a focused optional reassessment, not automatic regression or repeated beginner lessons.
 
-## Minimum logical records (proposed, not DDL)
+## Logical records and implementation scope
 
 - Approved development records: learning outcomes, difficulties/misconceptions, explored technologies, project milestones/completions, pursued opportunities and future goals. Retain event time, observed/retrieved time, origin, approval and correction/retraction state.
 - Skill claims and assessment results: explicit scope/level/evidence, assessor/rubric, recency and uncertainty. Persist actual item results; do not invent assessment scores.
 - Shared evidence items and ownership-safe links to concrete domain records: artifact/source URL, source type, timestamps, supporting excerpt/reference, freshness, domain verification state, confidence and conflicting evidence. Validate URLs before any future fetch.
 - Versioned preferences and consent: collection/use settings, exclusions, goals, career/shopping preferences, revision/difficulty controls and notification rules.
 
-Before migration, inspect existing resources/events again and choose minimal relational tables/joins with real foreign keys. Avoid duplicating projects/opportunities as full memory copies: reference canonical records and retain only approved learning conclusions. Do not use a generic text entity_id to bypass same-owner FK constraints. No one-table-per-feature explosion and no universal JSON dump of private history.
+The first migration adds five small relations: personal_preferences, personal_evidence, personal_memory_records, personal_memory_evidence and personal_skill_claims. Composite owner foreign keys enforce link ownership; personal_skill_profile is an invoker-security view that checks current readiness on reads. Other domain project/application tables are still pending, so manual notes are not presented as canonical imported projects/applications. Future integrations must reference their canonical records rather than copy full histories. Avoid duplicating projects/opportunities as full memory copies: reference canonical records and retain only approved learning conclusions. Do not use a generic text entity_id to bypass same-owner FK constraints. No one-table-per-feature explosion and no universal JSON dump of private history.
 
 ## User control and privacy
 
@@ -44,3 +44,23 @@ Use deterministic prerequisite and evidence checks before optional AI ranking. A
 Build approved manual development records, versioned preferences and evidence-backed skill claims with API validation/RLS; then inspect/export/correct/delete/revoke and deterministic next-step selection. Add assessment/revision scheduling via the existing queue only after those records and consent rules work. No chatbot or generic curriculum generator is required for the first slice.
 
 Required tests: reading cannot promote proficiency; assisted work stays labeled; unsupported/expired/conflicting evidence stays qualified; demonstrated basics avoid repeated intro lessons; unknown prerequisites stay unknown; corrections/deletions invalidate projections; revoked memory is not resurrected by job retry; references/exports reject cross-tenant access; recommendations cite evidence and distinguish measured results from AI opinions. Real GitHub evidence validation and cloud AI/provider tests are separate later integrations.
+
+## Implemented controls and guarantees
+
+Routes are documented in MEMORY-API.md. New collection is off by default; authenticated users explicitly enable it in versioned preferences. Personalization is separately opt-in and is automatically disabled on collection revocation; no personalization engine exists yet. Retained records remain inspectable, correctable, exportable and deletable while collection is off. New records require collection consent and every write requires approved:true.
+
+Evidence has reading/guided_practice/independent_work/assessment/project_artifact kind; none/guided/ai_assisted assistance; active/disputed/retracted state; scope, source URL, observation/expiry and a fixed user_reported verification label. URLs are normalized HTTPS without credentials and are never fetched by this slice. Scope/skill must match exactly; no semantic expansion or automatic skills are derived from a reading record.
+
+A demonstrated claim requires independent active evidence (not reading or guided practice), assistance:none, matching skill/scope, a passed user assessment with rubric/version, assessment time and a future review date. Current/future or expired evidence cannot support promotion. Claims remain assessor:user, not independently certified. Confidence is a user-supplied qualitative judgment, not an objective probability. Self-report is always separate. The profile view reports demonstrated_by_user, self_reported or needs_reassessment as evidence/review dates age; it does not erase historical proficiency or recommend beginner lessons automatically.
+
+Correction replaces the current item under expectedVersion; old private bodies are not retained. Updating evidence removes all linked skill claims (even if only notes changed) so a corrected artifact cannot silently support an old assessment. Evidence deletion cascades skill claims and record links; deleting a memory record removes its links but preserves reusable evidence. Standalone authored notes are not automatically rewritten when evidence is removed; delete those notes or use the complete erase control when desired.
+
+All mutations require expectedEpoch in addition to record version, except preference updates which use expectedVersion and advance the epoch themselves. Writes lock one owner profile; every correction, deletion, preference/consent change or memory write advances the epoch. Old request/job payloads fail after deletion/revocation, including after consent is re-enabled. The existing service-role dispatcher has neither grants nor an ingestion function to write this memory; no automatic import job is registered. Future ingestion must explicitly add current-consent/epoch checks, never bypass these controls through admin table writes.
+
+DELETE /memory atomically erases the owner's records, evidence, claims and links, disables both memory settings and preserves career/shopping choices. DELETE /preferences resets career/shopping to supplied defaults and revokes consent; it deliberately does not erase retained memory. Minimal user/version/epoch/time control metadata persists to prevent replay. Audit records contain action and record IDs only, never old text, URLs or assessment content. There are no cached profiles, embeddings or recommendation jobs to purge yet. Production backup retention remains a provider/setup responsibility; deleting live rows cannot erase copies a user already exported or provider backups.
+
+Export is a bounded JSON page per collection, including preferences, not an unbounded one-request archive. Carry the first page's epoch across all pages/collections; a changed profile returns 409 and requires restart. The page transaction uses the same owner lock as mutations. There is no file written to local disk or cloud object storage. Local tests are in-memory fixtures only.
+
+Executed SQL/RLS tests cover reading/assistance/dispute/expiry/scope guards, user-attested assessment, stale readiness, correction and cascade invalidation, consent/replay fencing, complete erase isolation, coherent pagination, per-table/view RLS and function grants. Schema tests cover defaults, input validation, safe URLs and required approval. HTTP smoke tests verify new-route authentication and Origin enforcement. Live Supabase, hosted concurrent sessions, backup deletion, imported evidence and recommendation behavior remain unverified/unimplemented as applicable.
+
+Export evaluatedAt is the database transaction time for that page. Epoch consistency protects stored facts; time-based skill readiness is evaluated per page and can age without a content mutation. Demonstration additionally requires descriptive evidence notes (at least 10 non-padding characters); project_artifact evidence needs its source URL. These are user-supplied artifacts/assessments, not external certification.

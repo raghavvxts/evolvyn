@@ -2,18 +2,18 @@
 
 Status: proposed shared boundaries. Existing code remains the modular monolith; a description/interface is not an operational engine. Implement vertical slices rather than ten empty service directories.
 
-| Service                | Current implementation              | Proposed responsibility                                                                           |
-| ---------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Discovery              | None                                | Normalized source records, incremental cursors, attribution, timestamps, dedupe and source limits |
-| Integration registry   | Minimal fetch interface             | Provider metadata, capabilities, auth/scopes/secret references, quotas, health and setup state    |
-| Cloud AI orchestration | AIProvider/request/result interface | Task/module routing, fallback, schemas, deadlines, metering, reservations and no paid surprise    |
-| Personal Context       | None                                | Approved profile/preferences, development memory, exclusions, consent and retrieval               |
-| Scoring/ranking        | None                                | Domain-specific versioned scoring profiles, evidence and explanations; subjective labels          |
-| Evidence/verification  | None                                | Shared provenance/freshness/conflicts, domain-specific statuses, ownership-safe evidence links    |
-| Workflow               | None                                | Validated transitions, approval requirements and audit, reusing jobs for async work               |
-| Notifications          | Interface + event/delivery tables   | One website alert and independently tracked Telegram/email policy/delivery/digests                |
-| Scheduler/jobs         | Implemented, locally tested         | Recurring/manual triggers, snapshots, leases, retries, idempotency, history and dead letters      |
-| Analytics/reports      | None                                | Reports from stored facts/assessment outcomes/execution history, explicit coverage/unknowns       |
+| Service                | Current implementation                                    | Proposed responsibility                                                                           |
+| ---------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Discovery              | None                                                      | Normalized source records, incremental cursors, attribution, timestamps, dedupe and source limits |
+| Integration registry   | Minimal fetch interface                                   | Provider metadata, capabilities, auth/scopes/secret references, quotas, health and setup state    |
+| Cloud AI orchestration | AIProvider/request/result interface                       | Task/module routing, fallback, schemas, deadlines, metering, reservations and no paid surprise    |
+| Personal Context       | Manual approved memory/preferences APIs + RLS             | Approved profile/preferences, development memory, exclusions, consent and retrieval               |
+| Scoring/ranking        | None                                                      | Domain-specific versioned scoring profiles, evidence and explanations; subjective labels          |
+| Evidence/verification  | Manual provenance/skill evidence + scope/freshness guards | Shared provenance/freshness/conflicts, domain-specific statuses, ownership-safe evidence links    |
+| Workflow               | None                                                      | Validated transitions, approval requirements and audit, reusing jobs for async work               |
+| Notifications          | Interface + event/delivery tables                         | One website alert and independently tracked Telegram/email policy/delivery/digests                |
+| Scheduler/jobs         | Implemented, locally tested                               | Recurring/manual triggers, snapshots, leases, retries, idempotency, history and dead letters      |
+| Analytics/reports      | None                                                      | Reports from stored facts/assessment outcomes/execution history, explicit coverage/unknowns       |
 
 Discovery has no arbitrary web-fetch entitlement. Each adapter verifies terms/API availability, authentication and quotas before activation. Integration health must distinguish registered, not-configured, disabled, degraded and operational. Store credentials in managed secrets; metadata/health must never expose tokens. Shared GitHub service handles both public discovery and authorized owned repositories under distinct scopes.
 
@@ -45,3 +45,7 @@ notification_events remains the user-facing notification center, with existing p
 Begin with evidence/context and deterministic policy tests. Then implement one leased result→domain event→single alert transaction and consumer receipt, using current jobs; add a single manual-assessment→memory→recommendation flow. Verify ownership at each boundary, invalid payload rejection, retry idempotency, lost-lease rollback, disabled consumers, consent revocation, bounded fan-out and notification aggregation. Do not wire every example or scrape every source simultaneously.
 
 Analytics reads canonical records and approved outcomes, not generated praise or browsing counts. Account for missing data, distinguish learning activity from capability and potential from realized savings. Recommendations/reports must remain available in factual form during AI/provider outages.
+
+## Current implementation update
+
+Personal Context now implements manual approved records, owner preference controls, evidence-backed user skill claims, correction/export/delete and consent/epoch fencing. A shared evidence schema/relation supports this slice only; generic discovery/source verification is not implemented. Current skill-profile readiness is deterministic evidence freshness, not an AI ranking or recommendation engine. Profile deletion invalidates live claims/links; no caches/import jobs exist. Ten-service target table above remains an architectural inventory; these two manual foundations are the first delivered vertical slice.

@@ -38,7 +38,7 @@ User-supplied initial preferences must be retained exactly:
 }
 ```
 
-Zero is a valid minimum. Never filter away unpaid opportunities by imposing a stipend floor. Routine matches go to daily digest; urgent deadlines and exceptionally relevant matches may notify immediately under user rules. These are recorded requirements; no preference seed or match engine has been implemented.
+Zero is a valid minimum. Never filter away unpaid opportunities by imposing a stipend floor. Routine matches go to daily digest; urgent deadlines and exceptionally relevant matches may notify immediately under user rules. The manual preferences backend now persists these defaults and user updates; no match engine or opportunities integration exists yet.
 
 ## Innovation & Technology Intelligence
 
