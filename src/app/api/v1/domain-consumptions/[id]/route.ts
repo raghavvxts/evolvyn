@@ -1,0 +1,35 @@
+import { z } from "zod";
+import { requireUser } from "../../../../../server/session";
+import {
+  databaseError,
+  endpoint,
+  HttpError,
+  json,
+} from "../../../../../server/http";
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ id: string }> },
+) {
+  const params = await context.params;
+  return endpoint(async (request) => {
+    const { client, user } = await requireUser(request);
+    const id = z.uuid().parse(params.id);
+    const row = await client
+      .from("domain_event_consumptions")
+      .select("*")
+      .eq("user_id", user.id)
+      .eq("id", id)
+      .maybeSingle();
+    if (row.error) databaseError(row.error);
+    if (!row.data) throw new HttpError(404, "outbox_not_found");
+    const attempts = await client
+      .from("domain_event_attempts")
+      .select("*")
+      .eq("user_id", user.id)
+      .eq("consumption_id", id)
+      .order("attempt", { ascending: false })
+      .limit(20);
+    if (attempts.error) databaseError(attempts.error);
+    return json({ item: row.data, attempts: attempts.data });
+  })(request);
+}

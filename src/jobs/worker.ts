@@ -1,3 +1,8 @@
+import {
+  executionEffectsSchema,
+  type DomainEventInput,
+  type ResultData,
+} from "../core/events";
 import { moduleRegistry } from "../modules/registry";
 import type {
   ExecutionContext,
@@ -17,6 +22,8 @@ export type Completion = {
     "succeeded" | "failed" | "timed_out" | "setup_required" | "cancelled";
   summary: string | null;
   errorCode: string | null;
+  data?: ResultData;
+  events?: DomainEventInput[];
 };
 export interface JobStore {
   claim(): Promise<ClaimedJob | null>;
@@ -86,7 +93,17 @@ export async function processNextJob(
           }, timeoutMs);
         }),
       ]);
+      const effects = executionEffectsSchema.parse({
+        data: result.data ?? {},
+        events: result.events ?? [],
+      });
+      if (
+        result.status !== "succeeded" &&
+        (Object.keys(effects.data).length || effects.events.length)
+      )
+        throw new Error("Invalid unsuccessful effects");
       completion = {
+        ...(result.status === "succeeded" ? effects : {}),
         outcome: result.status === "disabled" ? "cancelled" : result.status,
         summary: result.summary.slice(0, 2000),
         errorCode:

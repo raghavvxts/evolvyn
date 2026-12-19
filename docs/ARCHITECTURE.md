@@ -14,7 +14,7 @@ Supabase Cron is the proposed frequent cloud clock. The SQL scheduler atomically
 
 Worker claims use FOR UPDATE SKIP LOCKED, priority and due time, increment attempts and assign expiring leases with unique tokens. Completion must match lease token; stale workers cannot commit results. Bounded handlers use AbortSignal, deadlines and concurrency limits. Reapers reclaim expired leases; exponential backoff includes jitter; provider-specific Retry-After handling remains pending. Attempts exhausted become dead letters. Authorized manual retry creates a new attempt linked to the original job, retaining history and dedupe identity.
 
-Next integration milestone must persist execution artifacts and notification event/outbox in one lease-fenced transaction; the current worker only records job/attempt completion. Target notification flow (not implemented): independent channel deliveries apply preferences, quiet hours and digest policy. Provider acceptance is distinct from delivered status. Authenticated, deduplicated webhook updates queue longer work, and acknowledgements update shared alert rows for both interfaces.
+The worker now commits bounded module results, typed domain events and pending consumer receipts atomically under the job lease. A consumer transaction atomically creates alert/source links/channel outbox rows and its completed receipt. Target notification flow (not implemented): independent channel deliveries apply preferences, quiet hours and digest policy. Provider acceptance is distinct from delivered status. Authenticated, deduplicated webhook updates queue longer work, and acknowledgements update shared alert rows for both interfaces.
 
 ## Planned storage
 
@@ -35,3 +35,7 @@ Personal development memory belongs to shared Personal Context, with Growth inte
 ## Implemented personal context slice
 
 Manual personal context now has strict domain schemas, canonical preference defaults, owner memory/evidence/skill APIs and private transactional SQL mutations. See PERSONAL-MEMORY.md and MEMORY-API.md. The five new relations reuse Supabase identity/RLS, audit and rate limiting; original modules/jobs are untouched. Owner epochs fence stale writes/deletion/revocation and coherent export. There are no new local/cloud workers, cache/vector services or paid dependencies. The existing dispatcher cannot write memory; recommendation/domain-event/channel consumers remain pending.
+
+## Implemented event/outbox coordination
+
+See EVENTS-OUTBOX.md for transaction boundaries, explicit finding/consumer contracts, dedupe keys, leases/retry/recovery, current APIs and limits. The existing cloud dispatcher now prepares all queues and rotates module, event and channel stages within its deadline. No new scheduler/service or live provider binding. The private completion helper also backs legacy finish_job, preventing an unfenced success path. Current operational events do not ingest or copy personal memory; consent/epoch/deletion integration remains mandatory before adding those event types.

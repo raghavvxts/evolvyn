@@ -115,3 +115,25 @@ test("callback without initiating PKCE verifier cannot establish a session", asy
   assert.equal(requests, 0);
   await assert.rejects(verifyUser(client.auth), { status: 401 });
 });
+
+test("PostgREST read errors fail once rather than sleeping through a serverless budget", async () => {
+  let calls = 0;
+  const client = createCookieClient(
+    "https://project.supabase.co",
+    "publishable",
+    { getAll: () => [], setAll: () => {} },
+    async () => {
+      calls++;
+      return Response.json(
+        { message: "temporarily unavailable" },
+        { status: 503, headers: { "Retry-After": "3600" } },
+      );
+    },
+  );
+  const response = await client
+    .from("module_configs")
+    .select("enabled")
+    .abortSignal(AbortSignal.timeout(100));
+  assert.equal(response.status, 503);
+  assert.equal(calls, 1);
+});

@@ -1,0 +1,156 @@
+import { z } from "zod";
+import type {
+  NotificationMessage,
+  NotificationProvider,
+} from "../core/services";
+export interface ConsumptionLease {
+  id: string;
+  lease_token: string;
+}
+export interface DomainEventStore {
+  claim(): Promise<ConsumptionLease | null>;
+  finish(
+    row: ConsumptionLease,
+    success: boolean,
+    errorCode?: string,
+  ): Promise<boolean>;
+}
+export async function processNextDomainEvent(
+  store: DomainEventStore,
+): Promise<"idle" | "completed" | "lease_lost"> {
+  const row = await store.claim();
+  if (!row) return "idle";
+  let finished: boolean;
+  try {
+    finished = await store.finish(row, true);
+  } catch {
+    finished = await store.finish(row, false, "consumer_failed");
+  }
+  return finished ? "completed" : "lease_lost";
+}
+export interface DeliveryLease extends ConsumptionLease {
+  user_id: string;
+  event_id: string;
+  module_id: string;
+  channel: "telegram" | "email";
+  idempotency_key: string;
+  title: string;
+  body: string;
+  severity: NotificationMessage["severity"];
+}
+export interface DeliveryCompletion {
+  outcome: "accepted" | "delivered" | "failed" | "blocked" | "suppressed";
+  providerId: string | null;
+  errorCode: string | null;
+  retryable: boolean;
+  retryAfterSeconds: number;
+}
+export interface NotificationOutboxStore {
+  claim(): Promise<DeliveryLease | null>;
+  authorize(row: DeliveryLease): Promise<boolean>;
+  finish(row: DeliveryLease, completion: DeliveryCompletion): Promise<boolean>;
+}
+export class NotificationDeliveryError extends Error {
+  constructor(
+    public retryable: boolean,
+    public retryAfterSeconds = 0,
+  ) {
+    super("Notification provider unavailable");
+  }
+}
+const receiptSchema = z.object({
+  status: z.enum(["accepted", "delivered"]),
+  providerId: z.string().trim().min(1).max(512),
+});
+export async function processNextNotification(
+  store: NotificationOutboxStore,
+  providers: ReadonlyMap<
+    "telegram" | "email",
+    NotificationProvider
+  > = new Map(),
+  timeoutMs = 5000,
+): Promise<"idle" | "completed" | "lease_lost"> {
+  const row = await store.claim();
+  if (!row) return "idle";
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let completion: DeliveryCompletion;
+  try {
+    const provider = providers.get(row.channel);
+    if (!provider)
+      completion = {
+        outcome: "blocked",
+        providerId: null,
+        errorCode: "provider_not_configured",
+        retryable: false,
+        retryAfterSeconds: 0,
+      };
+    else if (provider.getCapabilities().channel !== row.channel)
+      completion = {
+        outcome: "blocked",
+        providerId: null,
+        errorCode: "provider_channel_mismatch",
+        retryable: false,
+        retryAfterSeconds: 0,
+      };
+    else if (!(await store.authorize(row)))
+      completion = {
+        outcome: "suppressed",
+        providerId: null,
+        errorCode: "notification_disabled",
+        retryable: false,
+        retryAfterSeconds: 0,
+      };
+    else {
+      const receipt = receiptSchema.parse(
+        await Promise.race([
+          provider.send(
+            {
+              eventId: row.event_id,
+              userId: row.user_id,
+              moduleId: row.module_id,
+              severity: row.severity,
+              title: row.title,
+              text: row.body,
+            },
+            row.idempotency_key,
+            controller.signal,
+          ),
+          new Promise<never>((_, reject) => {
+            timer = setTimeout(() => {
+              controller.abort();
+              reject(new Error("timeout"));
+            }, timeoutMs);
+          }),
+        ]),
+      );
+      completion = {
+        outcome: receipt.status,
+        providerId: receipt.providerId,
+        errorCode: null,
+        retryable: false,
+        retryAfterSeconds: 0,
+      };
+    }
+  } catch (error) {
+    const retryAfter =
+      error instanceof NotificationDeliveryError &&
+      Number.isFinite(error.retryAfterSeconds)
+        ? Math.min(86400, Math.max(0, Math.ceil(error.retryAfterSeconds)))
+        : 0;
+    completion = {
+      outcome: "failed",
+      providerId: null,
+      errorCode: controller.signal.aborted
+        ? "delivery_timeout"
+        : "provider_error",
+      retryable:
+        error instanceof NotificationDeliveryError ? error.retryable : true,
+      retryAfterSeconds: retryAfter,
+    };
+  } finally {
+    if (timer) clearTimeout(timer);
+    controller.abort();
+  }
+  return (await store.finish(row, completion)) ? "completed" : "lease_lost";
+}

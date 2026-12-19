@@ -33,3 +33,11 @@
 - Added an additive CLI-created migration with five RLS tables, same-owner references, private transactional mutations/public invoker wrappers, version/epoch fencing and a freshness-aware invoker skill view.
 - Prevented reading/guided/assisted/disputed/expired evidence from establishing demonstrated skills; labeled current assessments as user-attested. Evidence edits/deletion invalidate dependent claims.
 - Added SQL/RLS lifecycle/schema tests and extended production HTTP authentication/CSRF smoke tests. All migration files now load in shared test fixtures. No UI, AI/importer job or new paid service.
+
+## 2026-12-20 — Lease-fenced events and transactional outbox
+
+- Added atomic result/event/consumer receipt completion, typed bounded findings, stable replay dedupe and final-write lease fencing; legacy completion uses the same path.
+- Added a durable notification-center consumer that atomically consolidates alert/source links and independent channel outbox rows under its lease.
+- Added channel-source policy isolation, retries/Retry-After, partial success, dead letters, expiry recovery, attempt history and owner retry/inspect APIs.
+- Integrated rotating deadline-aware stages into the existing cloud dispatcher; real provider/source maps remain empty and missing setup blocks explicitly.
+- Added SQL rollback/retry/deduplication/RLS tests, worker tests and expanded HTTP auth/CSRF smoke checks; no UI, credentials, paid service or cloud activation.

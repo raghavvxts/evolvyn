@@ -97,6 +97,15 @@ test("production HTTP routes enforce auth, CSRF, worker secret and validation", 
     assert.equal((await health.json()).liveConnectivity, "not_checked");
     for (const path of [
       "/api/v1/session",
+      "/api/v1/domain-events",
+      "/api/v1/module-results",
+      "/api/v1/notifications",
+      "/api/v1/notifications/11111111-1111-4111-8111-111111111111",
+      "/api/v1/notifications/11111111-1111-4111-8111-111111111111/sources",
+      "/api/v1/domain-events/11111111-1111-4111-8111-111111111111",
+      "/api/v1/domain-events/11111111-1111-4111-8111-111111111111/consumers",
+      "/api/v1/domain-consumptions/11111111-1111-4111-8111-111111111111",
+      "/api/v1/notification-deliveries/11111111-1111-4111-8111-111111111111",
       "/api/v1/preferences",
       "/api/v1/memory",
       "/api/v1/memory/records",
@@ -114,6 +123,14 @@ test("production HTTP routes enforce auth, CSRF, worker secret and validation", 
     }
     for (const [path, method] of [
       ["/api/v1/preferences", "PATCH"],
+      [
+        "/api/v1/domain-consumptions/11111111-1111-4111-8111-111111111111/retry",
+        "POST",
+      ],
+      [
+        "/api/v1/notification-deliveries/11111111-1111-4111-8111-111111111111/retry",
+        "POST",
+      ],
       ["/api/v1/preferences", "DELETE"],
       ["/api/v1/memory", "DELETE"],
       ["/api/v1/memory/records/11111111-1111-4111-8111-111111111111", "PUT"],

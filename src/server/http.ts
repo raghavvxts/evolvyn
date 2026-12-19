@@ -103,7 +103,8 @@ export function databaseError(error: {
 }): never {
   const code = error.message;
   if (code === "rate_limited") throw new HttpError(429, code);
-  if (code === "job_not_found") throw new HttpError(404, code);
+  if (["job_not_found", "outbox_not_found"].includes(code))
+    throw new HttpError(404, code);
   if (
     [
       "module_disabled",
@@ -111,6 +112,8 @@ export function databaseError(error: {
       "version_conflict",
       "profile_changed",
       "memory_disabled",
+      "outbox_not_retryable",
+      "effect_conflict",
     ].includes(code)
   )
     throw new HttpError(409, code);

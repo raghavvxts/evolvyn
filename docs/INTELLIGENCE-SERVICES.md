@@ -49,3 +49,7 @@ Analytics reads canonical records and approved outcomes, not generated praise or
 ## Current implementation update
 
 Personal Context now implements manual approved records, owner preference controls, evidence-backed user skill claims, correction/export/delete and consent/epoch fencing. A shared evidence schema/relation supports this slice only; generic discovery/source verification is not implemented. Current skill-profile readiness is deterministic evidence freshness, not an AI ranking or recommendation engine. Profile deletion invalidates live claims/links; no caches/import jobs exist. Ten-service target table above remains an architectural inventory; these two manual foundations are the first delivered vertical slice.
+
+## Event/outbox implementation update
+
+Operational finding/v1 -> notification-center/v1 now has real lease-fenced producer and consumer transactions, durable retries, owner history and channel outbox. Source-scoped delivery prevents cross-module channel leakage; state machine/RLS tests execute actual SQL. This implements one explicit consumer, not the generic cross-system learning/application/remediation examples above. Events are data, never arbitrary actions. No memory-derived event lifecycle, real source/provider adapters, global digests or external side effects are activated. See EVENTS-OUTBOX.md.

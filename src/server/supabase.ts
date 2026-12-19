@@ -2,7 +2,11 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { getEnvironment } from "./env";
-import { boundedFetch, createCookieClient } from "./cookie-client";
+import {
+  boundedFetch,
+  createCookieClient,
+  postgrestOptions,
+} from "./cookie-client";
 export async function createUserClient() {
   const env = getEnvironment();
   const jar = await cookies();
@@ -17,6 +21,7 @@ export async function createUserClient() {
 export function createAdminClient() {
   const env = getEnvironment();
   return createClient(env.SUPABASE_URL, env.SUPABASE_SECRET_KEY, {
+    db: postgrestOptions,
     auth: {
       persistSession: false,
       autoRefreshToken: false,

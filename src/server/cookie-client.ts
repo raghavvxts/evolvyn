@@ -1,4 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
+// Durable jobs own retries; SDK read retries must not exceed request/lease budgets.
+export const postgrestOptions = { timeout: 5000, retry: false } as const;
 export interface SessionCookieAdapter {
   getAll(): { name: string; value: string }[];
   setAll(
@@ -22,6 +24,7 @@ export function createCookieClient(
   fetcher: typeof fetch = fetch,
 ) {
   return createServerClient(url, publishableKey, {
+    db: postgrestOptions,
     global: { fetch: boundedFetch(fetcher) },
     cookieOptions: { httpOnly: true, secure: true, sameSite: "lax", path: "/" },
     cookies,

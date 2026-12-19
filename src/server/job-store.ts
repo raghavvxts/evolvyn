@@ -32,12 +32,14 @@ export class SupabaseJobStore implements JobStore {
     return data?.enabled === true;
   }
   async complete(job: ClaimedJob, completion: Completion): Promise<boolean> {
-    const { data, error } = await this.client.rpc("finish_job", {
+    const { data, error } = await this.client.rpc("complete_job", {
       p_job_id: job.id,
       p_lease_token: job.lease_token,
       p_outcome: completion.outcome,
       p_summary: completion.summary,
       p_error_code: completion.errorCode,
+      p_data: completion.data ?? {},
+      p_events: completion.events ?? [],
     });
     if (error) databaseError(error);
     return z.boolean().parse(data);

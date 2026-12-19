@@ -35,3 +35,7 @@ No client-supplied user IDs, next_run_at or raw database mutations. User-facing 
 ## Personal context endpoints
 
 Evidence, personal memory, scoped user-attested skill claims and versioned preferences are implemented. See [MEMORY-API.md](MEMORY-API.md) for all inspect/PUT correction/export/DELETE routes, strict inputs, epoch/version conflict handling and consent/reset/erase semantics. These reuse the existing verified user client, Origin enforcement and no-store responses. Memory collection starts off; reading records never infer skills. All original module APIs remain unchanged.
+
+## Results, domain events and notifications
+
+Implemented owner-only paginated result/event/notification lists, event and consumer details, alert/source/delivery history and manual retry of dead consumers or failed/blocked channels. All reads verify session/RLS; retry POSTs enforce Origin and ownership. No public publish/send/complete endpoint. See EVENTS-OUTBOX.md for exact paths, cursor conventions, caps and states. These are backend APIs, not a designed notification-center UI. Internal dispatch response now reports {prepared,stages}.

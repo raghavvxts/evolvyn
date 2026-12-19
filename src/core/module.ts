@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { DomainEventInput, ResultData } from "./events";
 export const moduleConfigSchema = z
   .object({
     enabled: z.boolean().default(false),
@@ -24,6 +25,8 @@ export type ModuleConfig = z.infer<typeof moduleConfigSchema>;
 export type ExecutionResult = {
   status: "succeeded" | "disabled" | "setup_required";
   summary: string;
+  data?: ResultData;
+  events?: DomainEventInput[];
 };
 export interface ExecutionContext {
   userId: string;

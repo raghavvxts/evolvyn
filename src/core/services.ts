@@ -11,7 +11,8 @@ export interface NotificationMessage {
 }
 export interface Delivery {
   id: string;
-  status: "pending" | "sent" | "failed" | "blocked";
+  status:
+    "pending" | "accepted" | "delivered" | "failed" | "blocked" | "suppressed";
   providerId?: string;
 }
 export interface NotificationProvider {

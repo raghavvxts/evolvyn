@@ -1,3 +1,12 @@
+import {
+  SupabaseDomainEventStore,
+  SupabaseNotificationOutboxStore,
+} from "../../../../server/outbox-store";
+import {
+  processNextDomainEvent,
+  processNextNotification,
+} from "../../../../notifications/worker";
+import { dispatchStages } from "../../../../jobs/dispatch";
 import { createAdminClient } from "../../../../server/supabase";
 import { getEnvironment } from "../../../../server/env";
 import {
@@ -12,26 +21,30 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 export const POST = endpoint(async (request) => {
   requireCronSecret(request, getEnvironment().CRON_SECRET);
-  const deadline = Date.now() + 45_000;
+  const deadline = Date.now() + 45000;
   const admin = createAdminClient();
-  const reaped = await admin.rpc("reap_expired_jobs", { p_limit: 50 });
-  if (reaped.error) databaseError(reaped.error);
-  const scheduled = await admin.rpc("enqueue_due_jobs", { p_limit: 50 });
-  if (scheduled.error) databaseError(scheduled.error);
-  const store = new SupabaseJobStore(admin);
-  let completed = 0;
-  let lostLeases = 0;
-  // Leave 23 seconds for claim + config read + handler + completion (5+5+8+5).
-  for (let count = 0; count < 3 && Date.now() < deadline - 23_000; count++) {
-    const outcome = await processNextJob(store);
-    if (outcome === "idle") break;
-    if (outcome === "completed") completed++;
-    else lostLeases++;
-  }
-  return json({
-    reaped: reaped.data,
-    scheduled: scheduled.data,
-    completed,
-    lostLeases,
+  const { data: prepared, error } = await admin.rpc("prepare_dispatch", {
+    p_limit: 25,
   });
+  if (error) databaseError(error);
+  const jobs = new SupabaseJobStore(admin);
+  const events = new SupabaseDomainEventStore(admin);
+  const deliveries = new SupabaseNotificationOutboxStore(admin);
+  const stages = await dispatchStages(
+    [
+      { name: "jobs", budgetMs: 23000, run: () => processNextJob(jobs) },
+      {
+        name: "events",
+        budgetMs: 15000,
+        run: () => processNextDomainEvent(events),
+      },
+      {
+        name: "deliveries",
+        budgetMs: 20000,
+        run: () => processNextNotification(deliveries),
+      },
+    ],
+    deadline,
+  );
+  return json({ prepared, stages });
 });

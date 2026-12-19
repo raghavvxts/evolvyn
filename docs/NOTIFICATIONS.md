@@ -2,7 +2,7 @@
 
 ## Status and contracts
 
-Telegram and email are core channels. `NotificationProvider` defines send, validateConfig, getDeliveryStatus, retry and getCapabilities. Channel contracts exist; neither channel is configured or tested live. Shared auth, job scheduling/retry/history infrastructure is now implemented. Delivery policy/outbox/linking/adapters remain pending.
+Telegram and email are core channels. `NotificationProvider` defines send, validateConfig, getDeliveryStatus, retry and getCapabilities. Transactional event-to-alert/channel outbox, leases, dedupe, retry history and owner inspection/retry APIs are implemented; neither channel adapter is configured or tested live. Current policy covers module enablement and per-channel toggles. Global preferences, destinations, quiet hours/digests, linking and real adapters remain pending.
 
 ## Delivery design
 
@@ -27,3 +27,7 @@ Link/unlink, invalid/expired/used codes, webhook auth and duplicate updates, all
 ## Cross-system coordination (planned)
 
 Use one correlation/aggregation key per connected workflow so discovery, skill-gap advice and a deadline appear as one concise alert/digest rather than separate module messages. General domain events/consumer receipts are separate from user-facing notification_events; website, Telegram and email share the resulting alert identity. Routine career matches use a daily digest; urgent deadlines/exceptional relevance follow explicit immediate rules. Learning summaries and weekly growth reports must distinguish activity from demonstrated progress and respect memory consent. Align interface sent/SQL accepted/delivered/suppressed states before implementing providers. No aggregation, growth reports, bot commands or email deliveries are currently operational.
+
+## Implemented outbox slice
+
+See EVENTS-OUTBOX.md. Domain events have separate durable consumer receipts; successful consumption and alert/outbox creation share one transaction and lease fence. One owner/correlation alert links sources; per-channel uniqueness and stable provider idempotency keys survive automatic/manual retry. A channel message uses only its authorizing source's content. Current module policy is checked during materialization, claim and before sending; in-flight sends cannot be recalled. New delivery states distinguish accepted/delivered, blocked setup, failed retry exhaustion and suppressed policy. Legacy uncertain sends are blocked for reconciliation. Default provider map is empty; no fake delivery. These guarantees do not implement global quiet hours, verified recipients, digests, signed provider webhooks or exactly-once external sends.
