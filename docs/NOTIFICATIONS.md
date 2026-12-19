@@ -2,7 +2,7 @@
 
 ## Status and contracts
 
-Telegram and email are core channels. `NotificationProvider` defines send, validateConfig, getDeliveryStatus, retry and getCapabilities. Only contracts exist; neither channel is configured or tested live.
+Telegram and email are core channels. `NotificationProvider` defines send, validateConfig, getDeliveryStatus, retry and getCapabilities. Channel contracts exist; neither channel is configured or tested live. Shared auth, job scheduling/retry/history infrastructure is now implemented. Delivery policy/outbox/linking/adapters remain pending.
 
 ## Delivery design
 

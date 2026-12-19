@@ -2,9 +2,13 @@
 
 ## Schema and migration status
 
-`0001_foundation.sql` is a draft foundation migration, not applied or database-tested. Auth users own module configurations; configs own jobs and resources. Jobs own execution history; notification events own channel deliveries. Module IDs are seeded for all eleven modules. Composite owner foreign keys prevent cross-tenant relationships even for service writes.
+`0001_foundation.sql` and `0002_auth_and_jobs.sql` execute successfully in PGlite tests. They have not been applied to a cloud database. Auth users own module configurations; configs own jobs and resources. Jobs own execution history; notification events own channel deliveries. Module IDs are seeded for all eleven modules. Composite owner foreign keys prevent cross-tenant relationships even for service writes.
 
-RLS: authenticated owners read their rows; module configs and resources allow owner changes. Jobs, executions, events, deliveries and audit are server-write only. Service-role credentials bypass RLS and must never reach clients. Database functions for enqueue, claims, lease completion, linking and retries remain Phase 2 work. No scheduler is activated by this migration.
+RLS: authenticated owners read their rows; resources allow direct owner changes; 0002 revokes direct config writes in favor of a validated owner RPC. Jobs, executions, events, deliveries and audit are server-write only. Service-role credentials bypass RLS and must never reach clients. 0002 implements enqueue, due scheduling, claims, lease completion, expiry reaping, manual retry and durable rate limits. Telegram linking is pending. No cloud schedule is activated by migrations.
+
+## Durable lifecycle migration
+
+0002 adds immutable config_snapshot/config_version, effect_key and same-tenant/module parent-job linkage, blocked setup state and cancelled execution state. A partial unique parent_job_id index makes manual retry idempotent. API rate limits have a primary hashed/scope key and expires_at index; a bounded scheduler cleanup removes old buckets. Owner RPCs use auth.uid(); service-only functions use explicit role grants and empty search_path. See JOBS.md for function signatures and state transitions. 0001 remains unchanged from the prior commit.
 
 ## Access paths and indexes
 
@@ -14,6 +18,6 @@ Use keyset pagination, never unbounded histories. Queue claim index trades stric
 
 ## Migration procedure
 
-Create disposable cloud Supabase project; run migrations through Supabase migration tooling or SQL editor with tracked versions. Test anonymous denial, owner access, cross-tenant reads/writes, composite FK failures, queue concurrency, rollback and query plans. Back up before production changes. Prefer additive expand/contract changes; roll forward fixes. No live PostgreSQL/RLS check has run this session.
+Create disposable cloud Supabase project; run migrations through Supabase migration tooling or SQL editor with tracked versions. Test anonymous denial, owner access, cross-tenant reads/writes, composite FK failures, queue concurrency, rollback and query plans. Back up before production changes. Prefer additive expand/contract changes; roll forward fixes. Actual PostgreSQL SQL/RLS runs in PGlite tests with simulated Supabase auth roles and uid. No live Supabase check or independent-session concurrency test has run.
 
 Pending schema: channel preferences/quiet hours, integration secret references, linking codes and update dedupe, subscription/price/uptime/domain records, AI budget reservations and token usage. Add these before implementing their workflows.

@@ -12,6 +12,8 @@
 - **10 Subscription Guardian** (`subscription-guardian`): Manual subscriptions, renewal reminders and cost summaries. Integration: User records; never banking credentials or payments.
 - **11 Domain & Deployment Watcher** (`domain-deployment`): Domain expiry, DNS, TLS and hosting deployment changes. Integration: RDAP, DNS, Vercel and authorized registrar APIs.
 
-Contract: `src/core/module.ts`. All modules register immediately, default disabled, validate shared settings, delegate execute/status/history to injected application services. Handlers are foundation contracts, not completed integrations. Next: module-specific schemas and real adapters. API responses will expose registry metadata and setup/health state to the website and bot.
+Contract: `src/core/module.ts`. All modules register immediately, default disabled, validate shared settings, delegate execute/status/history to injected application services. Handlers are foundation contracts, not completed integrations. Next: module-specific schemas and real adapters. API responses expose registry metadata, honest integration setup state and owner configuration; history is cursor-paginated. Bot integration remains pending.
 
 Execution: authorize owner, validate versioned config, enqueue durable job, claim lease, bounded adapter call, persist artifacts and notification outbox atomically, complete job. Exceptions become sanitized diagnostics and retry/dead-letter state. Every handler must accept cancellation and use idempotency keys. Never report success for an unconfigured source.
+
+Worker execution now carries a stable idempotencyKey in ExecutionContext, preserved across manual retries. The dispatcher currently has no adapter handlers: enabled runs are recorded blocked/setup_required. Shared interval schedules operate in SQL; module-specific config and all real adapters remain pending.

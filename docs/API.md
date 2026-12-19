@@ -1,0 +1,33 @@
+# Server API (v1)
+
+No visual interface implemented. Root responds with JSON product metadata. Responses are no-store; errors include a request ID and safe code. Validation rejects unknown config fields, unsafe cursor values, invalid JSON/media types and bodies over 8 KiB. Mutation Origin must exactly match APP_URL. HTTPS Secure cookies mean plain HTTP development is useful for unauthenticated smoke tests only; use HTTPS cloud previews for real sign-in.
+
+| Method | Path                              | Access / behavior                                                                                                       |
+| ------ | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| GET    | /                                 | Public JSON server metadata                                                                                             |
+| GET    | /api/v1/health                    | Public configuration health; 503 setup_required, or configured with liveConnectivity:not_checked; not a readiness proof |
+| POST   | /auth/sign-in                     | Exact Origin; JSON email; existing-user PKCE magic link, app/SMTP rate limits                                           |
+| GET    | /auth/callback                    | PKCE browser cookie + valid Supabase code; no redirects                                                                 |
+| POST   | /auth/sign-out                    | Verified session + Origin; local session sign-out                                                                       |
+| GET    | /api/v1/session                   | Verified session identity                                                                                               |
+| GET    | /api/v1/modules                   | Verified session; all eleven registrations and own settings, honest integration setup status                            |
+| PUT    | /api/v1/modules/:moduleId/config  | Verified session + Origin; validated config saved by owner RPC                                                          |
+| POST   | /api/v1/modules/:moduleId/run     | Verified session + Origin; Idempotency-Key header, 1-128 letters/digits/underscore/hyphen; returns jobId, 202           |
+| GET    | /api/v1/modules/:moduleId/history | Own execution history; limit/cursor                                                                                     |
+| GET    | /api/v1/jobs                      | Own job history; limit/cursor                                                                                           |
+| POST   | /api/v1/jobs/:jobId/retry         | Verified session + Origin; dead/blocked/cancelled job child, idempotent, 202                                            |
+| POST   | /api/internal/dispatch            | Server Bearer secret only; bounded schedule/reap/execute sweep                                                          |
+
+Pagination defaults to 25, maximum 100, and uses opaque base64url JSON timestamp/UUID cursors; nextCursor is null when exhausted. HTTP 400 invalid input, 401 missing/invalid session, 403 invalid Origin, 409 disabled or nonretryable job, 413 oversized body, 415 wrong media type, 429 rate limited, 503 missing setup/upstream unavailable. Never expose database/provider error bodies.
+
+Example config body (all fields parsed and defaulted by Zod before the SQL RPC):
+
+```json
+{
+  "enabled": true,
+  "schedule": { "intervalMinutes": 60, "timeZone": "Asia/Kolkata" },
+  "notifications": { "telegram": false, "email": false }
+}
+```
+
+No client-supplied user IDs, next_run_at or raw database mutations. User-facing APIs carry the Supabase session and RLS; worker RPCs are inaccessible to ordinary users. Cookie auth/PKCE and deployment configuration: AUTH.md. Queue behavior: JOBS.md.

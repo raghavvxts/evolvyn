@@ -29,6 +29,7 @@ export interface ExecutionContext {
   userId: string;
   jobId: string;
   signal: AbortSignal;
+  idempotencyKey: string;
 }
 export interface HistoryEntry {
   id: string;
@@ -61,7 +62,7 @@ export interface AutomationModule {
   execute(
     context: ExecutionContext,
     input: unknown,
-    services: ModuleServices,
+    services: Pick<ModuleServices, "execute">,
   ): Promise<ExecutionResult>;
   getStatus(
     userId: string,

@@ -2,7 +2,7 @@
 
 ## Status
 
-Foundation contracts implemented; cloud infrastructure and application runtime pending. No production service exists yet.
+Next.js 16 App Router API runtime, Supabase SSR authentication, configuration/history endpoints and PostgreSQL durable-job lifecycle implemented and locally tested. No visual UI or production cloud service is deployed. See AUTH.md, API.md and JOBS.md.
 
 ## Boundaries
 
@@ -10,11 +10,11 @@ Next.js presentation and versioned API routes call authenticated application ser
 
 ## Cloud execution and data flow
 
-Supabase Cron is the proposed frequent cloud clock. A short SQL scheduler will atomically enqueue due module runs and advance their next-run timestamps. PostgreSQL job rows are durable state. Cron/pg_net will invoke an authenticated bounded Vercel dispatcher; Vercel daily cron may provide a secondary sweep, not the queue. All triggers work without user devices. Supabase project availability and invocation quotas constrain reliability; there is no free-tier SLA promise.
+Supabase Cron is the proposed frequent cloud clock. The SQL scheduler atomically enqueues due module runs and advances their next-run timestamps. PostgreSQL job rows are durable state. The optional supabase/cron.sql activation invokes an authenticated bounded Vercel dispatcher; Vercel daily cron may provide a secondary sweep, not the queue. All triggers work without user devices. Supabase project availability and invocation quotas constrain reliability; there is no free-tier SLA promise.
 
 Worker claims use FOR UPDATE SKIP LOCKED, priority and due time, increment attempts and assign expiring leases with unique tokens. Completion must match lease token; stale workers cannot commit results. Bounded handlers use AbortSignal, deadlines and concurrency limits. Reapers reclaim expired leases; exponential backoff includes jitter and provider Retry-After. Attempts exhausted become dead letters. Authorized manual retry creates a new attempt linked to the original job, retaining history and dedupe identity.
 
-Persist execution results and notification event/outbox in one transaction. Independent per-channel deliveries apply preference, quiet-hour and digest policy. Provider acceptance is distinct from delivered status. Webhook updates are authenticated and deduplicated before queueing work. Acknowledgements update shared alert rows for both interfaces.
+Next integration milestone must persist execution artifacts and notification event/outbox in one lease-fenced transaction; the current worker only records job/attempt completion. Independent per-channel deliveries apply preference, quiet-hour and digest policy. Provider acceptance is distinct from delivered status. Webhook updates are authenticated and deduplicated before queueing work. Acknowledgements update shared alert rows for both interfaces.
 
 ## Planned storage
 

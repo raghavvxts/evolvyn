@@ -1,4 +1,4 @@
-import { defineModule } from "../../core/module.js";
+import { defineModule } from "../../core/module";
 export const module = defineModule(
   "uptime-guardian",
   "Website Uptime Guardian",

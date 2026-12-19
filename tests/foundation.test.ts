@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { modules, moduleRegistry } from "../src/modules/registry.js";
-import { parseEnvironment } from "../src/core/env.js";
-import { retryDelayMs } from "../src/core/jobs.js";
-import type { ModuleServices } from "../src/core/module.js";
+import { modules, moduleRegistry } from "../src/modules/registry";
+import { parseEnvironment } from "../src/core/env";
+import { retryDelayMs } from "../src/core/jobs";
+import type { ModuleServices } from "../src/core/module";
 test("all eleven modules have unique registrations and disabled defaults", () => {
   assert.equal(modules.length, 11);
   assert.equal(moduleRegistry.size, 11);
@@ -28,6 +28,7 @@ test("execution delegates ownership and does not run disabled modules", async ()
   const context = {
     userId: "tenant",
     jobId: "job",
+    idempotencyKey: "effect",
     signal: new AbortController().signal,
   };
   let calls = 0;

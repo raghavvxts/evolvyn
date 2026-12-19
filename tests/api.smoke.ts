@@ -1,0 +1,156 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { createServer } from "node:net";
+import { setTimeout as delay } from "node:timers/promises";
+async function freePort(): Promise<number> {
+  const server = createServer();
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const address = server.address();
+  assert.ok(address && typeof address === "object");
+  const port = address.port;
+  await new Promise<void>((resolve, reject) =>
+    server.close((error) => (error ? reject(error) : resolve())),
+  );
+  return port;
+}
+async function withServer(
+  configured: boolean,
+  check: (base: string) => Promise<void>,
+) {
+  const port = await freePort();
+  const base = `http://127.0.0.1:${port}`;
+  const env: NodeJS.ProcessEnv = {
+    ...process.env,
+    NODE_ENV: "production",
+    NEXT_TELEMETRY_DISABLED: "1",
+    APP_NAME: "LifeOS Test",
+    APP_URL: "https://life.example",
+    SUPABASE_URL: "https://unconfigured.invalid",
+    SUPABASE_PUBLISHABLE_KEY: "fixture-publishable",
+    SUPABASE_SECRET_KEY: "fixture-server",
+    CRON_SECRET: "x".repeat(32),
+  };
+  for (const key of [
+    "TELEGRAM_BOT_TOKEN",
+    "TELEGRAM_WEBHOOK_SECRET",
+    "RESEND_API_KEY",
+    "EMAIL_FROM",
+    "EMAIL_REPLY_TO",
+    "VERCEL",
+  ])
+    delete env[key];
+  if (!configured) delete env.SUPABASE_SECRET_KEY;
+  const child = spawn(
+    process.execPath,
+    [
+      "node_modules/next/dist/bin/next",
+      "start",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      String(port),
+    ],
+    { env, stdio: ["ignore", "pipe", "pipe"] },
+  );
+  let logs = "";
+  child.stdout.on("data", (chunk) => {
+    logs = (logs + String(chunk)).slice(-4000);
+  });
+  child.stderr.on("data", (chunk) => {
+    logs = (logs + String(chunk)).slice(-4000);
+  });
+  const exited = once(child, "exit");
+  try {
+    let ready = false;
+    for (let count = 0; count < 100; count++) {
+      if (child.exitCode !== null)
+        throw new Error(`Test server exited: ${logs}`);
+      try {
+        await fetch(`${base}/api/v1/health`, {
+          signal: AbortSignal.timeout(500),
+        });
+        ready = true;
+        break;
+      } catch {
+        await delay(100);
+      }
+    }
+    assert.ok(ready, `Test server failed to start: ${logs}`);
+    await check(base);
+  } finally {
+    child.kill("SIGTERM");
+    await exited;
+  }
+}
+test("production HTTP routes enforce auth, CSRF, worker secret and validation", async () => {
+  await withServer(true, async (base) => {
+    const root = await fetch(base);
+    assert.match(root.headers.get("content-type") ?? "", /application\/json/);
+    assert.equal(root.headers.get("x-content-type-options"), "nosniff");
+    assert.equal(root.headers.get("cache-control"), "no-store");
+    assert.equal((await root.json()).service, "LifeOS Test");
+    const health = await fetch(`${base}/api/v1/health`);
+    assert.equal(health.status, 200);
+    assert.equal((await health.json()).liveConnectivity, "not_checked");
+    for (const path of [
+      "/api/v1/session",
+      "/api/v1/modules",
+      "/api/v1/jobs",
+      "/api/v1/modules/briefing/history",
+    ]) {
+      const response = await fetch(`${base}${path}`);
+      assert.equal(response.status, 401, path);
+      assert.equal((await response.json()).error, "unauthorized");
+    }
+    const config = await fetch(`${base}/api/v1/modules/briefing/config`, {
+      method: "PUT",
+      headers: { origin: "https://evil.example" },
+    });
+    assert.equal(config.status, 403);
+    const run = await fetch(`${base}/api/v1/modules/briefing/run`, {
+      method: "POST",
+      headers: { origin: "https://life.example" },
+    });
+    assert.equal(run.status, 401);
+    for (const authorization of ["", "Bearer wrong"]) {
+      const response = await fetch(`${base}/api/internal/dispatch`, {
+        method: "POST",
+        headers: { authorization },
+      });
+      assert.equal(response.status, 401);
+    }
+    assert.equal((await fetch(`${base}/api/internal/dispatch`)).status, 405);
+    assert.equal(
+      (await fetch(`${base}/auth/sign-out`, { method: "POST" })).status,
+      403,
+    );
+    assert.equal(
+      (
+        await fetch(`${base}/auth/sign-in`, {
+          method: "POST",
+          headers: {
+            origin: "https://life.example",
+            "content-type": "application/json",
+          },
+          body: '{"email":"invalid"}',
+        })
+      ).status,
+      400,
+    );
+    const callback = await fetch(
+      `${base}/auth/callback?code=unbound&next=https://evil.example`,
+    );
+    assert.equal(callback.status, 400);
+    assert.equal(callback.headers.get("location"), null);
+  });
+});
+test("production health reports missing setup without leaking credentials", async () => {
+  await withServer(false, async (base) => {
+    const response = await fetch(`${base}/api/v1/health`);
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), { status: "setup_required" });
+  });
+});
