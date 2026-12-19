@@ -17,3 +17,7 @@ Contract: `src/core/module.ts`. All modules register immediately, default disabl
 Execution: authorize owner, validate versioned config, enqueue durable job, claim lease, bounded adapter call, persist artifacts and notification outbox atomically, complete job. Exceptions become sanitized diagnostics and retry/dead-letter state. Every handler must accept cancellation and use idempotency keys. Never report success for an unconfigured source.
 
 Worker execution now carries a stable idempotencyKey in ExecutionContext, preserved across manual retries. The dispatcher currently has no adapter handlers: enabled runs are recorded blocked/setup_required. Shared interval schedules operate in SQL; module-specific config and all real adapters remain pending.
+
+## Six-system ownership (planned metadata)
+
+The original eleven IDs are preserved. PRODUCT-SYSTEMS.md maps each to one system; Growth has no schedulable module yet and Innovation's existing feed/scout are registered but not integrated. Add extra schedulable capabilities only when implemented, in the existing registry/catalog/queue. Before expanding, replace exact-eleven assertions with an immutable required-original-ID subset plus uniqueness checks and remove the hardcoded API row limit. Group-level controls must preserve child settings and gate execution/delivery consistently. No grouping or new capability code is implemented in this documentation checkpoint.

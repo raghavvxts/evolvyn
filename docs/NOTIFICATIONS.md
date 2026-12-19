@@ -23,3 +23,7 @@ Proposed initial adapter: Resend, verified domain required. Brevo is alternative
 ## Required verification
 
 Link/unlink, invalid/expired/used codes, webhook auth and duplicate updates, all commands, inline ownership, rendering and escaping, quiet hours/DST, per-module preferences, dedupe, retry, outage, partial success, acknowledgement sync and real recipient delivery. All pending beyond foundation contract checks.
+
+## Cross-system coordination (planned)
+
+Use one correlation/aggregation key per connected workflow so discovery, skill-gap advice and a deadline appear as one concise alert/digest rather than separate module messages. General domain events/consumer receipts are separate from user-facing notification_events; website, Telegram and email share the resulting alert identity. Routine career matches use a daily digest; urgent deadlines/exceptional relevance follow explicit immediate rules. Learning summaries and weekly growth reports must distinguish activity from demonstrated progress and respect memory consent. Align interface sent/SQL accepted/delivered/suppressed states before implementing providers. No aggregation, growth reports, bot commands or email deliveries are currently operational.

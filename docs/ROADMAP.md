@@ -1,13 +1,17 @@
-# Prioritized roadmap
+# Consolidated implementation roadmap
 
-- Phase 0 complete: empty directory, no reusable code/history/deployment; installed skill metadata inspected.
-- Phase 1 implemented: docs, strict TypeScript, eleven registrations, Next.js API runtime, CI, environment/contracts and automated checks. Cloud verification remains.
-- Phase 2 in progress: Supabase SSR Auth and owner APIs, validated config RPC, atomic enqueue/claim/lease completion/reaper/dead letters/manual retry and scheduler implemented with PGlite/SDK/HTTP tests. Next: live Supabase RLS/concurrency/PKCE verification, transactional result/outbox, notification policy engine, encrypted integrations and AI budgets/fallback.
-- Phase 3: implement safe adapters incrementally. First subscriptions and uptime, then GitHub/releases, research/news, briefing; then opportunities, official IPO sources, permitted prices and domain/deployment. Ship module schemas, persistence and tests together. Telegram commands/linking and Resend delivery grow alongside shared services.
-- Phase 4: present docs/UI-SKILLS.md options and wait for explicit selection.
-- Phase 5: selected UI skills; authenticated dashboard, all module pages/config/history, notification center/preferences, AI/account setup, responsive accessibility and states.
-- Phase 6: API/integration/RLS/concurrency/scheduler/notification/AI fallback tests, build and security hardening, live channel tests after credentials.
-- Phase 7: final installed Cloudflare security audit after complete UI/implementation; report, fix and retest.
-- Phase 8: authorized free-tier cloud provisioning and Vercel deployment; prove auth, ownership, schedules and channels on real infrastructure.
+This follow-on roadmap preserves the original master phases/requirements. Current runtime is the original Phase 2 backend foundation; follow-on Phase 0 reconnaissance and Phase 1 architecture documentation are complete. No Growth/Innovation engine, personal memory or new shared-service implementation is claimed.
 
-No feature contract or migration draft is equivalent to a completed integration. No premium deployment or guaranteed free always-on operation assumed.
+1. **Stable checkpoint (done):** inspect code/history/auth/migrations/tests/cloud inventory and canonical repository; record CONSOLIDATION.md, PRODUCT-SYSTEMS.md, PERSONAL-MEMORY.md and INTELLIGENCE-SERVICES.md. Preserve all eleven modules and three interface requirements. Documentation/source publication only; no new migration or runtime changes.
+2. **Shared-service foundations:** implement the smallest evidence + approved personal context/memory + versioned preferences slice, with inspect/correct/export/delete/consent APIs, RLS and deterministic proficiency-aware recommendations. Retain exact career/shopping defaults. Test reading versus skill evidence, scope, recency, conflicts and revocation. Do not generate all domain tables or empty engines at once.
+3. **Reliable coordination:** extend existing jobs with fenced result/domain-event/notification transactions, consumer receipts, bounded fan-out, system enable/config gates, shared workflow transitions and notification policies/destinations/digests. Reuse existing auth, IDs, schedules and delivery history; test duplicate/lost-lease/partial-success behavior.
+4. **Real shared integrations:** Telegram secure linking/webhook/commands and replaceable email adapter alongside the platform, then discovery/integration registry, domain-aware verification/ranking and optional AI routing/budgets/fallback. Registry presence is not operational health. Verify current APIs/quotas before each adapter and real delivery after setup.
+5. **Incremental domain integration:** Growth learning/assessment/retention, Career eligibility/matching/application records, Innovation evidence-backed discovery/ideas, Finance verified observations/deals, Operations safe monitoring and Personal workflows. Keep all original automations; new handlers use the same queue. One tested cross-system flow at a time; one consolidated notification.
+6. **User configuration:** persisted sources/keywords/exclusions/schedules/thresholds/ranking/channel/learning/job/shopping preferences and independent six-system controls, preserving existing effective enablement. No arbitrary execution from imported content.
+7. **UI skill selection:** inspect installed instructions/options, present names/descriptions, wait for explicit selection. ui-building remains mandatory unless opted out. No visual design yet.
+8. **Interfaces:** chosen premium/minimal accessible responsive website, six system dashboards, learning/research/config/history/notification/account workspaces; Telegram and email continue using the same shared services and concise messaging.
+9. **Hardening:** domain boundaries, RLS, independent-session queue concurrency, event dedupe, assessment/evidence/memory correctness, preference persistence, API/provider fallback, live channels, quota/retention/monitoring and production build tests. Only report executed checks.
+10. **Final specialized security audit:** installed Cloudflare audit skill after implementation/UI/hardening; remediate/retest/report. Never claim active edge protection without configuration.
+11. **Verified production readiness:** Vercel, Supabase migrations/auth, deployed Telegram webhook/email, cloud Cron, integration health, monitoring/domain/TLS/error handling. No paid service without approval. Free-tier pause/quotas remain explicit.
+
+Cloud validation can accompany backend milestones once a disposable Supabase project exists. Choose region/domain/test-recipient/providers at setup time; they do not block additive local backend work. See HANDOFF.md for current verification and exact next task.

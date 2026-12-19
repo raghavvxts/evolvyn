@@ -2,7 +2,34 @@
 
 Updated: 2026-12-20, Asia/Kolkata.
 
-## Phase and verified status
+## Current checkpoint: follow-on Phase 0 and architecture consolidation
+
+The user supplied additive six-system/shared-intelligence requirements and mandatory personal development memory. Inspected the stable e5047ce code/history, all original module registrations, auth/queue/data contracts, migrations, tests and prior docs before reporting findings and proposing changes. No source code or SQL was changed. Original master requirements remain binding; this is consolidation, not a restart.
+
+Canonical remote is now https://github.com/raghavvxts/evolvyn.git. GitHub metadata and git ls-remote confirmed the remote initially had no commits. The connector had read-only access, but existing local gh authentication had push/admin access. Added origin and normally pushed preserved f4c3633/e5047ce history to main, setting upstream. No force push. This checkpoint's documentation commit is to be published to the same main after verification; verify origin/main equals local HEAD before claiming publication. Branding remains configurable LifeOS; repository naming alone is not a rename.
+
+New documentation: docs/CONSOLIDATION.md (state/report/debt/additive migration plan), PRODUCT-SYSTEMS.md (six-system scope, all eleven mappings and exact supplied preferences), PERSONAL-MEMORY.md (evidence-based development memory), INTELLIGENCE-SERVICES.md (ten shared boundaries and event flows). Updated AGENTS.md, README.md, CHANGELOG.md, ARCHITECTURE.md, DATABASE.md, MODULES.md, AI.md, NOTIFICATIONS.md, DEPLOYMENT.md, DECISIONS.md, ROADMAP.md and this handoff. No dependencies or migrations added. Some architecture prose incorrectly implied future notifications/webhooks/Retry-After were implemented; clarified target versus current state.
+
+Reran full npm run check on Node 24.24.0: **25 unit/SDK/PostgreSQL/security tests + 2 HTTP smoke tests passed**, route types/typecheck/lint/format/build passed. These are baseline tests, not tests of unimplemented memory/intelligence. Documentation formatting/diff checks run before commit. Supabase project inventory again returned no projects; no live schema/cloud state exists to inspect. Real auth/concurrency/schedules/channels remain unverified. GitHub Actions baseline run 50535608475 passed for e5047ce (https://github.com/raghavvxts/evolvyn/actions/runs/50535608475), after its initial push. Documentation-commit CI is separate and must be checked after publication.
+
+### New requirements retained, not implemented
+
+Six systems: Growth & Learning; Career & Opportunity; Innovation & Technology; Finance & Savings; Developer & Digital Operations; Personal Life & Productivity. Preserve original eleven module IDs and shared website/Telegram/email, auth and durable queue. Growth has no actual handlers; Innovation's existing feed/scout have no external adapters. Do not call either a completed engine.
+
+Memory must remember learned concepts, struggles, projects/completions, explored technologies, demonstrated skills, pursued opportunities and future goals. Exposure, assisted practice, self-report and demonstrated ability remain separate. Reading alone never upgrades proficiency; evidence needs scope, provenance, assessment/conditions, recency and uncertainty. Users must inspect/correct/export/delete and revoke collection/use. Use shared Personal Context/evidence, relational storage and deterministic prerequisite rules before optional cloud AI. No vector/memory SaaS dependency introduced.
+
+Retain career defaults worldwide, remote/onsite/hybrid, includeInternational:true, minimumStipend:0, includeUnpaid:true and balanced notifications. Retain all seven shopping categories and balanced mode exactly as recorded in PRODUCT-SYSTEMS.md. Future idempotent backfills fill missing fields without replacing saved choices. No preference persistence exists yet.
+
+### Exact next tasks after this checkpoint
+
+1. Implement the smallest shared evidence + approved context/memory + versioned preference backend slice: concrete schema/FKs/RLS/index design, validation and inspect/correct/export/delete/consent APIs. Read PERSONAL-MEMORY.md and PRODUCT-SYSTEMS.md first. Test that reading does not become proficiency, independent demonstrated basics avoid repeated intros, assistance/conflicts/staleness stay qualified, tenant boundaries hold and retries cannot resurrect revoked/deleted memory.
+2. Extend existing completion with a lease-fenced result/domain-event/notification transaction and consumer receipts. Keep coordination events distinct from notification_events; consolidate connected alerts. Add group gates without rewriting child settings or breaking original module IDs.
+3. Implement unified notification policies/preferences and Telegram/email adapters alongside backend, with actual configured tests before readiness claims. Align TypeScript sent versus SQL accepted/delivered states before delivery adapters.
+4. Add shared integration registry/discovery/ranking/AI orchestration incrementally, then vertical domain flows. Replace hardcoded exact-eleven listing assumptions only when registering additional real handlers; preserve original-ID membership. Plan versioned per-module schema changes in TypeScript and SQL together.
+5. Provision a disposable Supabase project once region/setup is chosen; validate live Auth/RLS/PostgREST and independent-session queue races before production. No paid plan authorized.
+6. Keep UI design paused until explicit installed-skill selections. Final specialized Cloudflare audit still follows implementation/UI/hardening. No destructive consolidation is proposed and no blocking architectural choice needs immediate approval.
+
+## Prior backend milestone: phase and verified status
 
 Phase 1 foundation implemented; Phase 2 backend infrastructure in progress. Next.js App Router server APIs, Supabase SSR authentication and durable PostgreSQL job lifecycle are implemented and locally verified. No visual UI was designed. No production resources are configured or deployed.
 
@@ -36,7 +63,7 @@ Database: supabase/migrations/0002_auth_and_jobs.sql and supabase/cron.sql. Test
 ## Tests actually executed
 
 - Full `npm run check` passed on Node v24.24.0 (invoked through npm exec's Node 24 package): generated route types, strict TypeScript, **25 unit/SDK/PostgreSQL/security tests**, ESLint, Prettier check, Next.js production build, then **2 production HTTP smoke tests**.
-- Earlier checks also passed on host Node v26.13.0. @types/node now targets 24; CI already targets 24. No remote CI run performed.
+- Earlier checks also passed on host Node v26.13.0. @types/node now targets 24; CI already targets 24. At that prior backend checkpoint no remote CI run had been performed; this consolidation checkpoint verified the initial GitHub Actions run passed.
 - SQL tests cover owner RLS/direct-write denial/service RPC denial, config validation, idempotency and snapshots, due-slot dedupe, claim exclusivity in successive calls, stale/expired leases, retry/dead letters, linked manual retry identity, setup blocking, disable cancellation and durable rate limits.
 - SDK tests use real Supabase SSR library and mocked HTTPS transport: PKCE, cookie flags, getUser verification/rejection, missing verifier. No real email, account or Supabase network request in these tests.
 - HTTP tests spawn and stop temporary loopback Next production servers using synthetic environment values and .invalid Supabase domain. Test servers are not production infrastructure. Checks cover JSON root/headers, configured vs missing-setup health, missing auth, CSRF, dispatcher auth/method, bad input and invalid callback/no open redirect.
@@ -62,7 +89,7 @@ For cloud activation: configure verified-domain custom SMTP, confirmed users and
 - Cloud dispatcher heartbeat/alerting, retention/archive jobs, load/query-plan tests and quota enforcement. Free Supabase pause/quotas constrain uptime; one-minute wakeups can consume free compute/invocations. No always-on SLA promised.
 - UI selection pending. No user choice blocks backend work now. Choose project region/domain/test recipient/providers and resource scope during cloud/integration setup. No silent upgrade.
 
-## Exact next tasks
+## Prior backend follow-ups (superseded in order by current checkpoint)
 
 1. Verify migrations and auth in a disposable cloud Supabase project after provisioning a disposable project (connected Supabase account currently has no projects). Run two-session queue concurrency tests; validate real PKCE email, refresh, logout, RLS and RPC permissions before production.
 2. Add notification preferences/destinations/linking/update-dedupe schema and transactional lease-fenced result/outbox completion. Test lost-lease writes and partial channel delivery.

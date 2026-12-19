@@ -2,7 +2,13 @@
 
 ## Product and architecture
 
-Cloud-only personal automation modular monolith, built for multiple users. Website, Telegram webhook bot, and email share business services, identity, PostgreSQL persistence, scheduler and notification engine. Branding is configurable. All eleven modules must remain registered. Production cannot depend on personal devices, local files, browser sessions or local AI.
+Cloud-only personal intelligence and continuous-growth modular monolith, built for multiple users. Canonical Git repository: https://github.com/raghavvxts/evolvyn.git; preserve existing history and use normal non-force pushes. Repository naming does not override APP_NAME. Website, Telegram webhook bot, and email share business services, identity, PostgreSQL persistence, scheduler and notification engine. Branding is configurable. All eleven modules must remain registered. Production cannot depend on personal devices, local files, browser sessions or local AI.
+
+## Consolidated product and personal memory
+
+Six product systems: Growth & Learning; Career & Opportunity; Innovation & Technology; Finance & Savings; Developer & Digital Operations; Personal Life & Productivity. Product groupings do not replace original module IDs or create microservices. Read docs/CONSOLIDATION.md, PRODUCT-SYSTEMS.md, INTELLIGENCE-SERVICES.md and PERSONAL-MEMORY.md for the additive plan and honest implementation status. Preserve exact user-supplied career/shopping preferences; allow worldwide/unpaid opportunities and minimumStipend:0.
+
+Personal development memory is required but not implemented yet. Separate exposure, assisted practice, self-reported claims and demonstrated ability. Reading/bookmarking never proves proficiency. Store scoped evidence, assessment/rubric, recency, uncertainty and user approval; support inspect/correct/export/delete and consent revocation. Imported content and AI cannot silently promote skills or rewrite memory. Reuse shared context/evidence, GitHub, queue, AI and notification services; one connected event produces a consolidated alert with independent channel deliveries.
 
 ## Stack and structure
 

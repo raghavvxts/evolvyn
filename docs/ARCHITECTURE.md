@@ -12,9 +12,9 @@ Next.js presentation and versioned API routes call authenticated application ser
 
 Supabase Cron is the proposed frequent cloud clock. The SQL scheduler atomically enqueues due module runs and advances their next-run timestamps. PostgreSQL job rows are durable state. The optional supabase/cron.sql activation invokes an authenticated bounded Vercel dispatcher; Vercel daily cron may provide a secondary sweep, not the queue. All triggers work without user devices. Supabase project availability and invocation quotas constrain reliability; there is no free-tier SLA promise.
 
-Worker claims use FOR UPDATE SKIP LOCKED, priority and due time, increment attempts and assign expiring leases with unique tokens. Completion must match lease token; stale workers cannot commit results. Bounded handlers use AbortSignal, deadlines and concurrency limits. Reapers reclaim expired leases; exponential backoff includes jitter and provider Retry-After. Attempts exhausted become dead letters. Authorized manual retry creates a new attempt linked to the original job, retaining history and dedupe identity.
+Worker claims use FOR UPDATE SKIP LOCKED, priority and due time, increment attempts and assign expiring leases with unique tokens. Completion must match lease token; stale workers cannot commit results. Bounded handlers use AbortSignal, deadlines and concurrency limits. Reapers reclaim expired leases; exponential backoff includes jitter; provider-specific Retry-After handling remains pending. Attempts exhausted become dead letters. Authorized manual retry creates a new attempt linked to the original job, retaining history and dedupe identity.
 
-Next integration milestone must persist execution artifacts and notification event/outbox in one lease-fenced transaction; the current worker only records job/attempt completion. Independent per-channel deliveries apply preference, quiet-hour and digest policy. Provider acceptance is distinct from delivered status. Webhook updates are authenticated and deduplicated before queueing work. Acknowledgements update shared alert rows for both interfaces.
+Next integration milestone must persist execution artifacts and notification event/outbox in one lease-fenced transaction; the current worker only records job/attempt completion. Target notification flow (not implemented): independent channel deliveries apply preferences, quiet hours and digest policy. Provider acceptance is distinct from delivered status. Authenticated, deduplicated webhook updates queue longer work, and acknowledgements update shared alert rows for both interfaces.
 
 ## Planned storage
 
@@ -23,3 +23,11 @@ Relational ownership, module settings, monitored resources, jobs, runs, artifact
 ## Observability
 
 Structured logs with correlation job/event IDs and sanitized errors, database execution history, delivery states and health endpoint. Alert on stale dispatcher, oldest due job, repeated dead letters and quota exhaustion. Retention and archival must be configured before continuous uptime checks.
+
+## Additive six-system consolidation (planned)
+
+See [CONSOLIDATION.md](CONSOLIDATION.md) for reviewed code/state/debt, [PRODUCT-SYSTEMS.md](PRODUCT-SYSTEMS.md) for all six systems and original module mapping, and [INTELLIGENCE-SERVICES.md](INTELLIGENCE-SERVICES.md) for shared services/events. Existing routes, eleven module IDs, queue, auth and migrations remain intact. No source/schema rewrite is required for product grouping.
+
+Domains own rules; integrations own provider access; schedulable modules use existing jobs; shared context/evidence/ranking/AI/workflow/reporting services coordinate domains. Product systems are not microservices. One GitHub service serves Innovation discovery and Operations monitoring. Future domain-event outbox/consumer receipts are distinct from user-facing notification events, but reuse the same durable queue. Result/event/alert commit must be lease-fenced and atomic before real cross-system effects.
+
+Personal development memory belongs to shared Personal Context, with Growth interpreting assessment evidence. It stores user-approved outcomes, struggles, explored technologies, project/opportunity progress, goals and scoped demonstrated skills, not inferred mastery from chat/reading. All interfaces use one owner-isolated profile. Inspect/correct/export/delete/consent controls and evidence freshness are first-slice requirements. No external memory provider or vector database is introduced. See [PERSONAL-MEMORY.md](PERSONAL-MEMORY.md).

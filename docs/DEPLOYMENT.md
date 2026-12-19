@@ -14,3 +14,7 @@ Status: no cloud accounts connected, no deployment, no secrets configured. Produ
 10. Deploy preview, verify auth/RLS/DB/scheduler/bot/email/module execution, then production. No production-ready claim without live checks.
 
 Rollback: stop dispatch and pause notifications, revert Vercel to last verified build, preserve durable jobs, use backward-compatible database migration rollback plan or restore tested backup. Rotate compromised tokens and audit affected jobs. Never drop tables as an application rollback.
+
+## Canonical source and consolidation checkpoint
+
+Canonical Git remote is https://github.com/raghavvxts/evolvyn.git. Preserve original commits and push without force; Vercel will eventually deploy from this repository, but no Vercel linkage or deployment exists yet. Six-system grouping and personal-memory proposals add no service or paid dependency. No Supabase migration beyond 0001/0002 exists. Provision/test a disposable project before enabling any memory, cross-system jobs or live notifications. Follow-on reconnaissance does not authorize bypassing the UI skill gate or moving the final security audit earlier.
