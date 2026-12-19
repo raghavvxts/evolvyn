@@ -1,0 +1,16 @@
+# Deployment runbook
+
+Status: no cloud accounts connected, no deployment, no secrets configured. Production URL unavailable. Development checks run locally; production must be cloud-only.
+
+1. Build Next.js App Router API runtime after foundation. Pin supported Node LTS. Configure Vercel project with Git deploys; Hobby only if usage complies with personal noncommercial terms. No paid plan without approval.
+2. Create Supabase project and apply migrations first in disposable environment. Configure Auth site URL and exact callback allowlist, secure cookies, email confirmation, server-side session verification and custom SMTP. Never use development callback URLs in production.
+3. Configure server environment from .env.example. APP_NAME/APP_URL branding; Supabase publishable key and server secret key; random CRON_SECRET; optional Telegram token/webhook secret pair and Resend key/from pair. OAuth encryption vault and AI variables will be added with implemented adapters. Do not paste secrets into Git or logs.
+4. Enable Supabase Cron/pg_net, store dispatcher secret in Vault, install atomic scheduler and bounded dispatcher. Verify concurrent claims, expired lease recovery, retry and real scheduled run while all user devices are offline. This wiring is not yet implemented.
+5. Create Telegram bot through BotFather, configure server token, register HTTPS webhook with secret_token, verify getWebhookInfo and commands. Test linking and a real proactive notification; never run production polling.
+6. Create free Resend account, verify sender domain/DKIM and required SPF records. Configure DMARC with reporting then enforcement after validation. Do not create multiple SPF records. Set sender/reply-to. Configure authenticated delivery webhooks, verify real test inbox and bounce handling. Brevo remains replaceable alternative.
+7. Configure cloud AI providers only after model quotas and budgets are verified. Keep AI optional and disallow silent billable fallback.
+8. Configure monitoring, retention, error reporting and budget limits. Cloudflare DNS/security optional and not active. Use cf CLI for Cloudflare because this project has no Wrangler configuration.
+9. After selected UI implementation and hardening, run installed security-audit skill, remediate and retest. Final audit intentionally not run during foundation.
+10. Deploy preview, verify auth/RLS/DB/scheduler/bot/email/module execution, then production. No production-ready claim without live checks.
+
+Rollback: stop dispatch and pause notifications, revert Vercel to last verified build, preserve durable jobs, use backward-compatible database migration rollback plan or restore tested backup. Rotate compromised tokens and audit affected jobs. Never drop tables as an application rollback.

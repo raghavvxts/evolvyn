@@ -1,0 +1,25 @@
+# Unified notifications
+
+## Status and contracts
+
+Telegram and email are core channels. `NotificationProvider` defines send, validateConfig, getDeliveryStatus, retry and getCapabilities. Only contracts exist; neither channel is configured or tested live.
+
+## Delivery design
+
+Modules create one deduplicated event. Engine creates independent Telegram/email delivery records, supporting both, either or neither. Apply global pause, channel preference, per-module toggles, severity, IANA time zone quiet hours (including midnight/DST), immediate/digest frequency and verified destination. Critical quiet-hour bypass must be explicit. Retry transient errors and 429 with Retry-After/backoff; permanently block invalid recipients or revoked bots. Record partial success without resending successful channels. SMTP/API ambiguity can cause duplicates; provider idempotency where available and reconciliation are required, never promise exactly-once external delivery.
+
+## Readability and templates
+
+Lead with event and needed action. Then include deadline/time zone, one short factual explanation, source link and one relevant action. Briefings show a maximum of five priorities plus a details link. Avoid filler, decorative emoji and repeated unchanged alerts. Plain-text email is mandatory; HTML must be responsive, semantic and escaped. Brand/sender/reply-to configurable. Template implementation and rendering tests await selected UI guidance. Distinguish incident from recovery and always include observed time.
+
+## Telegram
+
+BotFather token server-side. Production webhook checks X-Telegram-Bot-Api-Secret-Token before parsing; private chats only for linking. Secure random codes are hashed, user-bound, expiring and consumed transactionally once. Dedupe update_id. Queue commands: /start, /help, /status, /briefing, /tasks, /projects, /opportunities, /alerts, /modules, /settings, /pause, /resume. Inline acknowledgement must verify linked actor owns event. Deep links use trusted APP_URL, no supplied redirects. Unlink revokes chat relationship and pending delivery authorization. Blocked bot marks connection disconnected.
+
+## Email
+
+Proposed initial adapter: Resend, verified domain required. Brevo is alternative; see FREE-TIERS.md. API acceptance is not delivery. Signed delivery/bounce webhooks update history. Preferences and unsubscribe use scoped expiring tokens; security/account verification mail follows a separate transactional policy. Configure Supabase Auth custom SMTP separately; notification API adapter does not automatically configure authentication email.
+
+## Required verification
+
+Link/unlink, invalid/expired/used codes, webhook auth and duplicate updates, all commands, inline ownership, rendering and escaping, quiet hours/DST, per-module preferences, dedupe, retry, outage, partial success, acknowledgement sync and real recipient delivery. All pending beyond foundation contract checks.

@@ -1,0 +1,17 @@
+# Modules
+
+- **01 LifeOS Briefing** (`briefing`): Daily priorities, deadlines, reminders and pending actions. Integration: Internal user records; optional cloud AI.
+- **02 Project Sentinel** (`project-sentinel`): GitHub commits, pull requests, issues and deployment activity. Integration: GitHub OAuth and API.
+- **03 Opportunity Radar** (`opportunity-radar`): Career opportunities, eligibility and application deadlines. Integration: Allowlisted official career feeds; never submit applications.
+- **04 AI Intelligence Feed** (`ai-intelligence`): AI research, ecosystem news and framework announcements. Integration: Allowlisted RSS and official release APIs.
+- **05 Finance & IPO Watchtower** (`finance-ipo`): IPO dates, exchange announcements and financial reminders. Integration: Official exchange sources; informational only, no transactions.
+- **06 Release Radar** (`release-radar`): Software releases, macOS tools and OpenCore Legacy Patcher updates. Integration: GitHub releases and official vendor feeds.
+- **07 Price Watcher** (`price-watcher`): Product price history and target-price alerts. Integration: Permitted product APIs; source-specific terms and limits.
+- **08 Research Paper Scout** (`paper-scout`): Research metadata, topics, relevance and abstract summaries. Integration: OpenAlex and arXiv APIs.
+- **09 Website Uptime Guardian** (`uptime-guardian`): Availability, latency, incidents and TLS expiry. Integration: SSRF-safe HTTP checker; TLS inspection requires compatible runtime.
+- **10 Subscription Guardian** (`subscription-guardian`): Manual subscriptions, renewal reminders and cost summaries. Integration: User records; never banking credentials or payments.
+- **11 Domain & Deployment Watcher** (`domain-deployment`): Domain expiry, DNS, TLS and hosting deployment changes. Integration: RDAP, DNS, Vercel and authorized registrar APIs.
+
+Contract: `src/core/module.ts`. All modules register immediately, default disabled, validate shared settings, delegate execute/status/history to injected application services. Handlers are foundation contracts, not completed integrations. Next: module-specific schemas and real adapters. API responses will expose registry metadata and setup/health state to the website and bot.
+
+Execution: authorize owner, validate versioned config, enqueue durable job, claim lease, bounded adapter call, persist artifacts and notification outbox atomically, complete job. Exceptions become sanitized diagnostics and retry/dead-letter state. Every handler must accept cancellation and use idempotency keys. Never report success for an unconfigured source.
