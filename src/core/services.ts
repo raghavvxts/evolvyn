@@ -2,6 +2,13 @@ import type { z } from "zod";
 export type Severity = "informational" | "low" | "medium" | "high" | "critical";
 export interface NotificationMessage {
   eventId: string;
+  kind: "alert" | "digest";
+  destination: {
+    id: string;
+    version: number;
+    channel: "telegram" | "email";
+    address: string;
+  };
   userId: string;
   moduleId: string;
   severity: Severity;

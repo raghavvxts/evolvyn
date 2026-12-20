@@ -43,6 +43,10 @@ async function withServer(
   ])
     delete env[key];
   if (!configured) delete env.SUPABASE_SECRET_KEY;
+  else {
+    env.TELEGRAM_BOT_TOKEN = "test-bot-token";
+    env.TELEGRAM_WEBHOOK_SECRET = "s".repeat(32);
+  }
   const child = spawn(
     process.execPath,
     [
@@ -87,6 +91,30 @@ async function withServer(
 }
 test("production HTTP routes enforce auth, CSRF, worker secret and validation", async () => {
   await withServer(true, async (base) => {
+    const webhook = `${base}/api/webhooks/telegram`;
+    const unauthorized = await fetch(webhook, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: "not json",
+    });
+    assert.equal(unauthorized.status, 401); // Secret verified before parsing.
+    const ignored = await fetch(webhook, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-telegram-bot-api-secret-token": "s".repeat(32),
+      },
+      body: JSON.stringify({
+        update_id: 1,
+        message: {
+          text: "/help",
+          chat: { id: 123, type: "private" },
+          from: { id: 123, is_bot: false },
+        },
+      }),
+    });
+    assert.equal(ignored.status, 200);
+    assert.deepEqual(await ignored.json(), { ok: true });
     const root = await fetch(base);
     assert.match(root.headers.get("content-type") ?? "", /application\/json/);
     assert.equal(root.headers.get("x-content-type-options"), "nosniff");
@@ -97,6 +125,12 @@ test("production HTTP routes enforce auth, CSRF, worker secret and validation", 
     assert.equal((await health.json()).liveConnectivity, "not_checked");
     for (const path of [
       "/api/v1/session",
+      "/api/v1/notification-preferences",
+      "/api/v1/notification-digests",
+      "/api/v1/notification-deliveries/11111111-1111-4111-8111-111111111111/attempts",
+      "/api/v1/notification-destinations/email",
+      "/api/v1/notification-destinations/telegram",
+      "/api/v1/notification-digests/11111111-1111-4111-8111-111111111111",
       "/api/v1/domain-events",
       "/api/v1/module-results",
       "/api/v1/notifications",
@@ -123,6 +157,9 @@ test("production HTTP routes enforce auth, CSRF, worker secret and validation", 
     }
     for (const [path, method] of [
       ["/api/v1/preferences", "PATCH"],
+      ["/api/v1/notification-preferences", "PUT"],
+      ["/api/v1/notification-destinations/email", "POST"],
+      ["/api/v1/notification-destinations/telegram", "DELETE"],
       [
         "/api/v1/domain-consumptions/11111111-1111-4111-8111-111111111111/retry",
         "POST",

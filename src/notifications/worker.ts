@@ -30,7 +30,14 @@ export async function processNextDomainEvent(
 }
 export interface DeliveryLease extends ConsumptionLease {
   user_id: string;
-  event_id: string;
+  event_id: string | null;
+  digest_id: string | null;
+  destination: {
+    id: string;
+    version: number;
+    channel: "telegram" | "email";
+    address: string;
+  };
   module_id: string;
   channel: "telegram" | "email";
   idempotency_key: string;
@@ -39,15 +46,20 @@ export interface DeliveryLease extends ConsumptionLease {
   severity: NotificationMessage["severity"];
 }
 export interface DeliveryCompletion {
-  outcome: "accepted" | "delivered" | "failed" | "blocked" | "suppressed";
+  outcome:
+    "accepted" | "delivered" | "failed" | "blocked" | "suppressed" | "deferred";
   providerId: string | null;
   errorCode: string | null;
   retryable: boolean;
   retryAfterSeconds: number;
 }
+export type NotificationAuthorization =
+  | { action: "send" }
+  | { action: "defer"; reason: string; notBefore: string }
+  | { action: "block" | "suppress"; reason: string };
 export interface NotificationOutboxStore {
   claim(): Promise<DeliveryLease | null>;
-  authorize(row: DeliveryLease): Promise<boolean>;
+  authorize(row: DeliveryLease): Promise<NotificationAuthorization>;
   finish(row: DeliveryLease, completion: DeliveryCompletion): Promise<boolean>;
 }
 export class NotificationDeliveryError extends Error {
@@ -93,44 +105,66 @@ export async function processNextNotification(
         retryable: false,
         retryAfterSeconds: 0,
       };
-    else if (!(await store.authorize(row)))
-      completion = {
-        outcome: "suppressed",
-        providerId: null,
-        errorCode: "notification_disabled",
-        retryable: false,
-        retryAfterSeconds: 0,
-      };
     else {
-      const receipt = receiptSchema.parse(
-        await Promise.race([
-          provider.send(
-            {
-              eventId: row.event_id,
-              userId: row.user_id,
-              moduleId: row.module_id,
-              severity: row.severity,
-              title: row.title,
-              text: row.body,
-            },
-            row.idempotency_key,
-            controller.signal,
-          ),
-          new Promise<never>((_, reject) => {
-            timer = setTimeout(() => {
-              controller.abort();
-              reject(new Error("timeout"));
-            }, timeoutMs);
-          }),
-        ]),
-      );
-      completion = {
-        outcome: receipt.status,
-        providerId: receipt.providerId,
-        errorCode: null,
-        retryable: false,
-        retryAfterSeconds: 0,
-      };
+      const authorization = await store.authorize(row);
+      if (authorization.action !== "send") {
+        const delay =
+          authorization.action === "defer"
+            ? Math.min(
+                86400,
+                Math.max(
+                  1,
+                  Math.ceil(
+                    (Date.parse(authorization.notBefore) - Date.now()) / 1000,
+                  ),
+                ),
+              )
+            : 0;
+        completion = {
+          outcome:
+            authorization.action === "defer"
+              ? "deferred"
+              : authorization.action === "block"
+                ? "blocked"
+                : "suppressed",
+          providerId: null,
+          errorCode: authorization.reason,
+          retryable: false,
+          retryAfterSeconds: Number.isFinite(delay) ? delay : 300,
+        };
+      } else {
+        const receipt = receiptSchema.parse(
+          await Promise.race([
+            provider.send(
+              {
+                eventId: row.event_id ?? row.digest_id!,
+                kind: row.digest_id ? "digest" : "alert",
+                destination: row.destination,
+                userId: row.user_id,
+                moduleId: row.module_id,
+                severity: row.severity,
+                title: row.title,
+                text: row.body,
+              },
+              row.idempotency_key,
+              controller.signal,
+            ),
+            new Promise<never>((_, reject) => {
+              timer = setTimeout(() => {
+                controller.abort();
+                reject(new Error("timeout"));
+              }, timeoutMs);
+            }),
+          ]),
+        );
+        completion = {
+          outcome: receipt.status,
+          providerId: receipt.providerId,
+          errorCode: null,
+          retryable: false,
+          retryAfterSeconds: 0,
+        };
+      }
     }
   } catch (error) {
     const retryAfter =

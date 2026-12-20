@@ -114,6 +114,7 @@ export function databaseError(error: {
       "memory_disabled",
       "outbox_not_retryable",
       "effect_conflict",
+      "email_not_verified",
     ].includes(code)
   )
     throw new HttpError(409, code);

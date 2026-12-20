@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20 — Notification policy backend
+
+- Versioned global opt-in/pause/severity/channel frequency, IANA quiet hours, verified confirmed-email binding and expiring single-use Telegram webhook linking; owner-only APIs and RLS.
+- Source-authorized bounded daily/weekly digest envelopes with frozen content/recipient/policy, stable retry keys and atomic member acceptance. Provider-attempt budgets remain separate from lease/deferral history; cursor history added.
+- SQL/worker policy, recipient, DST, dedupe, tenant isolation and late-lease rollback tests; docs/runbooks/handoff updated. No UI or live provider activation.
+
 ## 2026-12-20
 
 - Created repository foundation and architectural documentation.

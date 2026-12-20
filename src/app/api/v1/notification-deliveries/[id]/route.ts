@@ -28,8 +28,20 @@ export async function GET(
       .eq("user_id", user.id)
       .eq("delivery_id", id)
       .order("attempt", { ascending: false })
-      .limit(20);
+      .limit(21);
     if (attempts.error) databaseError(attempts.error);
-    return json({ item: row.data, attempts: attempts.data });
+    const membership = await client
+      .from("notification_digest_items")
+      .select("digest_id")
+      .eq("user_id", user.id)
+      .eq("delivery_id", id)
+      .maybeSingle();
+    if (membership.error) databaseError(membership.error);
+    return json({
+      item: row.data,
+      attempts: attempts.data?.slice(0, 20),
+      moreAttempts: (attempts.data?.length ?? 0) > 20,
+      digestId: row.data.digest_id ?? membership.data?.digest_id ?? null,
+    });
   })(request);
 }

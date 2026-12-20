@@ -6,6 +6,7 @@ const tables = {
   events: "domain_events",
   notifications: "notification_events",
   results: "module_results",
+  digests: "notification_digests",
 } as const;
 export async function readEventPage(
   request: Request,

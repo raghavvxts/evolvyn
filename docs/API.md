@@ -39,3 +39,7 @@ Evidence, personal memory, scoped user-attested skill claims and versioned prefe
 ## Results, domain events and notifications
 
 Implemented owner-only paginated result/event/notification lists, event and consumer details, alert/source/delivery history and manual retry of dead consumers or failed/blocked channels. All reads verify session/RLS; retry POSTs enforce Origin and ownership. No public publish/send/complete endpoint. See EVENTS-OUTBOX.md for exact paths, cursor conventions, caps and states. These are backend APIs, not a designed notification-center UI. Internal dispatch response now reports {prepared,stages}.
+
+## Notification preferences, recipients and digests
+
+See [NOTIFICATION-POLICY.md](NOTIFICATION-POLICY.md) for complete request/default/version contracts. GET/PUT /api/v1/notification-preferences manages global settings; GET/POST/DELETE /api/v1/notification-destinations/:channel inspects, verifies/links and unlinks. No arbitrary recipient payload. GET /api/v1/notification-digests and /:id expose owner batch history/membership; GET /api/v1/notification-deliveries/:id/attempts paginates growing lease history. POST /api/webhooks/telegram verifies the server secret before parsing and consumes only private-chat /start linking codes; other commands are not implemented. This endpoint does not use browser Origin/cookie authentication; all owner mutations do.

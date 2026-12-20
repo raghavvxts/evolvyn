@@ -7,12 +7,20 @@ import type {
   DeliveryLease,
   DomainEventStore,
   NotificationOutboxStore,
+  NotificationAuthorization,
 } from "../notifications/worker";
 import { databaseError } from "./http";
 const leaseSchema = z.object({ id: z.uuid(), lease_token: z.uuid() });
 const deliverySchema = leaseSchema.extend({
   user_id: z.uuid(),
-  event_id: z.uuid(),
+  event_id: z.uuid().nullable(),
+  digest_id: z.uuid().nullable(),
+  destination: z.object({
+    id: z.uuid(),
+    version: z.number().int().positive(),
+    channel: z.enum(["telegram", "email"]),
+    address: z.string().min(1).max(320),
+  }),
   module_id: z.string(),
   channel: z.enum(["telegram", "email"]),
   idempotency_key: z.string().min(1),
@@ -55,13 +63,23 @@ export class SupabaseNotificationOutboxStore implements NotificationOutboxStore 
     if (error) databaseError(error);
     return z.array(deliverySchema).max(1).parse(data)[0] ?? null;
   }
-  async authorize(row: DeliveryLease): Promise<boolean> {
+  async authorize(row: DeliveryLease): Promise<NotificationAuthorization> {
     const { data, error } = await this.client.rpc(
-      "authorize_notification_delivery",
+      "check_notification_delivery",
       { p_id: row.id, p_token: row.lease_token },
     );
     if (error) databaseError(error);
-    return z.boolean().parse(data);
+    return z
+      .discriminatedUnion("action", [
+        z.object({ action: z.literal("send") }),
+        z.object({
+          action: z.literal("defer"),
+          reason: z.string(),
+          notBefore: z.iso.datetime({ offset: true }),
+        }),
+        z.object({ action: z.enum(["block", "suppress"]), reason: z.string() }),
+      ])
+      .parse(data);
   }
   async finish(
     row: DeliveryLease,

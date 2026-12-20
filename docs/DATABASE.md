@@ -4,7 +4,7 @@
 
 `0001_foundation.sql` and `0002_auth_and_jobs.sql` execute successfully in PGlite tests. They have not been applied to a cloud database. Auth users own module configurations; configs own jobs and resources. Jobs own execution history; notification events own channel deliveries. Module IDs are seeded for all eleven modules. Composite owner foreign keys prevent cross-tenant relationships even for service writes.
 
-RLS: authenticated owners read their rows; resources allow direct owner changes; 0002 revokes direct config writes in favor of a validated owner RPC. Jobs, executions, events, deliveries and audit are server-write only. Service-role credentials bypass RLS and must never reach clients. 0002 implements enqueue, due scheduling, claims, lease completion, expiry reaping, manual retry and durable rate limits. Telegram linking is pending. No cloud schedule is activated by migrations.
+RLS: authenticated owners read their rows; resources allow direct owner changes; 0002 revokes direct config writes in favor of a validated owner RPC. Jobs, executions, events, deliveries and audit are server-write only. Service-role credentials bypass RLS and must never reach clients. 0002 implements enqueue, due scheduling, claims, lease completion, expiry reaping, manual retry and durable rate limits. Secure Telegram linking is implemented by the later notification-policy migration; live bot setup remains pending. No cloud schedule is activated by migrations.
 
 ## Durable lifecycle migration
 
@@ -20,7 +20,7 @@ Use keyset pagination, never unbounded histories. Queue claim index trades stric
 
 Create disposable cloud Supabase project; run migrations through Supabase migration tooling or SQL editor with tracked versions. Test anonymous denial, owner access, cross-tenant reads/writes, composite FK failures, queue concurrency, rollback and query plans. Back up before production changes. Prefer additive expand/contract changes; roll forward fixes. Actual PostgreSQL SQL/RLS runs in PGlite tests with simulated Supabase auth roles and uid. No live Supabase check or independent-session concurrency test has run.
 
-Pending schema: channel preferences/quiet hours, integration secret references, linking codes and update dedupe, subscription/price/uptime/domain records, AI budget reservations and token usage. Add these before implementing their workflows.
+Pending schema: integration secret references, subscription/price/uptime/domain records, AI budget reservations and token usage. Channel preferences/quiet hours, verified recipients, linking codes and update dedupe now exist in the notification-policy migration. Add these before implementing their workflows.
 
 ## Consolidation migration proposal (no new migration yet)
 
@@ -53,3 +53,13 @@ Owner/module/effect, owner/result/event-key, owner/event/consumer/version and al
 Index paths: module results and events use owner/created_at/id history indexes; canonical results use owner/module/effect uniqueness; events use owner/result/event-key uniqueness; queue due and expiry scans use partial pending/running indexes with a stable time cutoff; receipt uniqueness and owner/attempt FK indexes support detail/history/cascade; source links have forward/reverse owner indexes; deliveries add source FK/lease expiry indexes. No payload JSON or status-only full index. Actual hosted load/query-plan verification remains pending. Source job retention now needs coordination with event/outbox retention; the earlier 30-day detailed-run goal cannot be implemented as an independent cascade job purge.
 
 Both producer completion and event consumption use subtransaction rollback on final lease loss; final conditional state writes check current token/status/expiry. Delivery state/history also commits under a live lease. PGlite regression tests execute all migrations and simulate late revocation with test triggers; these are functional SQL/RLS tests, not independent-session SKIP LOCKED or hosted advisor proofs. See EVENTS-OUTBOX.md for exact schemas/state flow and remaining setup.
+
+## Notification policy migration
+
+20261220064633_notification_policy.sql adds owner-RLS notification_preferences (monotonic version/settings), notification_destinations (verified address/revision tombstones), notification_digests (frozen bounded content/policy/recipient) and notification_digest_items (unique member delivery, ordered <=10). Private RLS token/update tables support hashed expiring single-use Telegram linking without API role reads. No personal memory/preference table is rewritten.
+
+All writes use private fixed-search-path definer implementations behind explicit invoker wrappers; owner functions derive auth.uid. Direct DML is revoked for every API role. Even service-role direct reads of new recipient/policy/digest tables are revoked; narrow service RPCs expose only claimed verified recipients. Composite owner FKs enforce recipient/batch/member ownership. API roles cannot forge verification or membership.
+
+Destination (owner,channel), unique verified (channel,address), batch envelope uniqueness and unique member delivery enforce lookup/dedupe paths. New (owner,created_at desc,id desc) digest index and (owner,delivery,started_at desc,id desc) attempt index support cursors. Reverse owner/destination and owner/batch indexes support FK joins; existing partial pending/expiry indexes remain the execution access paths. No settings JSON index: one PK lookup per owner. Send/failure counters add writes but avoid indexing every policy field. Inspect real hosted EXPLAIN plans/backlog before adding indexes.
+
+Digest envelopes permit event_id null only when digest_id is present; members retain their original event/source identity. Member deletion removes membership; frozen-count mismatch blocks any subsequent send. Coordinated retention must erase/archive frozen text and dedupe evidence together. Source deletion is not permission to send stale frozen content. Apply all migrations in order to a disposable cloud project first; no old migration is edited and no hosted database has been migrated.

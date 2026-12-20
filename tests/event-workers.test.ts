@@ -102,6 +102,13 @@ const row: DeliveryLease = {
   lease_token: "lease",
   user_id: "owner",
   event_id: "alert",
+  digest_id: null,
+  destination: {
+    id: "destination",
+    version: 1,
+    channel: "telegram",
+    address: "123",
+  },
   module_id: "uptime-guardian",
   channel: "telegram",
   idempotency_key: "stable-delivery",
@@ -113,7 +120,10 @@ function fixture(authorized = true, leaseValid = true) {
   let completed: DeliveryCompletion | undefined;
   const store: NotificationOutboxStore = {
     claim: async () => row,
-    authorize: async () => authorized,
+    authorize: async () =>
+      authorized
+        ? { action: "send" }
+        : { action: "suppress", reason: "notification_disabled" },
     finish: async (_, value) => {
       completed = value;
       return leaseValid;
@@ -274,4 +284,30 @@ test("dispatcher rotates queues and respects the remaining execution budget", as
     () => 0,
   );
   assert.equal(calls, 0);
+});
+
+test("late quiet-hour policy defers without invoking a provider", async () => {
+  let called = false;
+  const f = fixture();
+  f.store.authorize = async () => ({
+    action: "defer",
+    reason: "quiet_hours",
+    notBefore: new Date(Date.now() + 60000).toISOString(),
+  });
+  await processNextNotification(
+    f.store,
+    new Map([
+      [
+        "telegram",
+        adapter(async () => {
+          called = true;
+          return { id: "send", status: "accepted", providerId: "pid" };
+        }),
+      ],
+    ]),
+  );
+  assert.equal(called, false);
+  assert.equal(f.get()?.outcome, "deferred");
+  assert.equal(f.get()?.errorCode, "quiet_hours");
+  assert.ok((f.get()?.retryAfterSeconds ?? 0) > 0);
 });

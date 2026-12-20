@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
+import { notificationDefaults } from "../src/domains/notifications/schemas";
 import { createTestDatabase, withRole, alice, bob } from "./helpers/database";
 const config = {
   enabled: true,
@@ -144,8 +145,12 @@ test("lease-fenced results, domain events and notification outbox", async (t) =>
     providerId: string | null = "provider-123",
   ) =>
     (
-      await service(() =>
-        db.query<{ ok: boolean }>(
+      await service(async () => {
+        await db.query("select public.authorize_notification_delivery($1,$2)", [
+          row.id,
+          row.lease_token,
+        ]);
+        return db.query<{ ok: boolean }>(
           "select public.finish_notification_delivery($1,$2,$3,$4,$5,$6,$7) as ok",
           [
             row.id,
@@ -156,8 +161,8 @@ test("lease-fenced results, domain events and notification outbox", async (t) =>
             retryable,
             retryAfter,
           ],
-        ),
-      )
+        );
+      })
     ).rows[0]!.ok;
   const count = async (table: string) =>
     Number(
@@ -176,6 +181,40 @@ test("lease-fenced results, domain events and notification outbox", async (t) =>
             JSON.stringify(config),
           ]),
         );
+    for (const user of [alice, bob]) {
+      await db.query(
+        "update auth.users set email=$2,email_confirmed_at=now() where id=$1",
+        [user, `${user}@example.test`],
+      );
+      const settings = structuredClone(notificationDefaults);
+      settings.channels.email.enabled =
+        settings.channels.telegram.enabled = true;
+      settings.channels.email.frequency = "immediate";
+      await as(user, () =>
+        db.query("select public.update_notification_preferences(0,$1::jsonb)", [
+          JSON.stringify(settings),
+        ]),
+      );
+      await as(user, () =>
+        db.query(
+          "select public.set_notification_destination('email',0,'bind_email')",
+        ),
+      );
+      const hash = user === alice ? "a".repeat(64) : "b".repeat(64);
+      await as(user, () =>
+        db.query(
+          "select public.set_notification_destination('telegram',0,'link_telegram',$1)",
+          [hash],
+        ),
+      );
+      await service(() =>
+        db.query("select public.consume_telegram_link($1,$2,$3)", [
+          user === alice ? 1 : 2,
+          hash,
+          user === alice ? "123" : "456",
+        ]),
+      );
+    }
     t.beforeEach(async () => {
       await db.exec(
         "delete from public.notification_events; delete from public.jobs; delete from public.api_rate_limits;",

@@ -14,7 +14,7 @@ Supabase Cron is the proposed frequent cloud clock. The SQL scheduler atomically
 
 Worker claims use FOR UPDATE SKIP LOCKED, priority and due time, increment attempts and assign expiring leases with unique tokens. Completion must match lease token; stale workers cannot commit results. Bounded handlers use AbortSignal, deadlines and concurrency limits. Reapers reclaim expired leases; exponential backoff includes jitter; provider-specific Retry-After handling remains pending. Attempts exhausted become dead letters. Authorized manual retry creates a new attempt linked to the original job, retaining history and dedupe identity.
 
-The worker now commits bounded module results, typed domain events and pending consumer receipts atomically under the job lease. A consumer transaction atomically creates alert/source links/channel outbox rows and its completed receipt. Target notification flow (not implemented): independent channel deliveries apply preferences, quiet hours and digest policy. Provider acceptance is distinct from delivered status. Authenticated, deduplicated webhook updates queue longer work, and acknowledgements update shared alert rows for both interfaces.
+The worker now commits bounded module results, typed domain events and pending consumer receipts atomically under the job lease. A consumer transaction atomically creates alert/source links/channel outbox rows and its completed receipt. Independent channel outbox deliveries now apply global/module preferences, verified recipients, quiet hours and frozen digest policy. Provider acceptance is distinct from delivered status. Telegram linking is authenticated and update-deduplicated; longer command jobs and synchronized acknowledgements remain planned.
 
 ## Planned storage
 
@@ -39,3 +39,7 @@ Manual personal context now has strict domain schemas, canonical preference defa
 ## Implemented event/outbox coordination
 
 See EVENTS-OUTBOX.md for transaction boundaries, explicit finding/consumer contracts, dedupe keys, leases/retry/recovery, current APIs and limits. The existing cloud dispatcher now prepares all queues and rotates module, event and channel stages within its deadline. No new scheduler/service or live provider binding. The private completion helper also backs legacy finish_job, preventing an unfenced success path. Current operational events do not ingest or copy personal memory; consent/epoch/deletion integration remains mandatory before adding those event types.
+
+## Global notification policy
+
+Website alert creation remains independent of external channels. A separate owner policy and verified destination registry gate the transactional outbox; quiet hours and digest timing are PostgreSQL/IANA calculations, independent of browsers. The same cloud claim worker builds <=10-item frozen batches and leases their own envelopes. Shared typed authorization returns send/defer/block/suppress immediately before provider access, binds recipient revision and preserves independent channel outcomes. Telegram webhook currently handles secure account linking only; arbitrary chat IDs/addresses are never accepted from owner APIs. See NOTIFICATION-POLICY.md for locks, retries and honest deployment limits.
