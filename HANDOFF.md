@@ -6,7 +6,7 @@ Updated: 2026-12-20, Asia/Kolkata.
 
 Hosted verification and outbound transport preparation. Existing six-system modular monolith, all eleven original modules, manual evidence/personal memory/preferences, Supabase SSR Auth, durable jobs, lease-fenced domain events and global notification policy/digests remain intact. No UI or HTML visual design started.
 
-Canonical repository: https://github.com/raghavvxts/evolvyn.git, main, normal non-force pushes. Previous checkpoint 65643ad records notification implementation f03c2cd and passing CI 50595388811. Current implementation is locally verified; final commit/push and CI status are recorded below after execution. Read AGENTS.md, docs/HOSTED-VERIFICATION.md, DELIVERY-ADAPTERS.md, NOTIFICATION-POLICY.md and EVENTS-OUTBOX.md. MEMORY-API.md/PERSONAL-MEMORY.md remain authoritative for private context.
+Canonical repository: https://github.com/raghavvxts/evolvyn.git, main, normal non-force pushes. Previous checkpoint 65643ad records notification implementation f03c2cd and passing CI 50595388811. Implementation d984084 was normally pushed to evolvyn/main and local/remote equality verified. GitHub Actions run [50626085869](https://github.com/raghavvxts/evolvyn/actions/runs/50626085869) passed clean install, full checks and dependency audit. This documentation follow-up records that checkpoint; hosted execution remains blocked. Read AGENTS.md, docs/HOSTED-VERIFICATION.md, DELIVERY-ADAPTERS.md, NOTIFICATION-POLICY.md and EVENTS-OUTBOX.md. MEMORY-API.md/PERSONAL-MEMORY.md remain authoritative for private context.
 
 ## Hosted access: blocked, not verified
 
@@ -33,7 +33,7 @@ Changed: core/services.ts unknown lookup status (not a SQL state or valid send r
 
 ## Checks actually executed
 
-Final Node 24 npm run check passed: strict route/type generation, **92 unit/SDK/PostgreSQL/security tests**, ESLint, Prettier, Next production build and **2 production HTTP smoke tests**. npm audit --audit-level=high reports zero vulnerabilities. Targeted SQL/adapter/worker run passed 33 tests before the additional catalog SQL check. All SQL tests apply all six migrations and actual simulated API roles.
+Final Node 24 npm run check passed: strict route/type generation, **92 unit/SDK/PostgreSQL/security tests**, ESLint, Prettier, Next production build and **2 production HTTP smoke tests**. npm audit --audit-level=high reports zero vulnerabilities. Documentation links and git diff --check passed; remote implementation CI also passed. Targeted SQL/adapter/worker run passed 33 tests before the additional catalog SQL check. All SQL tests apply all six migrations and actual simulated API roles.
 
 npm run verify:hosted was executed without configuration and correctly reported not_run/hosted_configuration_required (exit 2). This is a guard result, **not a hosted pass**. No live API send, email inbox arrival, sender verification, Telegram registration/link delivery, hosted advisors or independent-session concurrency verified.
 
