@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20 — Hosted verification and transport preparation
+
+- Guarded disposable Supabase Auth/PostgREST/RLS verification runner plus read-only catalog report; missing cloud configuration reports not_run. No hosted migration or verification claimed.
+- Native-fetch Telegram/Resend plain-text transport classes and mocked HTTP tests, safe setup-status API, bounded responses and acceptance/uncertainty handling. Live registration remains disabled.
+- Immutable retry-guard migration prevents blind owner retry of uncertain external acceptance. Updated RLS/worker tests, deployment docs and handoff; no UI or paid provisioning.
+
 ## 2026-12-20 — Notification policy backend
 
 - Versioned global opt-in/pause/severity/channel frequency, IANA quiet hours, verified confirmed-email binding and expiring single-use Telegram webhook linking; owner-only APIs and RLS.

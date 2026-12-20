@@ -66,6 +66,7 @@ export class NotificationDeliveryError extends Error {
   constructor(
     public retryable: boolean,
     public retryAfterSeconds = 0,
+    public uncertain = false,
   ) {
     super("Notification provider unavailable");
   }
@@ -87,6 +88,7 @@ export async function processNextNotification(
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   let completion: DeliveryCompletion;
+  let requestStarted = false;
   try {
     const provider = providers.get(row.channel);
     if (!provider)
@@ -133,6 +135,7 @@ export async function processNextNotification(
           retryAfterSeconds: Number.isFinite(delay) ? delay : 300,
         };
       } else {
+        requestStarted = true;
         const receipt = receiptSchema.parse(
           await Promise.race([
             provider.send(
@@ -172,14 +175,18 @@ export async function processNextNotification(
       Number.isFinite(error.retryAfterSeconds)
         ? Math.min(86400, Math.max(0, Math.ceil(error.retryAfterSeconds)))
         : 0;
+    const uncertain =
+      requestStarted &&
+      (controller.signal.aborted ||
+        !(error instanceof NotificationDeliveryError) ||
+        error.uncertain);
     completion = {
-      outcome: "failed",
+      outcome: uncertain ? "blocked" : "failed",
       providerId: null,
-      errorCode: controller.signal.aborted
-        ? "delivery_timeout"
-        : "provider_error",
+      errorCode: uncertain ? "delivery_uncertain" : "provider_error",
       retryable:
-        error instanceof NotificationDeliveryError ? error.retryable : true,
+        !uncertain &&
+        (error instanceof NotificationDeliveryError ? error.retryable : true),
       retryAfterSeconds: retryAfter,
     };
   } finally {

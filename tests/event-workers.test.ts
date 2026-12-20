@@ -214,9 +214,10 @@ test("provider acceptance uses stable idempotency and does not claim recipient d
       ["telegram", adapter(async () => ({ id: "x", status: "accepted" }))],
     ]),
   );
-  assert.equal(invalid.get()?.outcome, "failed");
+  assert.equal(invalid.get()?.outcome, "blocked");
+  assert.equal(invalid.get()?.errorCode, "delivery_uncertain");
 });
-test("provider outages, Retry-After and deadline are sanitized, retryable and lease fenced", async () => {
+test("explicit rate limits retry; uncertain deadlines block and retain the lease fence", async () => {
   const failed = fixture();
   await processNextNotification(
     failed.store,
@@ -250,7 +251,9 @@ test("provider outages, Retry-After and deadline are sanitized, retryable and le
     "lease_lost",
   );
   assert.equal(signal?.aborted, true);
-  assert.equal(timeout.get()?.errorCode, "delivery_timeout");
+  assert.equal(timeout.get()?.errorCode, "delivery_uncertain");
+  assert.equal(timeout.get()?.retryable, false);
+  assert.equal(timeout.get()?.outcome, "blocked");
 });
 test("dispatcher rotates queues and respects the remaining execution budget", async () => {
   for (let offset = 0; offset < 3; offset++) {

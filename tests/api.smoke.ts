@@ -126,6 +126,7 @@ test("production HTTP routes enforce auth, CSRF, worker secret and validation", 
     for (const path of [
       "/api/v1/session",
       "/api/v1/notification-preferences",
+      "/api/v1/notification-setup",
       "/api/v1/notification-digests",
       "/api/v1/notification-deliveries/11111111-1111-4111-8111-111111111111/attempts",
       "/api/v1/notification-destinations/email",

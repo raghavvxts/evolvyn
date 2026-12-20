@@ -9,3 +9,5 @@ Architecture consolidation is documented in [docs/CONSOLIDATION.md](docs/CONSOLI
 [Domain events and transactional outbox](docs/EVENTS-OUTBOX.md) now persist module results, leased consumer work and deduplicated alert/channel delivery history with retry/recovery. No live source/channel adapter is enabled; global notification policy and hosted validation remain pending. No UI design.
 
 Global operational notification preferences, verified email/Telegram destinations, IANA quiet hours and bounded daily/weekly digest outbox are implemented server-side. See [policy/API guide](docs/NOTIFICATION-POLICY.md). Channels default off; actual providers, hosted setup and real delivery verification remain pending. No visual UI has been started.
+
+Telegram/Resend plain-text transport classes now have mocked HTTP coverage; they remain disconnected from dispatch pending hosted verification and delivery safeguards. See [hosted verification](docs/HOSTED-VERIFICATION.md) and [delivery setup](docs/DELIVERY-ADAPTERS.md). No cloud project or real delivery has been configured.

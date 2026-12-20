@@ -726,6 +726,40 @@ test("global notification policy, verified destinations, quiet hours and digest 
       },
     );
     await t.test(
+      "uncertain external acceptance cannot be retried without reconciliation",
+      async () => {
+        await bind();
+        await save();
+        await alert();
+        const row = (await claim())[0]!;
+        await authorize(row);
+        await service(() =>
+          db.query(
+            "select public.finish_notification_delivery($1,$2,'blocked',null,'delivery_uncertain',false,0)",
+            [row.id, row.lease_token],
+          ),
+        );
+        await assert.rejects(
+          owner(() =>
+            db.query("select public.retry_notification_delivery($1)", [row.id]),
+          ),
+          /outbox_not_retryable/,
+        );
+        assert.equal((await state(row.id)).status, "blocked");
+        assert.deepEqual(await claim(), []);
+        await db.query(
+          "update public.notification_deliveries set error_code='legacy_delivery_uncertain' where id=$1",
+          [row.id],
+        );
+        await assert.rejects(
+          owner(() =>
+            db.query("select public.retry_notification_delivery($1)", [row.id]),
+          ),
+          /outbox_not_retryable/,
+        );
+      },
+    );
+    await t.test(
       "new tables enforce owner RLS; private policy and token storage cannot be read or forged",
       async () => {
         await bind();
