@@ -1,6 +1,6 @@
 # Deployment runbook
 
-Status: no cloud accounts connected, no deployment, no secrets configured. Production URL unavailable. Development checks run locally; production must be cloud-only.
+Status: free disposable Mumbai Supabase project migrated and native-role RLS verified; see HOSTED-RESULTS.md. No production deployment or server/provider secrets configured. Production URL unavailable. Development checks run locally; production must be cloud-only.
 
 1. Next.js App Router API runtime is implemented. Run npm ci and npm run check on Node 24 LTS before deployment. Configure Vercel project with Git deploys; Hobby only if usage complies with personal noncommercial terms. No paid plan without approval.
 2. Create Supabase project and apply migrations first in disposable environment. Configure Auth site URL and exact callback allowlist, secure cookies, email confirmation, server-side session verification and custom SMTP. Existing-user-only sign-in is implemented; bootstrap trusted users via the Supabase Dashboard and disable open Auth registration. See AUTH.md for PKCE callback/template setup. Never use development callback URLs in production.
@@ -21,7 +21,7 @@ Canonical Git remote is https://github.com/raghavvxts/evolvyn.git. Preserve orig
 
 ## Personal context setup
 
-Apply CLI-created 20261219203147_personal_memory.sql after 0001/0002 in a disposable project first. Keep app_private unexposed; confirm PostgREST grants/public invoker wrappers and Secure user sessions, preference RPC single-row representation, RLS, view invoker behavior and concurrent correction/erase/export locks. No additional environment variables or provider account is required for manual memory. Default collection/personalization is off; do not backfill users to enabled. Reset retains minimum epoch metadata; define backup retention/deletion policy before collecting real private history. Do not enable AI/imports/channel memory commands until their consent/epoch gates and deletion invalidation are implemented. Migration is locally embedded-tested only; no hosted project exists yet.
+Apply CLI-created 20261219203147_personal_memory.sql after 0001/0002 in a disposable project first. Keep app_private unexposed; confirm PostgREST grants/public invoker wrappers and Secure user sessions, preference RPC single-row representation, RLS, view invoker behavior and concurrent correction/erase/export locks. No additional environment variables or provider account is required for manual memory. Default collection/personalization is off; do not backfill users to enabled. Reset retains minimum epoch metadata; define backup retention/deletion policy before collecting real private history. Do not enable AI/imports/channel memory commands until their consent/epoch gates and deletion invalidation are implemented. Migration now also passed the hosted native-role suite; authenticated runtime and concurrent correction/erase/export checks remain pending.
 
 ## Event/outbox rollout
 
@@ -39,6 +39,10 @@ Email binding validates only the authenticated user's confirmed account address.
 
 ## Hosted verification and transport checkpoint
 
-See [HOSTED-VERIFICATION.md](HOSTED-VERIFICATION.md) for the guarded npm run verify:hosted runner, read-only catalog SQL and current CLI remote flags. It has not connected: project creation still needs organization/region selection, and secure project credentials are absent. Apply the new 20261220122948_uncertain_delivery_retry_guard.sql after previous migrations in the disposable target; it preserves leases/keys and blocks blind retry of ambiguous network acceptance. Do not change production or activate cron to run fixtures.
+See [HOSTED-VERIFICATION.md](HOSTED-VERIFICATION.md) for the guarded npm run verify:hosted runner, read-only catalog SQL and current CLI remote flags. The free Mumbai project is created and native-role RLS/anonymous API verification passed. The separate authenticated SDK runner still needs secure server credentials. Apply the new 20261220122948_uncertain_delivery_retry_guard.sql after previous migrations in the disposable target; it preserves leases/keys and blocks blind retry of ambiguous network acceptance. Do not change production or activate cron to run fixtures.
 
 Telegram/Resend transport implementations and mocks exist; the dispatcher map deliberately remains empty. [DELIVERY-ADAPTERS.md](DELIVERY-ADAPTERS.md) lists the durable request journal, atomic quota/pacing, unsubscribe/callback and real-recipient verification required before registration. Presence of keys is not validation or activation; authenticated GET /api/v1/notification-setup exposes only safe setup flags. No live delivery or provider domain/webhook configuration has occurred.
+
+## Verified disposable target
+
+[Hosted results](HOSTED-RESULTS.md) records project qwssgukypaxlnqdvqtsf, all seven applied migrations, canonical history reconciliation, native owner-role tests, anonymous API probes and advisor remediation. Do not relink production or set application production variables to this disposable project implicitly. Keep cron/dispatch off. The project remains empty after fixture rollback and retained for subsequent authenticated/concurrent testing; free-plan pause/limits still apply.

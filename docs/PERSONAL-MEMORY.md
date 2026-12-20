@@ -1,6 +1,6 @@
 # Personal development memory
 
-Status: manual memory/evidence/skill-claim persistence, preferences, inspect/correct/export/delete controls and PostgreSQL RLS tests are implemented. No cloud database deployment, automated imports, recommendations or external skill verification yet. This is distinct from AGENTS.md/HANDOFF.md (developer continuity) and chat history (conversation logs).
+Status: manual memory/evidence/skill-claim persistence, preferences, inspect/correct/export/delete controls and PostgreSQL RLS tests are implemented. Schema and native-role isolation now also verified in a disposable cloud project; no production runtime, automated imports, recommendations or external skill verification yet. This is distinct from AGENTS.md/HANDOFF.md (developer continuity) and chat history (conversation logs).
 
 ## Purpose and ownership
 

@@ -12,7 +12,7 @@ Manual personal development memory/evidence/preferences backend is implemented; 
 
 ## Stack and structure
 
-Strict TypeScript, Zod, Node test runner, ESLint and Prettier are installed. Next.js App Router API runtime and Supabase SSR authentication are implemented; Vercel/Supabase cloud projects are not configured. `src/domains/personal-context` contains strict schemas/defaults; `src/server/personal-context.ts` supports owner APIs; `src/core` contains contracts; `src/modules/<kebab-case-id>` contains modules; `supabase/migrations` contains ordered immutable SQL; `tests` contains automated checks; `docs` explains architecture and operations.
+Strict TypeScript, Zod, Node test runner, ESLint and Prettier are installed. Next.js App Router API runtime and Supabase SSR authentication are implemented; a free disposable Mumbai Supabase verification project is migrated, while production Vercel/Supabase runtime configuration remains pending. `src/domains/personal-context` contains strict schemas/defaults; `src/server/personal-context.ts` supports owner APIs; `src/core` contains contracts; `src/modules/<kebab-case-id>` contains modules; `supabase/migrations` contains ordered immutable SQL; `tests` contains automated checks; `docs` explains architecture and operations.
 
 ## Commands and standards
 
@@ -53,3 +53,9 @@ Claim and immediate pre-send checks enforce global/module policy, threshold, qui
 Read docs/HOSTED-VERIFICATION.md and DELIVERY-ADAPTERS.md. npm run verify:hosted requires a deliberately selected disposable project/ref match and securely injected keys; it creates two fixture Auth users, revokes sessions/deletes them afterward and never sends notifications. Missing configuration means not_run, never a hosted pass. Inspect catalog/advisors and independent-session races separately. No production fixtures, secrets in chat/logs or implicit organization/cost choice.
 
 Transport classes under src/notifications/providers remain unregistered. Do not activate them just because keys exist: durable request/payload/idempotency-window journaling, atomic quotas, unsubscribe/callbacks and real recipient tests are pending. Unknown network acceptance blocks delivery_uncertain; current/legacy uncertain sends cannot owner-retry until reconciliation. Explicit safe 429s use outbox retry. Unknown provider lookup status is not delivered or a database delivery state. No HTML visual design before the skill gate.
+
+## Hosted database checkpoint
+
+See docs/HOSTED-RESULTS.md: disposable Mumbai project qwssgukypaxlnqdvqtsf, $0/month creation quote, seven canonical migrations, native-role RLS/anonymous Data API checks passed. It is not production. Keep dispatch off, no paid upgrade. Owner RPC implementations now live in app_private behind public invoker wrappers; preserve signatures/grants/auth.uid checks. MCP-generated history versions were reconciled to repository filenames after validating the fresh seven-row history; inspect actual history before later pushes.
+
+supabase/verification/roles.sql is a rollback-only owner-run fixture suite requiring an empty disposable queue; it checks populated tenant rows and cleans up on success/failure. Never run it in production. Native-role checks do not prove JWT/Auth flows, two-session races or live delivery. Keep intentional default-deny private/rate tables and query-driven indexes despite informational advisors.

@@ -1,6 +1,6 @@
 # Personal context API
 
-Implemented server-only backend; no UI and no cloud project configured. All routes verify Supabase Auth getUser and use the user client. Every mutation requires the exact APP_URL Origin and application/json, with the shared 8 KiB body limit. Responses are private/no-store JSON. Inspect data is user-owned and user-approved; no external source is fetched.
+Implemented server-only backend; no UI; persistence now also passed native-role checks in a disposable cloud project, with production runtime still unconfigured. All routes verify Supabase Auth getUser and use the user client. Every mutation requires the exact APP_URL Origin and application/json, with the shared 8 KiB body limit. Responses are private/no-store JSON. Inspect data is user-owned and user-approved; no external source is fetched.
 
 ## Routes
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20 — Disposable hosted RLS verification
+
+- Created user-authorized free Mumbai Supabase verification project; applied seven canonical migrations and reconciled MCP history identifiers.
+- Hosted native-role tenant isolation passed for 22 populated tables plus the invoker skill view, with 14 expected permission denials and complete fixture rollback. Anonymous/private-schema API probes passed.
+- Additive owner RPC hardening cleared hosted security warnings; documented remaining informational index/default-deny findings and authenticated/concurrency limits. No UI, production dispatch or provider activation.
+
 ## 2026-12-20 — Hosted verification and transport preparation
 
 - Guarded disposable Supabase Auth/PostgREST/RLS verification runner plus read-only catalog report; missing cloud configuration reports not_run. No hosted migration or verification claimed.

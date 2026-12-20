@@ -1,6 +1,6 @@
 # Telegram and email transport setup
 
-Status: native-fetch Telegram Bot API and replaceable Resend email transport implementations are coded and locally tested with mocked responses. They are **not registered with dispatch**. The provider map remains empty; credentials alone cannot activate sending. No real bot, email provider, sending domain, recipient or production URL was configured/tested. No UI or HTML visual design was started; email transport sends explicit plain text only.
+Status: native-fetch Telegram Bot API and replaceable Resend email transport implementations are coded and locally tested with mocked responses. They are **not registered with dispatch**. The provider map remains empty; credentials alone cannot activate sending. No real bot, email provider, sending domain, recipient or production URL was configured/tested. A disposable database now passes hosted native-role RLS; authenticated runtime and concurrency verification remain pending. No UI or HTML visual design was started; email transport sends explicit plain text only.
 
 ## Implemented behavior
 
@@ -16,7 +16,7 @@ GET /api/v1/notification-setup verifies owner identity and exposes transport cap
 
 ## Required activation work
 
-Before registering either transport, finish hosted migration/RLS verification, then implement durable provider-attempt reservations shared across dispatchers. Freeze the actual provider request (sender, recipient, body, links, branding, provider account and key) before the first network call; a deployment/config change must not silently change a request under the same idempotency key. Track first attempt and reconciliation state. Respect Resend's documented 24-hour idempotency window: after expiry/ambiguous acceptance, block for reconciliation rather than inventing a new key or resending. Telegram has no sendMessage idempotency key and needs conservative uncertainty handling, including a successful request followed by database completion failure. Current transport tests are not a durable exactly-once guarantee.
+Before registering either transport, finish authenticated hosted runtime/concurrency verification (native-role migration/RLS is now verified), then implement durable provider-attempt reservations shared across dispatchers. Freeze the actual provider request (sender, recipient, body, links, branding, provider account and key) before the first network call; a deployment/config change must not silently change a request under the same idempotency key. Track first attempt and reconciliation state. Respect Resend's documented 24-hour idempotency window: after expiry/ambiguous acceptance, block for reconciliation rather than inventing a new key or resending. Telegram has no sendMessage idempotency key and needs conservative uncertainty handling, including a successful request followed by database completion failure. Current transport tests are not a durable exactly-once guarantee.
 
 Add atomic provider-wide quota reservations and per-chat pacing before live activation. Revalidate quotas against the account, reserve conservatively across workers, stop/defer on exhaustion and never enable paid broadcasts/auto-upgrades. No quota counter is implemented in the transport classes; this is an explicit reason they remain unregistered.
 

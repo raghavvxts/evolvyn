@@ -6,7 +6,7 @@ Date: 2026-12-20. Status: reviewed stable checkpoint; architecture proposal reco
 
 Local main was clean at e5047ce, with f4c3633 as its foundation parent. No remote was configured. The user identified https://github.com/raghavvxts/evolvyn.git as the canonical repository. GitHub metadata reported size 0/default main, and git ls-remote returned no refs. Connector credentials were read-only; local gh API authentication reported push/admin permission. Preserve both commits; set origin to the supplied URL and push normally, never force-push or reinitialize.
 
-The Supabase connector currently lists zero projects. Therefore there is no live schema to inspect, compare or migrate. Two local migration files are authoritative implementation evidence, not proof of cloud deployment. No Vercel project, live bot, email sender, AI account, production cron or Cloudflare protection is configured. The repository name does not implicitly rename the product: APP_NAME still controls branding.
+The earlier reconnaissance found no cloud project. A free disposable Mumbai project now has seven applied migrations and verified native-role RLS; HOSTED-RESULTS.md records exact scope. Production Auth/runtime and concurrent verification remain pending. No Vercel project, live bot, email sender, AI account, production cron or Cloudflare protection is configured. The repository name does not implicitly rename the product: APP_NAME still controls branding.
 
 ## Implemented versus missing
 

@@ -1,12 +1,12 @@
 # Hosted Supabase verification
 
-Status, 2026-12-20: the connected Supabase account lists zero projects and one organization. Organization/region selection was requested and remains unanswered. No project was created, no price accepted, no migrations applied remotely and no hosted RLS/advisor pass claimed. Application/provider environment values are absent from this execution environment. Secrets must go through secure server/CLI environment settings, never chat, Git or logs.
+Status, 2026-12-20: user-selected free-only Mumbai project qwssgukypaxlnqdvqtsf is ACTIVE_HEALTHY. All seven migrations applied; hosted native-role RLS and anonymous Data API checks passed, fixtures rolled back, and advisor owner-RPC warnings were remediated. See [HOSTED-RESULTS.md](HOSTED-RESULTS.md) for exact scope, cost, history reconciliation and remaining informational findings. User-JWT Auth/PostgREST happy paths and independent-session races remain unverified. Secrets belong in secure server/CLI settings, never chat, Git or logs.
 
 ## Create and inspect the target
 
 Use a new disposable project, not production. Supabase requires an explicit organization choice before creation; check that organization's current project cost/free allocation and get approval for any nonzero cost. Region must also be selected. Wait for ACTIVE_HEALTHY before SQL. Inspect tables, migration history, issues/logs and exposed schemas first. An existing populated project requires reconciliation, not a blind migration push. Keep app_private unexposed. No paid branch or surprise compute dependency.
 
-The repository contains six ordered migrations, beginning with 0001/0002 and ending with 20261220122948_uncertain_delivery_retry_guard.sql. The final migration only changes the existing owner retry function: delivery_uncertain/legacy_delivery_uncertain cannot be retried without reconciliation. Existing tests apply all files. Never rewrite applied migration files.
+The repository contains seven ordered migrations, beginning with 0001/0002 and ending with 20261220125127_hosted_owner_rpc_hardening.sql. The uncertainty guard denies blind owner retries; the final migration moves the original owner definers behind private implementations/public invoker wrappers. Existing tests apply all files. Never rewrite applied migration files.
 
 ## Apply and inspect
 
@@ -19,7 +19,7 @@ supabase db push --remote --skip-vault
 supabase db advisors --remote --type all --level info
 ```
 
-These are operator instructions, not commands executed against a cloud project in this session. Recheck CLI --help before use because conventions change. Inspect migration history afterward. If using MCP apply_migration instead, compare generated history versions with repository versions and reconcile deliberately before later CLI pushes; never blindly double-apply schema files. Do not activate supabase/cron.sql or any dispatcher during verification.
+These are CLI operator instructions; this milestone used MCP to apply migrations and then reconciled its generated history versions to repository versions. No CLI cloud push was executed. Recheck CLI --help before use because conventions change. Inspect migration history afterward. If using MCP apply_migration instead, compare generated history versions with repository versions and reconcile deliberately before later CLI pushes; never blindly double-apply schema files. Do not activate supabase/cron.sql or any dispatcher during verification.
 
 Run supabase/verification/security.sql with a database-owner connection or MCP execute_sql. It is read-only and lists application tables/RLS, view invoker options, function security/search paths, policies and API-role table/routine grants. Review each result against AGENTS.md; catalog output by itself is not a tenant-isolation test. Check security/performance/health issues through the connector or advisors and keep remediation links in any report. Unavailable checks are not clean results.
 
@@ -42,3 +42,7 @@ Exit 0 means the implemented functional scope passed; exit 2 with hosted_configu
 This runner does not prove multi-session lock races, lease expiry during live concurrent SQL, digest timing, personal-memory happy paths/erase or provider delivery. PGlite covers their existing SQL contracts separately; use independent hosted database sessions to verify SKIP LOCKED, concurrent correlation/batching, advisory lock order, quiet-window transitions, recipient/global/module changes, final fences and coordinated deletion. Test memory with explicit consent and disposable data only. Verify backups/deletion retention and current free quotas before production.
 
 No Vercel deployment, domain, cron, Telegram webhook registration, email sender verification or external delivery is activated by this runner. Cloudflare's final specialized audit remains deferred until implementation/UI/hardening are complete. See DEPLOYMENT.md and DELIVERY-ADAPTERS.md.
+
+## Native database-role suite
+
+Run supabase/verification/roles.sql through an owner connection/MCP execute_sql only on a disposable project with an empty job queue and dispatch disabled. It checks 22 populated owner tables, the invoker skill view, 14 expected privilege denials, resource owner reassignment, stale state/lease refusal, buffered event/outbox transactions and uncertainty retry rules. It uses actual native roles/auth.uid and a successful sentinel exception to roll back every fixture, including Auth rows, audits and rate counters. Post-run cleanup is checked separately. Do not confuse this with JWT signature validation or independent-session concurrency. The identical suite runs in PGlite as a repository test.

@@ -39,3 +39,9 @@ Use PostgreSQL IANA calculations and existing cloud worker, without another sche
 No hosted project or secure provider credentials were available; organization/region selection is required before free-first project creation. Added an explicitly disposable, URL/reference-matched Auth/PostgREST verification runner and read-only catalog report instead of pretending PGlite proves hosted RLS. Fixture cleanup revokes sessions then deletes only run-created accounts, with sanitized failure reporting.
 
 Implemented native-fetch Telegram and replaceable Resend plain-text transports without registering them. Explicit 429 responses can retry; uncertain acceptance blocks, and owner retry now fails closed. Resend's finite idempotency window and Telegram's missing send idempotency mean credentials alone are insufficient: durable request journaling, provider-wide quota reservations, unsubscribe/callbacks and real recipient tests precede activation. No HTML design or new dependency.
+
+## 2026-12-20: disposable hosted database verified
+
+User selected Raghavvxts's Org/Mumbai/free-only; get_cost quoted $0/month. Created qwssgukypaxlnqdvqtsf, applied immutable migrations and moved the original three owner definers into app_private after hosted advisor findings. Public signatures remain invoker wrappers; no schema rewrite or changed ownership behavior. Reconciled only fresh MCP history version identifiers with canonical repository versions to avoid duplicate future pushes.
+
+Used rollback-only native-role fixtures to verify actual hosted RLS without requiring a server secret key or external sends. Explicitly retain authenticated JWT/Auth and multi-session testing as unverified. Retain intentional default-deny tables and query-driven indexes despite informational advisors; do not silence findings by adding permissive policies or speculative indexes. Full evidence and remaining risks: HOSTED-RESULTS.md.
