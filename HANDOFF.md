@@ -6,7 +6,7 @@ Updated: 2026-12-21, Asia/Kolkata.
 
 Real hosted Auth/JWT/SSR/owner API verification passed; independent-session privileged queue races remain blocked on CLI access. Preserve six product systems, eleven module IDs, memory/evidence/consent, durable jobs/events/outbox, quiet hours/digests and unregistered transports. No UI/HTML design, production deployment, dispatch activation, provider send, paid resource or schema/grant change.
 
-Canonical repository: https://github.com/raghavvxts/evolvyn.git, main, normal non-force pushes. Previous checkpoint 269dfe4 records hosted native-role implementation 278ceff and passing CI 50629286667. Current results/files are below; commit/push and CI status are recorded after execution. Read AGENTS.md and docs/HOSTED-AUTH-CONCURRENCY.md, HOSTED-RESULTS.md, HOSTED-VERIFICATION.md before resuming; MEMORY-API.md/PERSONAL-MEMORY.md remain authoritative for private context.
+Canonical repository: https://github.com/raghavvxts/evolvyn.git, main, normal non-force pushes. Previous checkpoint 269dfe4 records hosted native-role implementation 278ceff and passing CI 50629286667. Implementation 5287752 was normally pushed to evolvyn/main with remote/local equality verified. GitHub Actions run [50846175824](https://github.com/raghavvxts/evolvyn/actions/runs/50846175824) passed clean install, full checks and audit. This documentation follow-up records the verified Auth checkpoint and remaining CLI blocker. Read AGENTS.md and docs/HOSTED-AUTH-CONCURRENCY.md, HOSTED-RESULTS.md, HOSTED-VERIFICATION.md before resuming; MEMORY-API.md/PERSONAL-MEMORY.md remain authoritative for private context.
 
 ## Actual hosted state
 

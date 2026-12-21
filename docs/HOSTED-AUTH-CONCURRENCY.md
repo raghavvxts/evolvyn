@@ -46,3 +46,7 @@ These recipes are **prepared, not a completed hosted suite**. Only claim-a's ind
 5. Revoke sessions, delete only exact run-created accounts and scoped counters, remove private credential files, verify zero fixture data, and rerun hosted advisors. Never run these fixtures against production or an active/shared queue.
 
 No new migration, exposed test RPC, weakened RLS grant, paid resource or always-running local worker is needed. CLI access is the remaining dependency for privileged independent-session verification; full timed digests, memory erase/export races, load behavior and delivery reconciliation remain additional coverage.
+
+## Repository checks
+
+Node 24 npm run check passed 97 unit/SDK/PostgreSQL/security tests, two production HTTP smoke tests, strict typecheck, lint, formatting and production build. Audit reported zero vulnerabilities; documentation links and whitespace passed. Implementation 5287752 was normally pushed to evolvyn/main and [CI 50846175824](https://github.com/raghavvxts/evolvyn/actions/runs/50846175824) passed. These checks do not turn the pending privileged queue races into verified cloud results.
