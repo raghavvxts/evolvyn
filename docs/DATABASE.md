@@ -76,4 +76,4 @@ Hosted exact-composite-FK informational suggestions do not justify blind indexin
 
 ## Concurrent verification limits
 
-User-JWT owner API isolation and simultaneous expected-version writes now pass. Native database-role RLS remains verified. The independent-session claim attempt failed to observe overlap, and is not a concurrency pass. Prepared claim/version/lease/disable SQL files require distinct live connections, explicit marker/PID evidence, isolated fixture owners and cleanup. CLI authentication is pending. See HOSTED-AUTH-CONCURRENCY.md; no schema or grants changed for these tests.
+User-JWT owner API isolation and simultaneous expected-version writes now pass. Native database-role RLS remains verified. The earlier connector attempt did not observe overlap and was not a pass. The subsequent CLI runner verified all four queue/version/lease/disable pairs with distinct live connections, explicit marker/PID evidence, isolated fixture owners and cleanup. See HOSTED-QUEUE-RACES.md. See HOSTED-AUTH-CONCURRENCY.md; no schema or grants changed for these tests.

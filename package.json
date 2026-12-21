@@ -14,7 +14,8 @@
     "start": "next start",
     "test:api": "tsx --test tests/api.smoke.ts",
     "verify:hosted": "tsx scripts/verify-hosted.ts",
-    "verify:hosted:auth": "tsx scripts/verify-hosted-auth.ts"
+    "verify:hosted:auth": "tsx scripts/verify-hosted-auth.ts",
+    "verify:hosted:races": "tsx scripts/verify-hosted-races.ts"
   },
   "keywords": [],
   "author": "",

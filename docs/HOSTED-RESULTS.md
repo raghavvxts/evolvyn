@@ -47,9 +47,9 @@ Informational findings remain and were reviewed:
 
 ## Limits and exact next steps
 
-At this database checkpoint, the user-JWT runner had not run. The later Auth continuation now verifies real password/JWT/SSR and owner API boundaries with a publishable-key runner; see HOSTED-AUTH-CONCURRENCY.md. Email-link/PKCE, independent-session queue/load tests and real delivery remain pending. No production key was configured. Digest rows in the hosted suite are explicit synthetic owner fixtures; full timed batching/DST/final-fence behavior remains covered locally and needs hosted concurrency verification.
+At this database checkpoint, the user-JWT runner had not run. The later Auth continuation now verifies real password/JWT/SSR and owner API boundaries with a publishable-key runner; see HOSTED-AUTH-CONCURRENCY.md. Independent-session queue/lease/disable verification subsequently passed (HOSTED-QUEUE-RACES.md). Email-link/PKCE, broader concurrency/load and real delivery remain pending. No production key was configured. Digest rows in the hosted suite are explicit synthetic owner fixtures; full timed batching/DST/final-fence behavior remains covered locally and needs hosted concurrency verification.
 
-Next: securely configure disposable Auth/API credentials and run the prepared runner, then independent-session claims, advisory locks, batching/disable/recipient races and late-lease tests. Add durable provider request journaling/quotas/unsubscribe/callbacks before registering transports. Keep dispatch disabled and the project free-only. UI, final specialized audit and production deployment remain later stages.
+Next: broaden any remaining authenticated worker/API paths and verify consumer/digest/recipient and memory races. Queue/version/lease/disable pairs now have separate independent-session evidence in HOSTED-QUEUE-RACES.md. Add durable provider request journaling/quotas/unsubscribe/callbacks before registering transports. Keep dispatch disabled and the project free-only. UI, final specialized audit and production deployment remain later stages.
 
 ## Repository verification
 
@@ -58,3 +58,7 @@ Node 24 npm run check passed 93 unit/SDK/SQL/security tests, two production HTTP
 ## Auth continuation
 
 [HOSTED-AUTH-CONCURRENCY.md](HOSTED-AUTH-CONCURRENCY.md) records actual sign-in/JWT/SSR/refresh/owner-RLS results, successful concurrent API version-write behavior, the failed independent-session connector attempt, CLI access requirement and completed fixture cleanup. Do not interpret the prepared SQL recipes as passing queue concurrency tests.
+
+## Independent-session continuation
+
+[HOSTED-QUEUE-RACES.md](HOSTED-QUEUE-RACES.md) records actual distinct-backend queue claims, version contention, lease replacement/stale rejection and module-disable completion. Exact-ID cleanup and a separate hosted query confirmed no remaining fixture data or locks. This supersedes the earlier CLI access blocker, without claiming untested consumer/digest/load behavior.

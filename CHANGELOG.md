@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 — Hosted independent-session queue races
+
+- Verified actual SKIP LOCKED claims, expected-version contention, stale lease/reclaim fencing and module-disable completion on distinct hosted PostgreSQL sessions.
+- Added reusable CLI runner with guarded setup, proof validation, exact-ID finally cleanup, private temporary files and nested-npm environment handling. Fixture/lock cleanup independently confirmed.
+- Added harness failure/cleanup/parser tests and updated reports/handoff. No schema, worker grants, UI, scheduler, provider or paid service change.
+
 ## 2026-12-21 — Hosted Auth/JWT verification
 
 - Real password/JWT/getUser, SSR-cookie restoration, owner RPC/RLS, refresh/sign-out and concurrent API version-write checks passed on the disposable Mumbai project.

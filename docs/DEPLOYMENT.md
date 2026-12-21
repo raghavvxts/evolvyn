@@ -49,4 +49,6 @@ Telegram/Resend transport implementations and mocks exist; the dispatcher map de
 
 ## Auth verification continuation
 
-The disposable project now passes actual user-JWT password/getUser/getClaims, SSR restoration, owner API isolation and refresh/sign-out tests through verify:hosted:auth; no production credentials or endpoints configured. Fixture cleanup is complete. Privileged queue concurrency could not establish overlap through the connector and still needs a separately authenticated CLI/database connection. See HOSTED-AUTH-CONCURRENCY.md before recreating fixtures; no saved passwords/tokens or fixture accounts remain.
+The disposable project now passes actual user-JWT password/getUser/getClaims, SSR restoration, owner API isolation and refresh/sign-out tests through verify:hosted:auth; no production credentials or endpoints configured. Fixture cleanup is complete. The earlier connector attempt did not establish overlap; subsequent independent CLI sessions verified queue/version/lease/disable races. See HOSTED-QUEUE-RACES.md. See HOSTED-AUTH-CONCURRENCY.md before recreating fixtures; no saved passwords/tokens or fixture accounts remain.
+
+Use verify:hosted:races only on the explicitly selected, empty disposable project with dispatch off. It does not deploy an endpoint, activate a scheduler or grant API permissions. Current CLI access is verified; do not commit its token or copy this disposable reference into production configuration. Broader concurrency/provider and deployment gates remain.

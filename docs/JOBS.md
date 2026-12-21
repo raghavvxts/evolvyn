@@ -33,3 +33,7 @@ Current dispatcher budgets and fairness supersede the earlier module-only loop: 
 Supabase PostgREST clients explicitly disable SDK automatic read retries and set a 5-second request timeout, in addition to bounded fetch. This prevents Retry-After sleeps from exceeding serverless/lease budgets; durable jobs/outbox own retry timing. User APIs fail safely instead of silently waiting/replaying. A mocked SDK 503/Retry-After test verifies one request. Auth session behavior still uses the established Supabase SSR library.
 
 Global notification policy now defers quiet/paused/digest waits before leasing where possible. Late waits close a deferred attempt without consuming send/failure budgets. send_attempts counts per-lease provider authorization; failure_attempts bounds failed/expired leases even when a provider was never reached. Each has the configured retry ceiling; owner retry can extend the ceiling up to twenty. Digest envelopes share the same leases/reaper and atomically propagate acceptance to members. See NOTIFICATION-POLICY.md.
+
+## Hosted race evidence
+
+The disposable CLI runner now verifies SKIP LOCKED exclusive claims on overlapping distinct backends, stale lease rejection after actual expiry/reap/reclaim, and module disable before buffered result completion. Same-version owner writes also serialize and reject stale state. Exact results, controlled expiry method and cleanup: HOSTED-QUEUE-RACES.md. These are not throughput/SLA or consumer/provider race results.

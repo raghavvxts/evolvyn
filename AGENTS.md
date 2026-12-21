@@ -64,4 +64,8 @@ supabase/verification/roles.sql is a rollback-only owner-run fixture suite requi
 
 Read docs/HOSTED-AUTH-CONCURRENCY.md. Real password/JWT/SSR/owner-RLS/refresh checks passed through verify:hosted:auth with a publishable key and protected pre-provisioned fixtures; sessions and fixture accounts/files were cleaned up. Keep tokens/passwords out of output and only provision synthetic accounts in the disposable target. Email-link/PKCE/SMTP remain separate.
 
-A connector race failed to observe overlap and is not a queue-concurrency pass. Prepared concurrency SQL/report validators require fresh distinct backend PIDs, held-marker/wait evidence and isolated fixture data. CLI login was requested, not yet verified. Do not count synthetic validator tests, serialized SQL calls or saved reports as hosted concurrency. Never bypass service-only grants to make a test run.
+The earlier connector attempt was not a queue-concurrency pass. The CLI runner now has passing hosted queue/version/lease/disable evidence (docs/HOSTED-QUEUE-RACES.md). Every rerun still requires fresh distinct backend PIDs, held-marker/wait evidence and isolated fixture data. Do not count synthetic validator tests, serialized SQL calls or saved reports as hosted concurrency. Never bypass service-only grants to make a test run.
+
+## Hosted race runner
+
+`npm run verify:hosted:races` uses an explicit disposable ref and existing CLI login, generated exact fixture UUIDs, separate CLI processes, strict result validators and finally cleanup. Setup refuses a populated target; it creates native ownership rows with no passwords/sessions/notifications. Always await both child outcomes before cleanup. Child npm execution must drop inherited npm_config_call/package options while retaining CLI auth. Never alter worker grants, create a public test endpoint or count stale/synthetic reports as live concurrency evidence. Seven migrations and production settings remain unchanged.

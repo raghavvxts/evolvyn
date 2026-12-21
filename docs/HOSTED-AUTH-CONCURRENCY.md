@@ -22,30 +22,11 @@ The temporary directory was mode 0700 and credentials file mode 0600. The script
 
 After the continuation, the protected directory/files were removed. Database-owner cleanup targeted only the two exact run-created account IDs after checking the fixture email namespace; it removed their revoked refresh/session state, accounts, cascaded application records and UUID-scoped rate counters. A separate hosted query confirmed zero users, identities, sessions, refresh tokens, jobs, notification preferences/destinations, audit events and rate limits. No real account or unrelated record was deleted. Managed Auth audit/platform logs may retain synthetic operation metadata under their normal retention; cleanup counts cover account/session and application fixture state.
 
-## Independent-session queue tests: not yet passed
+## Independent-session queue tests: now verified
 
-An attempted parallel connector run executed claim-a, but claim-b could not observe A's live advisory marker and failed concurrent_peer_not_observed. There is **no passing SKIP LOCKED pair**. Connector behavior did not establish overlapping sessions, so serialized output is not counted as concurrency evidence. Supabase CLI whoami reported AccessTokenRequiredError. The user said they would log in; CLI access was still unavailable at the last check. Do not infer a completed login from that intention.
+The earlier connector attempt failed to observe overlap and was correctly not counted as a pass. CLI access was subsequently verified, and the dedicated runner now passes queue exclusivity, version contention, stale lease/reclaim fencing and module-disable races on distinct live PostgreSQL sessions. See [HOSTED-QUEUE-RACES.md](HOSTED-QUEUE-RACES.md) for actual backend IDs, lock-wait results, exact scope and zero-fixture cleanup.
 
-Prepared SQL recipes under supabase/verification/concurrency and strict report validators in src/verification/concurrency.ts support these scenarios:
-
-| Sequence                                           | Expected evidence                                                                                                                 |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| claim-a + claim-b concurrently                     | Distinct pg_backend_pid values, B observes A's held marker, distinct leased job IDs; both claims roll back                        |
-| version-a + version-b concurrently                 | Distinct backends, B observes A and waits at least 100 ms, exactly one fixture preference version commits; stale B write rejected |
-| lease-prepare, then lease-a + lease-b concurrently | A retains a stale token while B expires/reaps/reclaims the same job; old completion fails and stores no effects                   |
-| disable-a + disable-b concurrently                 | A observes another backend's module disable; completion cancels without persisting results                                        |
-
-These recipes are **prepared, not a completed hosted suite**. Only claim-a's individual path and the failed peer-observation attempt executed. The other pairs and lease preparation have not run. Unit tests check the report validators reject same-PID, unobserved, same-job double claims, missing waits and accepted stale/effectful reports; unit inputs are synthetic and are never a hosted pass.
-
-## Resume through an independent connection
-
-1. Authenticate the CLI personally with npx supabase login; do not paste a token into chat. Recheck whoami. The connector account and CLI credentials are separate.
-2. Recreate two temporary fixture accounts and private credential file; previous accounts/files are now deleted. Keep the project otherwise empty, dispatch off, channels disabled and no schedule. Run verify:hosted:auth to obtain the expected two queued fixture jobs and preference version 2.
-3. Run each paired SQL file through genuinely independent CLI/database processes targeting the explicit disposable project. Current CLI help was inspected: db query --remote=qwssgukypaxlnqdvqtsf --file FILE --yes --output-format json. Launch the B observer and A transaction concurrently, with bounded deadlines. Missing peer observation must fail rather than pass through a fixed sleep. Keep the documented sequence and finish lease/disable tests within their 120-second fixture lease.
-4. Validate fresh returned reports with the matching validateClaimOverlap/validateVersionOverlap/validateLeaseOverlap/validateDisableOverlap functions. Confirm distinct backend IDs, marker/wait evidence and state outcomes. A prior saved report is not a new cloud run.
-5. Revoke sessions, delete only exact run-created accounts and scoped counters, remove private credential files, verify zero fixture data, and rerun hosted advisors. Never run these fixtures against production or an active/shared queue.
-
-No new migration, exposed test RPC, weakened RLS grant, paid resource or always-running local worker is needed. CLI access is the remaining dependency for privileged independent-session verification; full timed digests, memory erase/export races, load behavior and delivery reconciliation remain additional coverage.
+Use npm run verify:hosted:races with an explicit disposable project reference and CLI login; it creates password-free native-role fixtures and cleans them up automatically. It does not need the prior Auth accounts or credential files, which remain deleted. Saved reports, synthetic validator inputs and serialized connector calls are never new hosted evidence. Broader digest/consumer/memory concurrency and real provider behavior remain separate.
 
 ## Repository checks
 
