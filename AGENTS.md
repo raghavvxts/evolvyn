@@ -69,3 +69,5 @@ The earlier connector attempt was not a queue-concurrency pass. The CLI runner n
 ## Hosted race runner
 
 `npm run verify:hosted:races` uses an explicit disposable ref and existing CLI login, generated exact fixture UUIDs, separate CLI processes, strict result validators and finally cleanup. Setup refuses a populated target; it creates native ownership rows with no passwords/sessions/notifications. Always await both child outcomes before cleanup. Child npm execution must drop inherited npm_config_call/package options while retaining CLI auth. Never alter worker grants, create a public test endpoint or count stale/synthetic reports as live concurrency evidence. Seven migrations and production settings remain unchanged.
+
+Hosted domain concurrency (2026-12-21): six independent-session event/digest/memory races and guarded cleanup verified; see [report](docs/HOSTED-DOMAIN-RACES.md). `npm run verify:hosted:domains` requires an empty explicitly selected disposable target. No provider activation or UI work.

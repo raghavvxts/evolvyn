@@ -55,3 +55,7 @@ The connector attempt did not prove overlapping sessions, so queue concurrency i
 ## 2026-12-21: independent CLI race harness
 
 Use separate authorized CLI processes after the connector could not establish session overlap. Require real backend/marker/wait/job evidence, not simultaneous-looking logs or saved fixtures. A reusable runner creates only password-free native ownership fixtures, follows the finite scenario order and cleans exact generated UUIDs in finally, even on scenario failure. Await both paired children before cleanup and retain no secret in output. Filter inherited npm exec call/package options to avoid nested command failures. No schema migration or permission widening was required; all four targeted hosted scenarios passed.
+
+## Hosted domain concurrency checkpoint — 2026-12-21
+
+Event-consumer consolidation/lease replacement, digest exclusive claims/policy revocation, and personal-memory correction/erase races passed on the disposable Mumbai project with independent CLI backends. See [HOSTED-DOMAIN-RACES.md](HOSTED-DOMAIN-RACES.md) for exact evidence, cleanup fix and coverage limits. No migrations, provider activation or UI changes.

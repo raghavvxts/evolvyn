@@ -71,3 +71,5 @@
 - Added channel-source policy isolation, retries/Retry-After, partial success, dead letters, expiry recovery, attempt history and owner retry/inspect APIs.
 - Integrated rotating deadline-aware stages into the existing cloud dispatcher; real provider/source maps remain empty and missing setup blocks explicitly.
 - Added SQL rollback/retry/deduplication/RLS tests, worker tests and expanded HTTP auth/CSRF smoke checks; no UI, credentials, paid service or cloud activation.
+
+Hosted domain concurrency (2026-12-21): six independent-session event/digest/memory races and guarded cleanup verified; see [report](docs/HOSTED-DOMAIN-RACES.md). `npm run verify:hosted:domains` requires an empty explicitly selected disposable target. No provider activation or UI work.

@@ -52,3 +52,7 @@ Telegram/Resend transport implementations and mocks exist; the dispatcher map de
 The disposable project now passes actual user-JWT password/getUser/getClaims, SSR restoration, owner API isolation and refresh/sign-out tests through verify:hosted:auth; no production credentials or endpoints configured. Fixture cleanup is complete. The earlier connector attempt did not establish overlap; subsequent independent CLI sessions verified queue/version/lease/disable races. See HOSTED-QUEUE-RACES.md. See HOSTED-AUTH-CONCURRENCY.md before recreating fixtures; no saved passwords/tokens or fixture accounts remain.
 
 Use verify:hosted:races only on the explicitly selected, empty disposable project with dispatch off. It does not deploy an endpoint, activate a scheduler or grant API permissions. Current CLI access is verified; do not commit its token or copy this disposable reference into production configuration. Broader concurrency/provider and deployment gates remain.
+
+## Hosted domain concurrency checkpoint — 2026-12-21
+
+Event-consumer consolidation/lease replacement, digest exclusive claims/policy revocation, and personal-memory correction/erase races passed on the disposable Mumbai project with independent CLI backends. See [HOSTED-DOMAIN-RACES.md](HOSTED-DOMAIN-RACES.md) for exact evidence, cleanup fix and coverage limits. No migrations, provider activation or UI changes.

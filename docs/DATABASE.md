@@ -77,3 +77,7 @@ Hosted exact-composite-FK informational suggestions do not justify blind indexin
 ## Concurrent verification limits
 
 User-JWT owner API isolation and simultaneous expected-version writes now pass. Native database-role RLS remains verified. The earlier connector attempt did not observe overlap and was not a pass. The subsequent CLI runner verified all four queue/version/lease/disable pairs with distinct live connections, explicit marker/PID evidence, isolated fixture owners and cleanup. See HOSTED-QUEUE-RACES.md. See HOSTED-AUTH-CONCURRENCY.md; no schema or grants changed for these tests.
+
+## Hosted domain concurrency checkpoint — 2026-12-21
+
+Event-consumer consolidation/lease replacement, digest exclusive claims/policy revocation, and personal-memory correction/erase races passed on the disposable Mumbai project with independent CLI backends. See [HOSTED-DOMAIN-RACES.md](HOSTED-DOMAIN-RACES.md) for exact evidence, cleanup fix and coverage limits. No migrations, provider activation or UI changes.

@@ -48,3 +48,7 @@ These four scenarios now have hosted independent-session evidence. Timed notific
 ## Repository verification
 
 Node 24 npm run check passed 103 unit/SDK/PostgreSQL/security tests, two production HTTP smoke tests, strict typecheck, lint, formatting and production build. Audit reported zero vulnerabilities; documentation links and diff whitespace passed. Implementation 8dad38c was normally pushed to evolvyn/main; [CI 50849632539](https://github.com/raghavvxts/evolvyn/actions/runs/50849632539) passed. Hosted race evidence above was collected separately from CI.
+
+## Hosted domain concurrency checkpoint — 2026-12-21
+
+Event-consumer consolidation/lease replacement, digest exclusive claims/policy revocation, and personal-memory correction/erase races passed on the disposable Mumbai project with independent CLI backends. See [HOSTED-DOMAIN-RACES.md](HOSTED-DOMAIN-RACES.md) for exact evidence, cleanup fix and coverage limits. No migrations, provider activation or UI changes.

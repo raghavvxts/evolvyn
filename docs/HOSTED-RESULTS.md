@@ -62,3 +62,7 @@ Node 24 npm run check passed 93 unit/SDK/SQL/security tests, two production HTTP
 ## Independent-session continuation
 
 [HOSTED-QUEUE-RACES.md](HOSTED-QUEUE-RACES.md) records actual distinct-backend queue claims, version contention, lease replacement/stale rejection and module-disable completion. Exact-ID cleanup and a separate hosted query confirmed no remaining fixture data or locks. This supersedes the earlier CLI access blocker, without claiming untested consumer/digest/load behavior.
+
+## Hosted domain concurrency checkpoint — 2026-12-21
+
+Event-consumer consolidation/lease replacement, digest exclusive claims/policy revocation, and personal-memory correction/erase races passed on the disposable Mumbai project with independent CLI backends. See [HOSTED-DOMAIN-RACES.md](HOSTED-DOMAIN-RACES.md) for exact evidence, cleanup fix and coverage limits. No migrations, provider activation or UI changes.

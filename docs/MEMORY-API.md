@@ -76,3 +76,7 @@ Cursors use immutable created_at/id for ordering; corrections change version/upd
 Only manual controls are implemented. No learning roadmap generation, recommendations, external evidence validation, integration imports, AI processing or Telegram/email memory commands yet. Deletion affects live database state; audit IDs/control metadata and any provider backups/previous downloads have distinct retention. Supabase migration deployment and live auth/RLS/concurrency verification remain setup tasks.
 
 Export evaluatedAt is the database transaction time for that page. Epoch consistency protects stored facts; time-based skill readiness is evaluated per page and can age without a content mutation. Demonstration additionally requires descriptive evidence notes (at least 10 non-padding characters); project_artifact evidence needs its source URL. These are user-supplied artifacts/assessments, not external certification.
+
+## Hosted domain concurrency checkpoint — 2026-12-21
+
+Event-consumer consolidation/lease replacement, digest exclusive claims/policy revocation, and personal-memory correction/erase races passed on the disposable Mumbai project with independent CLI backends. See [HOSTED-DOMAIN-RACES.md](HOSTED-DOMAIN-RACES.md) for exact evidence, cleanup fix and coverage limits. No migrations, provider activation or UI changes.

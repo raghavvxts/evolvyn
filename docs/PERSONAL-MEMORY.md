@@ -64,3 +64,7 @@ Export is a bounded JSON page per collection, including preferences, not an unbo
 Executed SQL/RLS tests cover reading/assistance/dispute/expiry/scope guards, user-attested assessment, stale readiness, correction and cascade invalidation, consent/replay fencing, complete erase isolation, coherent pagination, per-table/view RLS and function grants. Schema tests cover defaults, input validation, safe URLs and required approval. HTTP smoke tests verify new-route authentication and Origin enforcement. Live Supabase, hosted concurrent sessions, backup deletion, imported evidence and recommendation behavior remain unverified/unimplemented as applicable.
 
 Export evaluatedAt is the database transaction time for that page. Epoch consistency protects stored facts; time-based skill readiness is evaluated per page and can age without a content mutation. Demonstration additionally requires descriptive evidence notes (at least 10 non-padding characters); project_artifact evidence needs its source URL. These are user-supplied artifacts/assessments, not external certification.
+
+## Hosted domain concurrency checkpoint — 2026-12-21
+
+Event-consumer consolidation/lease replacement, digest exclusive claims/policy revocation, and personal-memory correction/erase races passed on the disposable Mumbai project with independent CLI backends. See [HOSTED-DOMAIN-RACES.md](HOSTED-DOMAIN-RACES.md) for exact evidence, cleanup fix and coverage limits. No migrations, provider activation or UI changes.

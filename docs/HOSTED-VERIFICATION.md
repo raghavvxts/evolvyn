@@ -54,3 +54,7 @@ Run supabase/verification/roles.sql through an owner connection/MCP execute_sql 
 ## Independent-session CLI runner
 
 `npm run verify:hosted:races` requires HOSTED_VERIFY_PROJECT_REF and HOSTED_VERIFY_DISPOSABLE=true plus existing CLI login. It refuses a populated fixture target, runs four pairs through separate CLI processes, validates fresh PID/marker/wait/state evidence and cleans up exact generated UUIDs in finally. No password or server key required. Actual hosted results and remaining scope: HOSTED-QUEUE-RACES.md.
+
+## Hosted domain concurrency checkpoint — 2026-12-21
+
+Event-consumer consolidation/lease replacement, digest exclusive claims/policy revocation, and personal-memory correction/erase races passed on the disposable Mumbai project with independent CLI backends. See [HOSTED-DOMAIN-RACES.md](HOSTED-DOMAIN-RACES.md) for exact evidence, cleanup fix and coverage limits. No migrations, provider activation or UI changes.
