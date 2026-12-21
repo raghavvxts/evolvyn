@@ -1,6 +1,6 @@
 # Hosted Supabase verification
 
-Status, 2026-12-20: user-selected free-only Mumbai project qwssgukypaxlnqdvqtsf is ACTIVE_HEALTHY. All seven migrations applied; hosted native-role RLS and anonymous Data API checks passed, fixtures rolled back, and advisor owner-RPC warnings were remediated. See [HOSTED-RESULTS.md](HOSTED-RESULTS.md) for exact scope, cost, history reconciliation and remaining informational findings. User-JWT Auth/PostgREST happy paths and independent-session races remain unverified. Secrets belong in secure server/CLI settings, never chat, Git or logs.
+Status, 2026-12-20: user-selected free-only Mumbai project qwssgukypaxlnqdvqtsf is ACTIVE_HEALTHY. All seven migrations applied; hosted native-role RLS and anonymous Data API checks passed, fixtures rolled back, and advisor owner-RPC warnings were remediated. See [HOSTED-RESULTS.md](HOSTED-RESULTS.md) for exact scope, cost, history reconciliation and remaining informational findings. User-JWT password/getUser/getClaims, restored SSR cookies, owner RPC/RLS and refresh/sign-out now pass; see HOSTED-AUTH-CONCURRENCY.md. Independent-session queue races remain pending CLI access. Secrets belong in secure server/CLI settings, never chat, Git or logs.
 
 ## Create and inspect the target
 
@@ -46,3 +46,7 @@ No Vercel deployment, domain, cron, Telegram webhook registration, email sender 
 ## Native database-role suite
 
 Run supabase/verification/roles.sql through an owner connection/MCP execute_sql only on a disposable project with an empty job queue and dispatch disabled. It checks 22 populated owner tables, the invoker skill view, 14 expected privilege denials, resource owner reassignment, stale state/lease refusal, buffered event/outbox transactions and uncertainty retry rules. It uses actual native roles/auth.uid and a successful sentinel exception to roll back every fixture, including Auth rows, audits and rate counters. Post-run cleanup is checked separately. Do not confuse this with JWT signature validation or independent-session concurrency. The identical suite runs in PGlite as a repository test.
+
+## Publishable-key Auth runner
+
+`npm run verify:hosted:auth` uses the same disposable ref/URL guard, publishable key and HOSTED_AUTH_FIXTURES_FILE pointing to two pre-provisioned synthetic `{id,email,password}` fixtures. File permissions must be private, size <=8192 and symlinks are rejected. It signs in, verifies Auth/JWT/SSR/RLS, races owner preference versions and checks refresh/sign-out revocation. It signs sessions out but explicitly requires database-owner cleanup of fixture rows and deletion of the protected file. The original admin-backed runner remains separate. Actual results and remaining CLI dependency: HOSTED-AUTH-CONCURRENCY.md.

@@ -46,3 +46,7 @@ Telegram/Resend transport implementations and mocks exist; the dispatcher map de
 ## Verified disposable target
 
 [Hosted results](HOSTED-RESULTS.md) records project qwssgukypaxlnqdvqtsf, all seven applied migrations, canonical history reconciliation, native owner-role tests, anonymous API probes and advisor remediation. Do not relink production or set application production variables to this disposable project implicitly. Keep cron/dispatch off. The project remains empty after fixture rollback and retained for subsequent authenticated/concurrent testing; free-plan pause/limits still apply.
+
+## Auth verification continuation
+
+The disposable project now passes actual user-JWT password/getUser/getClaims, SSR restoration, owner API isolation and refresh/sign-out tests through verify:hosted:auth; no production credentials or endpoints configured. Fixture cleanup is complete. Privileged queue concurrency could not establish overlap through the connector and still needs a separately authenticated CLI/database connection. See HOSTED-AUTH-CONCURRENCY.md before recreating fixtures; no saved passwords/tokens or fixture accounts remain.

@@ -45,3 +45,9 @@ Implemented native-fetch Telegram and replaceable Resend plain-text transports w
 User selected Raghavvxts's Org/Mumbai/free-only; get_cost quoted $0/month. Created qwssgukypaxlnqdvqtsf, applied immutable migrations and moved the original three owner definers into app_private after hosted advisor findings. Public signatures remain invoker wrappers; no schema rewrite or changed ownership behavior. Reconciled only fresh MCP history version identifiers with canonical repository versions to avoid duplicate future pushes.
 
 Used rollback-only native-role fixtures to verify actual hosted RLS without requiring a server secret key or external sends. Explicitly retain authenticated JWT/Auth and multi-session testing as unverified. Retain intentional default-deny tables and query-driven indexes despite informational advisors; do not silence findings by adding permissive policies or speculative indexes. Full evidence and remaining risks: HOSTED-RESULTS.md.
+
+## 2026-12-21: actual Auth evidence without widening worker access
+
+Added a publishable-key Auth runner for protected, pre-provisioned disposable users; real sessions/JWT/SSR/owner-RLS and refresh/sign-out pass. No admin key or public worker/test backdoor is required. Native SQL fixture bootstrap was restricted to the inspected empty test schema and established password-verifier tooling; all credentials and accounts were removed afterward. Prefer official admin provisioning when securely available.
+
+The connector attempt did not prove overlapping sessions, so queue concurrency is deliberately not marked complete. Require independent CLI/database sessions and observed backend/lock evidence; keep worker grants unchanged rather than introduce a temporary exposed privileged endpoint.

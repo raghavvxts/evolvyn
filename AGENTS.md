@@ -59,3 +59,9 @@ Transport classes under src/notifications/providers remain unregistered. Do not 
 See docs/HOSTED-RESULTS.md: disposable Mumbai project qwssgukypaxlnqdvqtsf, $0/month creation quote, seven canonical migrations, native-role RLS/anonymous Data API checks passed. It is not production. Keep dispatch off, no paid upgrade. Owner RPC implementations now live in app_private behind public invoker wrappers; preserve signatures/grants/auth.uid checks. MCP-generated history versions were reconciled to repository filenames after validating the fresh seven-row history; inspect actual history before later pushes.
 
 supabase/verification/roles.sql is a rollback-only owner-run fixture suite requiring an empty disposable queue; it checks populated tenant rows and cleans up on success/failure. Never run it in production. Native-role checks do not prove JWT/Auth flows, two-session races or live delivery. Keep intentional default-deny private/rate tables and query-driven indexes despite informational advisors.
+
+## Hosted Auth continuation
+
+Read docs/HOSTED-AUTH-CONCURRENCY.md. Real password/JWT/SSR/owner-RLS/refresh checks passed through verify:hosted:auth with a publishable key and protected pre-provisioned fixtures; sessions and fixture accounts/files were cleaned up. Keep tokens/passwords out of output and only provision synthetic accounts in the disposable target. Email-link/PKCE/SMTP remain separate.
+
+A connector race failed to observe overlap and is not a queue-concurrency pass. Prepared concurrency SQL/report validators require fresh distinct backend PIDs, held-marker/wait evidence and isolated fixture data. CLI login was requested, not yet verified. Do not count synthetic validator tests, serialized SQL calls or saved reports as hosted concurrency. Never bypass service-only grants to make a test run.

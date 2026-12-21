@@ -21,3 +21,7 @@ No live account, SMTP delivery or refresh behavior has been verified against Sup
 Tests exercise the real Supabase SSR SDK with a mocked Auth transport: PKCE proof, secure cookies, successful getUser and rejection by Auth despite cookies, and missing-verifier failure without token exchange. Production HTTP smoke checks cover unauthenticated routes, CSRF rejection, callback rejection and no external redirect. PGlite tests validate actual PostgreSQL RLS/RPC permissions with simulated Auth roles/uid; they are not live Supabase Auth tests.
 
 Sources checked 2026-12-20: [SSR client](https://supabase.com/docs/guides/auth/server-side/creating-a-client), [getUser](https://supabase.com/docs/reference/javascript/auth-getuser), [email PKCE](https://supabase.com/docs/reference/javascript/auth-signinwithotp), [Vercel request headers](https://vercel.com/docs/headers/request-headers).
+
+## Disposable hosted verification
+
+Actual Supabase password sign-in/getUser/getClaims, secure SSR cookie restoration using the application helper, JWT-bound owner RPC/RLS, refresh and sign-out refresh-token denial passed with synthetic users. Concurrent owner preference API writes produced one commit and one stale-version rejection. See HOSTED-AUTH-CONCURRENCY.md for method, exact limits, cleanup and pending privileged queue races. Password flow does not verify email-link/PKCE callbacks or SMTP. Sign-out refresh revocation does not imply immediate expiry of every issued access JWT.

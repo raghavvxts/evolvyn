@@ -47,10 +47,14 @@ Informational findings remain and were reviewed:
 
 ## Limits and exact next steps
 
-No user-JWT authenticated Auth/PostgREST happy-path runner, email-link/PKCE flow, independent-session race/load test or real Telegram/email delivery ran. The prepared npm run verify:hosted runner still needs a securely supplied server secret key; no production key was configured. Native hosted RLS success does not prove those additional boundaries. Digest rows in the hosted suite are explicit synthetic owner fixtures; full timed batching/DST/final-fence behavior remains covered locally and needs hosted concurrency verification.
+At this database checkpoint, the user-JWT runner had not run. The later Auth continuation now verifies real password/JWT/SSR and owner API boundaries with a publishable-key runner; see HOSTED-AUTH-CONCURRENCY.md. Email-link/PKCE, independent-session queue/load tests and real delivery remain pending. No production key was configured. Digest rows in the hosted suite are explicit synthetic owner fixtures; full timed batching/DST/final-fence behavior remains covered locally and needs hosted concurrency verification.
 
 Next: securely configure disposable Auth/API credentials and run the prepared runner, then independent-session claims, advisory locks, batching/disable/recipient races and late-lease tests. Add durable provider request journaling/quotas/unsubscribe/callbacks before registering transports. Keep dispatch disabled and the project free-only. UI, final specialized audit and production deployment remain later stages.
 
 ## Repository verification
 
 Node 24 npm run check passed 93 unit/SDK/SQL/security tests, two production HTTP smoke tests, strict typecheck, lint, formatting and Next production build. Dependency audit reported zero vulnerabilities; documentation links and diff whitespace passed. Implementation 278ceff was normally pushed to evolvyn/main; [GitHub Actions 50629286667](https://github.com/raghavvxts/evolvyn/actions/runs/50629286667) passed clean install, full checks and audit. These CI checks complement the separately executed hosted results above.
+
+## Auth continuation
+
+[HOSTED-AUTH-CONCURRENCY.md](HOSTED-AUTH-CONCURRENCY.md) records actual sign-in/JWT/SSR/refresh/owner-RLS results, successful concurrent API version-write behavior, the failed independent-session connector attempt, CLI access requirement and completed fixture cleanup. Do not interpret the prepared SQL recipes as passing queue concurrency tests.

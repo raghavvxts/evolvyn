@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 — Hosted Auth/JWT verification
+
+- Real password/JWT/getUser, SSR-cookie restoration, owner RPC/RLS, refresh/sign-out and concurrent API version-write checks passed on the disposable Mumbai project.
+- Added a guarded publishable-key Auth runner, protected fixture loader and concurrency proof validators/SQL recipes. Independent queue races remain pending CLI access after an unobserved-overlap attempt; no fabricated pass.
+- Removed fixture sessions/accounts/data and temporary credentials; updated docs/handoff. No schema, UI, provider activation or paid service.
+
 ## 2026-12-20 — Disposable hosted RLS verification
 
 - Created user-authorized free Mumbai Supabase verification project; applied seven canonical migrations and reconciled MCP history identifiers.

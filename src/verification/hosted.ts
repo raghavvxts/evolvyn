@@ -2,27 +2,16 @@ import { randomBytes, randomUUID } from "node:crypto";
 import assert from "node:assert/strict";
 import { z } from "zod";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { hostedTargetConfig } from "./target";
 import { notificationDefaults } from "../domains/notifications/schemas";
 import { boundedFetch, postgrestOptions } from "../server/cookie-client";
 export function hostedVerificationConfig(
   env: Record<string, string | undefined>,
 ) {
-  const ref = env.HOSTED_VERIFY_PROJECT_REF;
-  if (
-    !ref ||
-    !/^[a-z]{20}$/.test(ref) ||
-    env.HOSTED_VERIFY_DISPOSABLE !== "true" ||
-    env.SUPABASE_URL !== `https://${ref}.supabase.co` ||
-    !env.SUPABASE_PUBLISHABLE_KEY ||
-    !env.SUPABASE_SECRET_KEY
-  )
+  const target = hostedTargetConfig(env);
+  if (!env.SUPABASE_SECRET_KEY)
     throw new Error("hosted_configuration_required");
-  return {
-    url: env.SUPABASE_URL,
-    ref,
-    publishable: env.SUPABASE_PUBLISHABLE_KEY,
-    secret: env.SUPABASE_SECRET_KEY,
-  };
+  return { ...target, secret: env.SUPABASE_SECRET_KEY };
 }
 export async function verifyHosted(
   config: ReturnType<typeof hostedVerificationConfig>,
