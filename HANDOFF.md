@@ -6,7 +6,7 @@ Updated: 2026-12-21, Asia/Kolkata.
 
 Hosted independent-session queue/version/lease/module-disable races now pass. CLI access is verified; the previous access blocker is resolved. Preserve the six systems, eleven original modules, manual evidence/memory/consent, durable jobs/events/outbox, quiet hours/digests and unregistered transports. No UI/HTML design, production deployment, scheduler/provider activation, paid resource, schema migration or application permission change.
 
-Canonical repository: https://github.com/raghavvxts/evolvyn.git, main, normal non-force pushes. Previous checkpoint 5f26b3b records Auth implementation 5287752 and passing CI 50846175824. Current hosted/local results are below; final push/CI is recorded after execution. Read AGENTS.md, docs/HOSTED-QUEUE-RACES.md, HOSTED-AUTH-CONCURRENCY.md and HOSTED-VERIFICATION.md before resuming. MEMORY-API.md/PERSONAL-MEMORY.md remain authoritative for private context.
+Canonical repository: https://github.com/raghavvxts/evolvyn.git, main, normal non-force pushes. Previous checkpoint 5f26b3b records Auth implementation 5287752 and passing CI 50846175824. Implementation 8dad38c was normally pushed to evolvyn/main with local/remote equality verified. GitHub Actions run [50849632539](https://github.com/raghavvxts/evolvyn/actions/runs/50849632539) passed clean install, full checks and dependency audit; this documentation follow-up records the verified checkpoint. Read AGENTS.md, docs/HOSTED-QUEUE-RACES.md, HOSTED-AUTH-CONCURRENCY.md and HOSTED-VERIFICATION.md before resuming. MEMORY-API.md/PERSONAL-MEMORY.md remain authoritative for private context.
 
 ## Cloud and access state
 
@@ -45,7 +45,7 @@ Updated AGENTS.md, README.md, CHANGELOG.md, HANDOFF.md and docs/{HOSTED-AUTH-CON
 
 Node 24 npm run check passed **103 unit/SDK/PostgreSQL/security tests**, **2 production HTTP smoke tests**, strict route/type generation, lint, formatting and Next production build. All SQL tests still apply seven migrations. Six new runner tests cover target/JSON boundaries, waiting for both children on failure, cleanup after setup/scenario failures, cleanup failure priority, npm environment handling and refusal to delete unrelated/null-email users.
 
-Actual hosted runner passed all four pairs with fresh backends and automatic cleanup after the environment fix; it was rerun after final cleanup-guard refinement and passed. Separate cleanup counts and zero-warning security advisor check also executed. Dependency audit reported zero vulnerabilities; final documentation formatting/links and git diff --check passed. No hosted claim is inferred from CI or mocks.
+Actual hosted runner passed all four pairs with fresh backends and automatic cleanup after the environment fix; it was rerun after final cleanup-guard refinement and passed. Separate cleanup counts and zero-warning security advisor check also executed. Dependency audit reported zero vulnerabilities; final documentation formatting/links and git diff --check passed. No hosted claim is inferred from CI or mocks. CI retains the existing non-blocking checkout/setup-node v4 internal-runtime deprecation warning; application checks use Node 24.
 
 ## Remaining limits and exact next tasks
 

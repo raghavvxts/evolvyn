@@ -44,3 +44,7 @@ Execution order is setup, claim pair, version pair, lease preparation, lease pai
 ## Remaining coverage
 
 These four scenarios now have hosted independent-session evidence. Timed notification/digest batching, correlated consumer races, delivery-policy/recipient changes during send, personal-memory consent/erase/export concurrency, network-loss reconciliation and representative load/EXPLAIN checks remain separate work. Email-link/PKCE/SMTP and real Telegram/email delivery are still unverified; transports remain unregistered pending their existing readiness gates. The final specialized Cloudflare audit remains after implementation/UI/hardening; no UI work began.
+
+## Repository verification
+
+Node 24 npm run check passed 103 unit/SDK/PostgreSQL/security tests, two production HTTP smoke tests, strict typecheck, lint, formatting and production build. Audit reported zero vulnerabilities; documentation links and diff whitespace passed. Implementation 8dad38c was normally pushed to evolvyn/main; [CI 50849632539](https://github.com/raghavvxts/evolvyn/actions/runs/50849632539) passed. Hosted race evidence above was collected separately from CI.
