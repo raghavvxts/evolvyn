@@ -21,11 +21,11 @@ Rebuilt src/components/workspace.tsx and briefing-card.tsx; extracted priority-l
 - Connected browser responses are intercepted only inside tests, not product code. These are UI/API-boundary tests, not new live Supabase Auth/PostgREST or delivery verification.
 - Manual native-browser rendering captured Orbit Today and Modules at desktop, plus actual 390px mobile Today/dock. Normal viewport restored; root development preview left open for review. Physical hardware behavior remains unverified.
 - 21st read-only review: zero errors, two runtime-motion warnings. Framer Motion retained per explicit user request. No paid component generation/fetch or additional assets.
-- Final dependency audit, docs formatting, whitespace and CI/publication recorded below. No final specialized Cloudflare audit run while broader product implementation/hardening remains incomplete.
+- Dependency audit: zero vulnerabilities. Final docs formatting and whitespace checks passed. [CI 51462458314](https://github.com/raghavvxts/evolvyn/actions/runs/51462458314) passed clean install, full checks, Chromium installation, all five browser tests and dependency audit. The only annotation is the existing non-blocking checkout/setup-node internal-runtime deprecation warning; application checks use Node 24. No final specialized Cloudflare audit run while broader product implementation/hardening remains incomplete.
 
 ## Cloud and publication state
 
-Canonical repository https://github.com/raghavvxts/evolvyn.git, main, normal pushes. Previous exploration checkpoint 605aaa8 and rebrand c5cefac preserved. New source/CI checkpoint recorded below after verification.
+Canonical repository https://github.com/raghavvxts/evolvyn.git, main, normal pushes. Previous exploration checkpoint 605aaa8 and rebrand c5cefac preserved. Implementation 86c33c9 was normally pushed to evolvyn/main; local/remote equality verified. CI 51462458314 passed for that implementation. This documentation-only follow-up records the verified checkpoint.
 
 Disposable free Mumbai/ap-south-1 Supabase qwssgukypaxlnqdvqtsf is still a verification target, not production. Seven canonical migrations unchanged. Prior hosted RLS/Auth/queue/domain race reports and zero-fixture cleanup remain in docs/HOSTED-*.md. No hosted fixtures or cloud execution this milestone; keep that dispatcher off.
 
