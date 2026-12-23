@@ -1,4 +1,4 @@
-# LifeOS
+# Evolvyn
 
 Cloud-native personal intelligence and continuous-growth platform foundation. Canonical repository: [raghavvxts/evolvyn](https://github.com/raghavvxts/evolvyn). Eleven module registrations; website, Telegram and email will share one backend. Next.js API runtime, Supabase SSR auth and PostgreSQL durable jobs are implemented. No production deployment or live source/notification integration exists yet.
 
@@ -18,4 +18,4 @@ Hosted domain concurrency (2026-12-21): six independent-session event/digest/mem
 
 ## First website
 
-The root renders the responsive LifeOS workspace. Manual priorities/deadlines/reminders, Briefing handler, history and all-eleven module library are implemented; see [website setup and limits](docs/BRIEFING-WEBSITE.md). Production cloud/Auth/dispatcher/channel setup remains pending; missing configuration is shown clearly. Use npm run dev only for development previews, never production automation. UI checks: npm run build, then npm run test:ui (install Chromium with playwright install chromium first).
+The root renders the responsive Evolvyn workspace. Manual priorities/deadlines/reminders, Briefing handler, history and all-eleven module library are implemented; see [website setup and limits](docs/BRIEFING-WEBSITE.md). Production cloud/Auth/dispatcher/channel setup remains pending; missing configuration is shown clearly. Use npm run dev only for development previews, never production automation. UI checks: npm run build, then npm run test:ui (install Chromium with playwright install chromium first).

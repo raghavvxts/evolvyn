@@ -1,5 +1,5 @@
 "use client";
-import { Sun, Leaf, ArrowUpRight } from "lucide-react";
+import { Sun, Orbit, ArrowUpRight } from "lucide-react";
 import { date, type Result } from "./types";
 export function BriefingCard({
   latest,
@@ -18,7 +18,7 @@ export function BriefingCard({
     <section className="briefing-card">
       <div className="section-heading">
         <div className="card-label">
-          <span className="sage-icon">
+          <span className="accent-icon">
             <Sun size={18} />
           </span>
           Your daily briefing
@@ -28,11 +28,9 @@ export function BriefingCard({
         </span>
       </div>
       <div className="briefing-content">
-        <p className="reading-label">A moment to find your focus</p>
+        <p className="reading-label">Clarity for your next step</p>
         <h2>
-          {latest
-            ? "Here’s what matters."
-            : "Good days start\nwith a little intention."}
+          {latest ? "Here’s what matters." : "Make today\na step forward."}
         </h2>
         <p className="briefing-intro">
           {latest
@@ -62,7 +60,7 @@ export function BriefingCard({
         ) : (
           <div className="briefing-empty">
             <span className="fine-line" />
-            <Leaf size={21} />
+            <Orbit size={21} />
             <span className="fine-line" />
           </div>
         )}

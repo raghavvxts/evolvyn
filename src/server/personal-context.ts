@@ -88,7 +88,7 @@ export async function readMemoryPage(
   if (download)
     response.headers.set(
       "Content-Disposition",
-      `attachment; filename="lifeos-memory-${collection}.json"`,
+      `attachment; filename="evolvyn-memory-${collection}.json"`,
     );
   return response;
 }

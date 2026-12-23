@@ -11,7 +11,7 @@ import {
   Search,
   ChevronDown,
   Check,
-  Leaf,
+  Orbit,
   Sparkles,
   RefreshCw,
   LogOut,
@@ -90,20 +90,19 @@ export function Workspace({
     <>
       <a href="/" className="brand">
         <span className="brand-mark">
-          <Layers size={22} />
+          <span className="brand-letter" aria-hidden="true">
+            e
+          </span>
         </span>
-        <span>
-          {name}
-          <span className="brand-period">.</span>
-        </span>
+        <span>{name}</span>
       </a>
       <div className="workspace-label">
         <span className="avatar">
           {user?.email?.slice(0, 1).toUpperCase() || "P"}
         </span>
         <div>
-          <strong>Personal space</strong>
-          <span>Your everyday, considered.</span>
+          <strong>Your workspace</strong>
+          <span>Discover. Learn. Build.</span>
         </div>
         <ChevronDown size={14} />
       </div>
@@ -130,14 +129,14 @@ export function Workspace({
       </nav>
       <div className="sidebar-note">
         <span className="tiny-symbol">
-          <Leaf size={18} />
+          <Orbit size={18} />
         </span>
         <p>
-          A little more intention.
+          Keep moving forward.
           <br />
-          <strong>A little less noise.</strong>
+          <strong>Evolve every day.</strong>
         </p>
-        <span>Built around what matters to you.</span>
+        <span>Your next chapter starts here.</span>
       </div>
       <div className="sidebar-bottom">
         <span className="status-dot" />
@@ -211,7 +210,7 @@ export function Workspace({
               >
                 <Menu size={20} />
               </button>
-              <span>Personal space</span>
+              <span>Your workspace</span>
               <ChevronRight size={12} />
               <strong>{views.find((v) => v.id === view)?.label}</strong>
             </div>
@@ -223,7 +222,7 @@ export function Workspace({
                 className="top-avatar"
                 aria-label={user?.email || "Personal account"}
               >
-                {user?.email?.slice(0, 1).toUpperCase() || <Leaf size={17} />}
+                {user?.email?.slice(0, 1).toUpperCase() || <Orbit size={17} />}
               </span>
             </div>
           </header>
@@ -233,7 +232,7 @@ export function Workspace({
                 <p className="date-label">{dateLabel}</p>
                 <h1>
                   {view === "today"
-                    ? "A little clarity for your day."
+                    ? "Your day. Moving forward."
                     : view === "history"
                       ? "Your days, in perspective."
                       : view === "modules"
@@ -242,7 +241,7 @@ export function Workspace({
                 </h1>
                 <p className="page-description">
                   {view === "today"
-                    ? "Everything that matters. A little less of everything else."
+                    ? "Your priorities, connected to what comes next."
                     : view === "history"
                       ? "A record of your briefings, and the work behind them."
                       : view === "modules"
@@ -303,13 +302,11 @@ export function Workspace({
                           <span className="icon-tile">
                             <Sparkles size={19} />
                           </span>
-                          <p className="reading-label">
-                            Small steps. Real progress.
-                          </p>
+                          <p className="reading-label">Your next move.</p>
                           <h3>
-                            What deserves
+                            What moves
                             <br />
-                            your attention?
+                            you forward?
                           </h3>
                           <p>
                             A project to move forward. A deadline to remember.
@@ -515,7 +512,7 @@ export function Workspace({
                         <Layers size={22} />
                       </span>
                       <div>
-                        <h3>One space. More possibilities.</h3>
+                        <h3>Built to grow with you.</h3>
                         <p>
                           Projects, opportunities, learning and more. Your next
                           chapter is already on the roadmap.
@@ -613,12 +610,8 @@ export function Workspace({
               </motion.div>
             </AnimatePresence>
             <footer className="page-footer">
-              <span>
-                {name}
-                <span className="brand-period">.</span> A little more
-                considered.
-              </span>
-              <span>Made for your everyday.</span>
+              <span>{name} · Keep evolving.</span>
+              <span>Keep evolving.</span>
             </footer>
           </main>
         </div>

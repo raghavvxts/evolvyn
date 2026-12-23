@@ -1,6 +1,6 @@
 # Consolidated implementation roadmap
 
-**Current delivery priority:** user requests one working module and a visible website before broader expansion. Follow [FIRST-PRODUCT-MILESTONE.md](FIRST-PRODUCT-MILESTONE.md): LifeOS Briefing is first; user approved visual skills and implementation. First website and manual Briefing handler are implemented; live cloud/Auth/dispatch/channel acceptance remains pending. See BRIEFING-WEBSITE.md. Preserve all module requirements; additional infrastructure exploration is deferred unless needed for that slice.
+**Current delivery priority:** user requests one working module and a visible website before broader expansion. Follow [FIRST-PRODUCT-MILESTONE.md](FIRST-PRODUCT-MILESTONE.md): Evolvyn Briefing is first; user approved visual skills and implementation. First website and manual Briefing handler are implemented; live cloud/Auth/dispatch/channel acceptance remains pending. See BRIEFING-WEBSITE.md. Preserve all module requirements; additional infrastructure exploration is deferred unless needed for that slice.
 
 This follow-on roadmap preserves the original master phases/requirements. Current runtime is the original Phase 2 backend foundation; follow-on Phase 0 reconnaissance and Phase 1 architecture documentation are complete. Manual memory/evidence/preferences are now implemented; Growth/Innovation engines and remaining shared services are still pending.
 

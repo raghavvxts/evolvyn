@@ -12,7 +12,7 @@
 9. Embedded PGlite provides reproducible real PostgreSQL migration/RLS tests without cloud credentials; it cannot verify hosted Auth, pg_net/Cron, quotas or concurrent independent database sessions. Production still requires disposable Supabase validation.
 10. Durable job retries use linked child jobs with a stable effect_key, immutable configuration snapshots and expiry-fenced completion. Setup-required is blocked; it is never successful module work. Optional one-minute cloud activation is explicit, not registered automatically.
 
-11. Canonical source repository is raghavvxts/evolvyn; retain local foundation history and configurable LifeOS branding. No reinitialization, force push or repository regeneration.
+11. Canonical source repository is raghavvxts/evolvyn; retain local foundation history and configurable Evolvyn branding. No reinitialization, force push or repository regeneration.
 12. Six intelligence systems are product/domain boundaries in the existing monolith. Every original module ID and shared auth/queue/notification requirement remains. Additive implementation avoids destructive schema consolidation.
 13. Personal development memory is required shared Personal Context with Growth-owned assessment semantics. Exposure is not demonstrated capability; approved evidence, scope, provenance, recency and correction/deletion controls precede AI personalization. Relational storage first, no new memory SaaS/vector infrastructure.
 14. Career defaults retain worldwide, all three work arrangements, international/unpaid inclusion and minimumStipend:0. Shopping retains all seven supplied categories and balanced notifications. Migration fills absent fields without replacing user choices.
@@ -63,3 +63,7 @@ Event-consumer consolidation/lease replacement, digest exclusive claims/policy r
 ## First website and Briefing slice — 2026-12-24
 
 Root now renders the workspace; only Briefing has a manual-source handler registered in the existing dispatcher. Owner resources/APIs, bounded deterministic results, native dialog forms, responsive navigation, history and module library are implemented. No migration or provider activation. HTML CSP now uses per-request script nonces; API/Auth CSP stays default-deny. Deployment/auth/dispatcher and real channels are still pending. See [BRIEFING-WEBSITE.md](BRIEFING-WEBSITE.md) for behavior, verification, dependencies and limits.
+
+## Evolvyn product identity
+
+User confirmed Evolvyn as final project/website name and rejected the prior sage/leaf styling. Defaults, metadata, module labels, npm metadata, environment example, docs and memory-export filenames now use Evolvyn. UI uses cool neutrals, blue accents, Helvetica Neue/Arial typography and an e monogram. Keep APP_NAME configurable. Applied migrations, original module IDs, test-only SQL GUCs/reserved fixture namespaces and disabled scheduler/vault identifiers retain their existing internal names for compatibility; they are not product branding. Do not rewrite migration history or rename the physical checkout as part of a visual rebrand.

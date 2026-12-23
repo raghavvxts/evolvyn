@@ -1,6 +1,6 @@
 # Six product systems and preserved requirements
 
-Status: consolidated product specification, not implemented system dashboards or new domain engines. LifeOS remains a cloud-only, free-first modular monolith with website, Telegram and email sharing identity, services, database and scheduling. This adds scope to the original master requirements; all original modules and security/deployment gates remain.
+Status: consolidated product specification, not implemented system dashboards or new domain engines. Evolvyn remains a cloud-only, free-first modular monolith with website, Telegram and email sharing identity, services, database and scheduling. This adds scope to the original master requirements; all original modules and security/deployment gates remain.
 
 ## Existing module ownership
 
@@ -68,7 +68,7 @@ IPOs: distinguish official issuer/exchange announcements, third-party reports an
 
 ## Developer & Digital Operations
 
-Required capabilities: owned GitHub commit/PR/issues; CI/build failures; Vercel deployment health; website/API uptime; domain/DNS/TLS; dependency updates, CVEs/advisories, breaking changes, software releases, macOS/OCLP; LifeOS infrastructure itself. Use authorized shared integrations, SSRF-safe probes and verified advisories. Changes/remediation require appropriate user approval; discovery does not authorize repository writes/deployments.
+Required capabilities: owned GitHub commit/PR/issues; CI/build failures; Vercel deployment health; website/API uptime; domain/DNS/TLS; dependency updates, CVEs/advisories, breaking changes, software releases, macOS/OCLP; Evolvyn infrastructure itself. Use authorized shared integrations, SSRF-safe probes and verified advisories. Changes/remediation require appropriate user approval; discovery does not authorize repository writes/deployments.
 
 ## Personal Life & Productivity
 

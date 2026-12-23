@@ -22,7 +22,7 @@ export function ModuleLibrary({
               {m.id === "briefing" ? "First module" : "Integration pending"}
             </span>
           </div>
-          <h2>{m.name.replace(/^LifeOS /, "")}</h2>
+          <h2>{m.name.replace(/^Evolvyn /, "")}</h2>
           <p>{m.purpose}</p>
           {m.id === "briefing" ? (
             <button className="text-button" onClick={() => onOpen()}>

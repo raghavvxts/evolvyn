@@ -11,7 +11,7 @@ export default async function Page() {
         day: "numeric",
         timeZone: "UTC",
       }).format(new Date())}
-      name={process.env.APP_NAME || "LifeOS"}
+      name={process.env.APP_NAME || "Evolvyn"}
       modules={modules.map((m) => m.register())}
     />
   );

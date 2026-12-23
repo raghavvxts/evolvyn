@@ -1,4 +1,4 @@
-# LifeOS Briefing
+# Evolvyn Briefing
 
 Implemented manual-input deterministic handler and first website slice. See [BRIEFING-WEBSITE.md](../../../docs/BRIEFING-WEBSITE.md).
 

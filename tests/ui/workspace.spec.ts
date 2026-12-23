@@ -95,7 +95,7 @@ test("briefing input, editing, completion, queue request and history use the API
   await connected(page);
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "A little clarity for your day." }),
+    page.getByRole("heading", { name: "Your day. Moving forward." }),
   ).toBeVisible();
   await page
     .getByRole("button", { name: "Enable Briefing", exact: true })

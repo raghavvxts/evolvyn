@@ -70,7 +70,7 @@ test("environment rejects insecure origins and partial channel setup", () => {
     SUPABASE_SECRET_KEY: "secret",
     CRON_SECRET: "x".repeat(32),
   };
-  assert.equal(parseEnvironment(env).APP_NAME, "LifeOS");
+  assert.equal(parseEnvironment(env).APP_NAME, "Evolvyn");
   assert.throws(() =>
     parseEnvironment({ ...env, APP_URL: "http://localhost" }),
   );

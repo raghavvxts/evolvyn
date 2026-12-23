@@ -1,8 +1,8 @@
-# LifeOS repository instructions
+# Evolvyn repository instructions
 
 ## Product and architecture
 
-Cloud-only personal intelligence and continuous-growth modular monolith, built for multiple users. Canonical Git repository: https://github.com/raghavvxts/evolvyn.git; preserve existing history and use normal non-force pushes. Repository naming does not override APP_NAME. Website, Telegram webhook bot, and email share business services, identity, PostgreSQL persistence, scheduler and notification engine. Branding is configurable. All eleven modules must remain registered. Production cannot depend on personal devices, local files, browser sessions or local AI.
+Cloud-only personal intelligence and continuous-growth modular monolith, built for multiple users. Canonical Git repository: https://github.com/raghavvxts/evolvyn.git; preserve existing history and use normal non-force pushes. Evolvyn is the canonical product/project name; APP_NAME defaults to Evolvyn and remains configurable. Website, Telegram webhook bot, and email share business services, identity, PostgreSQL persistence, scheduler and notification engine. Branding is configurable. All eleven modules must remain registered. Production cannot depend on personal devices, local files, browser sessions or local AI.
 
 ## Consolidated product and personal memory
 

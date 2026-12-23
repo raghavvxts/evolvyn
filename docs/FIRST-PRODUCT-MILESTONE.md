@@ -2,7 +2,7 @@
 
 User direction: retain records and instructions for every module; prioritize one working module and the website, then extend incrementally. This changes delivery order, preserves the cloud-only architecture and all original requirements, and defers additional exploratory infrastructure work unless needed for this flow.
 
-## First module: LifeOS Briefing
+## First module: Evolvyn Briefing
 
 Recommended first slice: authenticated website, owner-managed priorities/deadlines/reminders, deterministic concise daily briefing, manual execution through the durable queue, stored results/history and notification-center integration. Optional cloud AI can enrich an available deterministic briefing. Reading or task completion must never silently promote a personal skill.
 

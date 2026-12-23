@@ -4,7 +4,7 @@ const httpsUrl = z
   .refine((value) => new URL(value).protocol === "https:", "HTTPS required");
 export const environmentSchema = z
   .object({
-    APP_NAME: z.string().min(1).default("LifeOS"),
+    APP_NAME: z.string().min(1).default("Evolvyn"),
     APP_URL: httpsUrl,
     SUPABASE_URL: httpsUrl,
     SUPABASE_PUBLISHABLE_KEY: z.string().min(1),

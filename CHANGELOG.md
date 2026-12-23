@@ -79,3 +79,7 @@ Product delivery order updated: prioritize one working Briefing module plus auth
 ## 2026-12-24 — First website and manual Briefing
 
 Added responsive Apple-inspired sage workspace, Framer Motion transitions/reduced motion, native item editor and mobile navigation, sign-in/setup states, latest briefing/history/module library/status pages. Added strict owner resource CRUD APIs, conditional updates/deletes and deterministic Briefing handler wired to fenced dispatcher results/events. Added nonce HTML CSP while retaining strict API/Auth policy. Reused existing RLS/resources; no migration. Added handler/RLS and Chromium browser tests. All other module requirements preserved; live cloud/channel setup pending.
+
+## 2026-12-24 — Evolvyn identity
+
+Renamed product defaults, website metadata, module labels, npm package, documentation and export files to Evolvyn. Replaced sage/leaf visuals and wordmark with cool ink/blue tokens, Helvetica Neue/Arial typography, e monogram and progress-oriented copy. Existing migration history and operational identifiers preserved.

@@ -1,6 +1,6 @@
 import { defineModule } from "../../core/module";
 export const module = defineModule(
   "briefing",
-  "LifeOS Briefing",
+  "Evolvyn Briefing",
   "Daily priorities, deadlines, reminders and pending actions.",
 );

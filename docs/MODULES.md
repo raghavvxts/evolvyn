@@ -1,6 +1,6 @@
 # Modules
 
-- **01 LifeOS Briefing** (`briefing`): Daily priorities, deadlines, reminders and pending actions. Integration: Internal user records; optional cloud AI.
+- **01 Evolvyn Briefing** (`briefing`): Daily priorities, deadlines, reminders and pending actions. Integration: Internal user records; optional cloud AI.
 - **02 Project Sentinel** (`project-sentinel`): GitHub commits, pull requests, issues and deployment activity. Integration: GitHub OAuth and API.
 - **03 Opportunity Radar** (`opportunity-radar`): Career opportunities, eligibility and application deadlines. Integration: Allowlisted official career feeds; never submit applications.
 - **04 AI Intelligence Feed** (`ai-intelligence`): AI research, ecosystem news and framework announcements. Integration: Allowlisted RSS and official release APIs.

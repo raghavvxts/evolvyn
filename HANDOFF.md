@@ -1,8 +1,12 @@
-# LifeOS handoff
+# Evolvyn handoff
 
 Updated: 2026-12-24, Asia/Kolkata (client date verified).
 
-## Current milestone
+## Current identity correction
+
+User confirmed Evolvyn as project/website name and rejected the prior product typography/colors. Applied Evolvyn branding across defaults, metadata, module labels, npm/lockfile, environment example, docs and memory-export filenames. Replaced sage/leaf visuals with cool ink/blue tokens, Helvetica Neue/Arial, e monogram and progress copy. Preserve this direction in DESIGN.md; do not restore the old wordmark or palette. Applied migrations, original module IDs and legacy internal fixture/GUC/scheduler/vault identifiers are deliberately unchanged for compatibility. No database/service changes. Rebrand verified with Node 24 full checks: 110 tests, two HTTP smoke tests, three Chromium UI tests, typecheck/lint/format/build; all passed. Rendered preview title and wordmark show Evolvyn with the new palette. 21st review: zero errors, one existing Framer Motion warning retained per user request. No new hosted Auth/provider tests. Publication recorded below.
+
+## Prior website milestone
 
 User reprioritized one real module and the website before broader expansion. Explicitly approved visual design, relevant installed skills, subtle Apple-inspired colors, Framer Motion and 21st.dev patterns. Initial UI selection gate is satisfied. Preserve all eleven module IDs/requirements and six systems.
 

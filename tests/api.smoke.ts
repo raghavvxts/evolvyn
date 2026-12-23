@@ -26,7 +26,7 @@ async function withServer(
     ...process.env,
     NODE_ENV: "production",
     NEXT_TELEMETRY_DISABLED: "1",
-    APP_NAME: "LifeOS Test",
+    APP_NAME: "Evolvyn Test",
     APP_URL: "https://life.example",
     SUPABASE_URL: "https://unconfigured.invalid",
     SUPABASE_PUBLISHABLE_KEY: "fixture-publishable",
@@ -120,8 +120,8 @@ test("production HTTP routes enforce auth, CSRF, worker secret and validation", 
     assert.equal(root.headers.get("x-content-type-options"), "nosniff");
     assert.match(root.headers.get("cache-control") ?? "", /no-store/);
     const html = await root.text();
-    assert.match(html, /LifeOS Test/);
-    assert.match(html, /A little clarity/);
+    assert.match(html, /Evolvyn Test/);
+    assert.match(html, /Your day. Moving forward/);
     assert.match(root.headers.get("content-security-policy") ?? "", /nonce-/);
     assert.ok(!html.includes("fixture-server"));
     const health = await fetch(`${base}/api/v1/health`);

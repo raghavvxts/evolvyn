@@ -1,23 +1,23 @@
 :root {
-  --canvas: #f7f8f5;
+  --canvas: #f8f9fc;
   --surface: #fff;
-  --sidebar: #f0f2ec;
-  --ink: #29342c;
-  --muted: #71796f;
-  --faint: #969c92;
-  --line: #e5e9df;
-  --sage: #5e735a;
-  --sage-deep: #3f543d;
-  --sage-light: #e9eee3;
-  --sage-wash: #f1f4ed;
+  --sidebar: #f0f3f9;
+  --ink: #192033;
+  --muted: #697386;
+  --faint: #8b94a5;
+  --line: #e3e7ef;
+  --accent: #4863d8;
+  --accent-deep: #3149b8;
+  --accent-light: #e9edfc;
+  --accent-wash: #f2f5fd;
   --amber: #85684b;
   --amber-wash: #f7f0e6;
   --danger: #9a4e45;
-  --focus: #70886a;
+  --focus: #4863d8;
   --white: #fff;
-  --shadow: 0 6px 24px #29342c04;
-  --dialog-shadow: 0 24px 80px #202b2826;
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --shadow: 0 6px 24px #19203304;
+  --dialog-shadow: 0 24px 80px #17203b26;
+  --font: "Helvetica Neue", Arial, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 * {
@@ -203,10 +203,10 @@ h3 {
   width: 33px;
   height: 34px;
   border-radius: 10px;
-  box-shadow: 0 3px 5px #29342c14;
+  box-shadow: 0 3px 5px #19203314;
 }
 .brand-period {
-  color: var(--sage);
+  color: var(--accent);
 }
 .workspace-label {
   display: flex;
@@ -239,8 +239,8 @@ h3 {
   display: grid;
   place-items: center;
   border-radius: 7px;
-  background: var(--sage-light);
-  color: var(--sage);
+  background: var(--accent-light);
+  color: var(--accent);
   font-size: 12px;
 }
 .nav-caption {
@@ -269,14 +269,14 @@ h3 {
     color 0.18s;
 }
 .nav-item.selected {
-  background: var(--sage-light);
-  color: var(--sage-deep);
+  background: var(--accent-light);
+  color: var(--accent-deep);
   font-weight: 550;
 }
 .nav-dot {
   height: 5px;
   width: 5px;
-  background: var(--sage);
+  background: var(--accent);
   border-radius: 50%;
   margin-left: auto;
 }
@@ -285,7 +285,7 @@ h3 {
   padding: 30px 15px;
 }
 .tiny-symbol {
-  color: var(--sage);
+  color: var(--accent);
   display: block;
   margin-bottom: 13px;
 }
@@ -321,7 +321,7 @@ h3 {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--sage);
+  background: var(--accent);
   margin-right: 5px;
   vertical-align: middle;
 }
@@ -378,8 +378,8 @@ h3 {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--sage-light);
-  color: var(--sage);
+  background: var(--accent-light);
+  color: var(--accent);
   display: grid;
   place-items: center;
   font-size: 12px;
@@ -425,9 +425,9 @@ main {
     box-shadow 0.18s;
 }
 .primary {
-  background: var(--sage);
+  background: var(--accent);
   color: var(--white);
-  box-shadow: 0 2px 4px #29342c0b;
+  box-shadow: 0 2px 4px #1920330b;
 }
 .dark {
   background: var(--ink);
@@ -446,7 +446,7 @@ main {
   min-height: 36px;
   background: transparent;
   border: 0;
-  color: var(--sage-deep);
+  color: var(--accent-deep);
   font-size: 11px;
   font-weight: 500;
 }
@@ -481,10 +481,10 @@ main {
   font-size: 12px;
   font-weight: 500;
 }
-.sage-icon {
+.accent-icon {
   display: grid;
   place-items: center;
-  color: var(--sage);
+  color: var(--accent);
 }
 .pill {
   border: 1px solid var(--line);
@@ -496,9 +496,9 @@ main {
   white-space: nowrap;
 }
 .pill.success {
-  background: var(--sage-light);
-  border-color: var(--sage-light);
-  color: var(--sage-deep);
+  background: var(--accent-light);
+  border-color: var(--accent-light);
+  color: var(--accent-deep);
 }
 .briefing-content {
   padding: 34px 33px 22px;
@@ -506,7 +506,7 @@ main {
 }
 .reading-label {
   font-size: 10px;
-  color: var(--sage);
+  color: var(--accent);
   margin-bottom: 12px;
 }
 .briefing-content h2 {
@@ -529,7 +529,7 @@ main {
   gap: 16px;
   justify-content: center;
   max-width: 170px;
-  color: var(--sage);
+  color: var(--accent);
   margin: 32px 0 12px;
 }
 .fine-line {
@@ -579,7 +579,7 @@ main {
   gap: 17px;
 }
 .focus-card {
-  background: var(--sage-light);
+  background: var(--accent-light);
   padding: 24px;
   border-radius: 14px;
   border: 1px solid var(--line);
@@ -592,9 +592,9 @@ main {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: var(--sage-wash);
+  background: var(--accent-wash);
   border: 1px solid var(--line);
-  color: var(--sage);
+  color: var(--accent);
   margin-bottom: 23px;
 }
 .focus-card .icon-tile {
@@ -650,7 +650,7 @@ main {
 .count-label {
   font-size: 10px;
   color: var(--muted);
-  background: var(--sage-light);
+  background: var(--accent-light);
   border-radius: 5px;
   padding: 2px 6px;
   vertical-align: middle;
@@ -708,7 +708,7 @@ main {
   border-radius: 50%;
   border: 1px dashed var(--line);
   margin-bottom: 12px;
-  color: var(--sage);
+  color: var(--accent);
 }
 .empty-items h3 {
   font-size: 12px;
@@ -741,7 +741,7 @@ main {
   color: var(--faint);
 }
 .task-row.done .check-button {
-  color: var(--sage);
+  color: var(--accent);
 }
 .task-row.done .task-description strong {
   text-decoration: line-through;
@@ -764,7 +764,7 @@ main {
   font-size: 9px;
   padding: 2px 7px;
   border-radius: 5px;
-  background: var(--sage-wash);
+  background: var(--accent-wash);
   color: var(--muted);
 }
 .priority-tag.high {
@@ -787,10 +787,10 @@ main {
   align-items: center;
   gap: 18px;
   padding: 22px 24px;
-  background: var(--sage-wash);
+  background: var(--accent-wash);
 }
 .grow-icon {
-  color: var(--sage);
+  color: var(--accent);
   display: flex;
 }
 .grow-strip h3 {
@@ -853,7 +853,7 @@ main {
 .form-message {
   font-size: 12px;
   margin-top: 12px;
-  color: var(--sage-deep);
+  color: var(--accent-deep);
 }
 .notice {
   display: flex;
@@ -861,7 +861,7 @@ main {
   justify-content: space-between;
   gap: 16px;
   border: 1px solid var(--line);
-  background: var(--sage-light);
+  background: var(--accent-light);
   border-radius: 9px;
   padding: 10px 14px;
   margin: 0 0 20px;
@@ -908,7 +908,7 @@ main {
   flex-direction: column;
 }
 .module-card.available {
-  background: var(--sage-wash);
+  background: var(--accent-wash);
 }
 .module-card h2 {
   font-size: 17px;
@@ -924,7 +924,7 @@ main {
   font-size: 9px;
 }
 .module-number {
-  color: var(--sage);
+  color: var(--accent);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
@@ -962,7 +962,7 @@ main {
   max-height: calc(100dvh - 40px);
 }
 .editor::backdrop {
-  background: #29342c44;
+  background: #19203344;
   backdrop-filter: blur(5px);
 }
 .editor .section-heading {
@@ -1015,29 +1015,29 @@ main {
   padding: 12px;
 }
 .compact .nav-item.selected {
-  background: var(--sage-light);
+  background: var(--accent-light);
 }
 @media (hover: hover) and (pointer: fine) {
   .button.primary:hover {
-    background: var(--sage-deep);
-    box-shadow: 0 4px 10px #29342c12;
+    background: var(--accent-deep);
+    box-shadow: 0 4px 10px #19203312;
   }
   .button.dark:hover {
-    background: var(--sage-deep);
+    background: var(--accent-deep);
   }
   .button.subtle:hover,
   .icon-button:hover {
-    background: var(--sage-light);
+    background: var(--accent-light);
   }
   .text-button:hover {
     color: var(--ink);
   }
   .nav-item:hover {
-    background: var(--sage-light);
-    color: var(--sage-deep);
+    background: var(--accent-light);
+    color: var(--accent-deep);
   }
   .check-button:hover {
-    color: var(--sage);
+    color: var(--accent);
   }
 }
 button:active:not(:disabled) {
@@ -1119,7 +1119,7 @@ button:active:not(:disabled) {
     width: 100%;
     height: 100%;
     border: 0;
-    background: #29342c44;
+    background: #19203344;
   }
   .mobile-sidebar {
     display: flex !important;
@@ -1356,4 +1356,41 @@ button:active:not(:disabled) {
 }
 .mobile-navigation::backdrop {
   background: transparent;
+}
+
+/* Evolvyn identity: clear typography, precise surfaces and a progress-blue accent. */
+.brand {
+  font-size: 26px;
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+.brand-mark {
+  background: var(--accent);
+  border-radius: 9px;
+  box-shadow: none;
+}
+.brand-letter {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+h1 {
+  font-weight: 600;
+  letter-spacing: -1.1px;
+}
+.briefing-content h2 {
+  font-weight: 550;
+  letter-spacing: -0.8px;
+}
+.briefing-card,
+.focus-card,
+.panel {
+  border-radius: 12px;
+}
+.sidebar-note strong {
+  font-weight: 600;
+}
+.brand-period {
+  display: none;
 }
