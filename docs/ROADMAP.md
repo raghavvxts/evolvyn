@@ -1,5 +1,7 @@
 # Consolidated implementation roadmap
 
+**Current delivery priority:** user requests one working module and a visible website before broader expansion. Follow [FIRST-PRODUCT-MILESTONE.md](FIRST-PRODUCT-MILESTONE.md): LifeOS Briefing is recommended first, pending UI skill selection. Preserve all module requirements; additional infrastructure exploration is deferred unless needed for that slice.
+
 This follow-on roadmap preserves the original master phases/requirements. Current runtime is the original Phase 2 backend foundation; follow-on Phase 0 reconnaissance and Phase 1 architecture documentation are complete. Manual memory/evidence/preferences are now implemented; Growth/Innovation engines and remaining shared services are still pending.
 
 1. **Stable checkpoint (done):** inspect code/history/auth/migrations/tests/cloud inventory and canonical repository; record CONSOLIDATION.md, PRODUCT-SYSTEMS.md, PERSONAL-MEMORY.md and INTELLIGENCE-SERVICES.md. Preserve all eleven modules and three interface requirements. Documentation/source publication only; no new migration or runtime changes.

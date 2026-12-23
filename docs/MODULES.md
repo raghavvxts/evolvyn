@@ -23,3 +23,7 @@ Worker execution now carries a stable idempotencyKey in ExecutionContext, preser
 The original eleven IDs are preserved. PRODUCT-SYSTEMS.md maps each to one system; Growth has no schedulable module yet and Innovation's existing feed/scout are registered but not integrated. Add extra schedulable capabilities only when implemented, in the existing registry/catalog/queue. Before expanding, replace exact-eleven assertions with an immutable required-original-ID subset plus uniqueness checks and remove the hardcoded API row limit. Group-level controls must preserve child settings and gate execution/delivery consistently. No grouping or new capability code is implemented in this documentation checkpoint.
 
 Handlers may now return bounded data and typed module.finding/v1 events. Buffer results and use shared fenced completion; never publish/write effects before it. Domain notification consumers/relays do not add new automation IDs, so the original eleven registrations remain unchanged. No actual source adapter is implemented by this coordination milestone; setup_required still produces no result/event. See EVENTS-OUTBOX.md for fields, limits and retry identity.
+
+## Incremental product delivery
+
+User requests one working module plus the website first. Briefing is the recommended first slice. All eleven module requirements and individual next acceptance steps remain tracked in [FIRST-PRODUCT-MILESTONE.md](FIRST-PRODUCT-MILESTONE.md). Other registry entries must show honest unconfigured status until implemented.

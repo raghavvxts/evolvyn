@@ -73,3 +73,5 @@
 - Added SQL rollback/retry/deduplication/RLS tests, worker tests and expanded HTTP auth/CSRF smoke checks; no UI, credentials, paid service or cloud activation.
 
 Hosted domain concurrency (2026-12-21): six independent-session event/digest/memory races and guarded cleanup verified; see [report](docs/HOSTED-DOMAIN-RACES.md). `npm run verify:hosted:domains` requires an empty explicitly selected disposable target. No provider activation or UI work.
+
+Product delivery order updated: prioritize one working Briefing module plus authenticated website; preserve all eleven module instructions and acceptance requirements in docs/FIRST-PRODUCT-MILESTONE.md. UI specialist selection pending; no runtime or visual changes.
