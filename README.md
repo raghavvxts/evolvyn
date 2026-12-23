@@ -21,3 +21,5 @@ Hosted domain concurrency (2026-12-21): six independent-session event/digest/mem
 The root renders the responsive Evolvyn workspace. Manual priorities/deadlines/reminders, Briefing handler, history and all-eleven module library are implemented; see [website setup and limits](docs/BRIEFING-WEBSITE.md). Production cloud/Auth/dispatcher/channel setup remains pending; missing configuration is shown clearly. Use npm run dev only for development previews, never production automation. UI checks: npm run build, then npm run test:ui (install Chromium with playwright install chromium first).
 
 The approved website direction is **Orbit**: oversized typography, asymmetric tiles and a floating dock, connected to the existing Briefing backend. Comparison prototypes are retired. See [design decision](docs/UI-DIRECTIONS.md).
+
+Appearance: header and Preferences support Light, Dark and System, with browser-local overrides and accessible materials. `npm run test:ui` runs both Chromium appearance projects. See [appearance behavior and checks](docs/APPEARANCE.md).

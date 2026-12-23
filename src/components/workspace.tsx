@@ -16,6 +16,7 @@ import {
 import { useWorkspace } from "./use-workspace";
 import { api } from "./api";
 import type { Module, ModuleView } from "./types";
+import { AppearanceSwitch } from "./theme/switch";
 import { SignIn } from "./sign-in";
 import { BriefingCard } from "./briefing-card";
 import { PriorityList } from "./priority-list";
@@ -96,11 +97,14 @@ export function Workspace({
         </a>
         <header className="orbit-header">
           <a href="/" className="orbit-wordmark">
-            <Orbit size={28} />
+            <span className="brand-symbol" aria-hidden="true">
+              <Orbit size={24} />
+            </span>
             {name}
           </a>
           <div className="orbit-account">
             <span>For the next version of you.</span>
+            <AppearanceSwitch />
             <button
               className="orbit-avatar"
               aria-label="Account preferences"
@@ -325,6 +329,13 @@ export function Workspace({
                 user={user}
                 enabled={enabled}
                 configs={state.configs}
+                busy={busy}
+                onSignOut={() =>
+                  state.action(async () => {
+                    await api("/auth/sign-out", { method: "POST" });
+                    window.location.reload();
+                  })
+                }
               />
             )}
           </motion.div>

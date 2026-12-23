@@ -79,3 +79,7 @@ User approved visual implementation and relevant installed skills on 2026-12-24,
 ## Approved Orbit direction
 
 User explicitly chose Orbit (direction 3). DESIGN.md now defines the actual product UI: open layout, oversized grotesk typography, neutral/periwinkle/rose tiles and floating dock. Refine that direction; do not restore prior sidebar/palette or prototype samples. /prototypes/directions and all exploration code are retired. Reuse owner APIs and queue; Focus uses real priority state, never sample tasks or implied skill claims. UI selection is complete.
+
+## Appearance conventions
+
+Read docs/APPEARANCE.md for theme changes. Preserve System default, explicit Light/Dark, browser-only nonsensitive override, invalid/blocked-storage fallback and cross-tab/device-change handling. Static theme bootstrap must retain per-request CSP nonce; never weaken script CSP or interpolate untrusted values. Use semantic theme tokens and test every workspace flow in both chromium-light/chromium-dark projects. Keep Orbit and Evolvyn identity; Apple Design informs control/material/accessibility behavior, not Apple branding.

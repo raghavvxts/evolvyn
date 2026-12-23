@@ -1,16 +1,32 @@
-import { SlidersHorizontal, Bell } from "lucide-react";
+import { AppearanceSwitch } from "./theme/switch";
+import { SlidersHorizontal, Bell, SunMoon } from "lucide-react";
 import type { Config } from "./types";
 export function PreferencesPanel({
   user,
   enabled,
   configs,
+  onSignOut,
+  busy,
 }: {
   user: { email?: string } | null;
   enabled: boolean;
   configs: Record<string, Config>;
+  onSignOut: () => void;
+  busy: boolean;
 }) {
   return (
     <div className="settings-grid">
+      <section className="panel appearance-panel">
+        <span className="icon-tile">
+          <SunMoon size={20} />
+        </span>
+        <h2>A space in your light.</h2>
+        <p className="muted">
+          Choose your appearance. System follows your device’s setting.
+        </p>
+        <AppearanceSwitch expanded />
+        <p className="small muted">Your choice applies to this browser.</p>
+      </section>
       <section className="panel">
         <span className="icon-tile">
           <SlidersHorizontal size={20} />
@@ -38,6 +54,11 @@ export function PreferencesPanel({
           Cloud execution requires a deployed dispatcher. No browser tab needs
           to stay open.
         </p>
+        {user && (
+          <button className="button subtle" disabled={busy} onClick={onSignOut}>
+            Sign out of this browser
+          </button>
+        )}
       </section>
       <section className="panel">
         <span className="icon-tile">

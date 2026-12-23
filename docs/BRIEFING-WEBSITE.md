@@ -49,3 +49,7 @@ Run npm run check, then npm run test:ui after installing Chromium with playwrigh
 ## Orbit promotion — 2026-12-24
 
 User selected Orbit; comparison route/picker and all sample code removed. Main components use existing use-workspace owner API state. Source handlers/auth/RLS/jobs/events/outbox were not changed. Native snapshot dialog contains actual stored results; its separate generation control still queues work. Current Focus is a productivity view, not a new automation module or a proficiency assessment. Root /prototypes/directions now returns 404. See DESIGN.md and UI-DIRECTIONS.md.
+
+## Appearance refinement
+
+Orbit now supports System-default Light/Dark appearance, browser-local override, same-origin tab/device synchronization and nonce-authorized pre-paint setup. Apple-inspired controls/materials retain reduced-motion/transparency/contrast fallbacks. Existing backend/session/RLS/job/channel contracts unchanged; production setup remains separate. No new env/dependency/migration. See [APPEARANCE.md](APPEARANCE.md) for semantics, reference attribution and exact test coverage.

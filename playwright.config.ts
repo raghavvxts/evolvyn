@@ -8,6 +8,10 @@ export default defineConfig({
     browserName: "chromium",
     trace: "retain-on-failure",
   },
+  projects: [
+    { name: "chromium-light", use: { colorScheme: "light" } },
+    { name: "chromium-dark", use: { colorScheme: "dark" } },
+  ],
   webServer: {
     command: "npm run start -- --hostname 127.0.0.1 --port 3101",
     url: "http://127.0.0.1:3101",

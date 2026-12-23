@@ -91,3 +91,7 @@ Added isolated /prototypes/directions: Atelier editorial journal, Signal dense d
 ## 2026-12-24 — Orbit promoted to the actual website
 
 Integrated selected Orbit layout/typography/cards/dock with existing Briefing APIs; added real selected-item Focus and saved snapshot dialog, retaining item controls, pagination, module enable/pause, history, preferences and authentication/setup states. Refactored priority/history views and unique dialog IDs. Removed prototype routes/picker/sample code/tests and obsolete sidebar styling. No backend service, schema or provider changes.
+
+## 2026-12-24 — Light/dark appearance and Apple-inspired control refinement
+
+Added Light/Dark/System controls, nonce-authorized pre-paint resolution, browser-only preference persistence, cross-tab and device-setting synchronization, invalid/blocked-storage fallbacks and adaptive theme-color. Added dark surface/text tokens, refined Evolvyn mark, frosted dock/button depth, reduced-transparency/contrast/motion handling and accessible mobile controls. Existing UI flows now run in both light/dark Chromium projects, with theme behavior tests. No backend, schema, provider, dependency or billing changes.

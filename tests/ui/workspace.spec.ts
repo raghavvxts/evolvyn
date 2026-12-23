@@ -155,6 +155,10 @@ test("mobile Orbit dock and native editor keep keyboard focus and avoid overflow
   await expect(nav).toBeVisible();
   await nav.getByRole("button", { name: "Your modules", exact: true }).click();
   await expect(page.locator(".module-card")).toHaveCount(11);
+  await nav.getByRole("button", { name: "Preferences", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Sign out of this browser", exact: true }),
+  ).toBeVisible();
   await nav.getByRole("button", { name: "Today", exact: true }).click();
   await page
     .getByRole("button", { name: "Enable Briefing", exact: true })

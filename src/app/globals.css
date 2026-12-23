@@ -2,8 +2,8 @@
   --canvas: #f5f4f1;
   --surface: #fff;
   --ink: #282828;
-  --muted: #777570;
-  --faint: #96948e;
+  --muted: #6c6a66;
+  --faint: #74726d;
   --line: #e4e2dc;
   --accent: #c1cafa;
   --accent-deep: #343e68;
@@ -12,8 +12,102 @@
   --amber: #85684b;
   --danger: #9a4e45;
   --font: Arial, Helvetica, sans-serif;
+  --hero-muted: #777570;
+  --avatar: #e9e5e0;
+  --rose-ink: #6c4e49;
+  --rose-muted: #725954;
+  --star: #a85f44;
+  --art-line: #6673b8;
+  --rose-line: #a37669;
+  --card-divider: #2828281a;
+  --scrim: #14141966;
+  --dialog-shadow: #14141926;
+  --dock-shadow: #0000000c;
+  --material: #ffffffe6;
+  --material-solid: #fff;
+  --material-edge: #ffffffb3;
+  --control-track: #e9e8e4;
+  --control-thumb: #fff;
+  --control-shadow: #0000001a;
+  --control-highlight: #ffffffc9;
+  --button-hover: #444;
+  --press-shadow: #00000024;
+  color-scheme: light;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
+:root[data-theme="dark"] {
+  --canvas: #151517;
+  --surface: #222225;
+  --ink: #f1f1f3;
+  --muted: #b5b4bc;
+  --faint: #aaa9b1;
+  --line: #3d3d43;
+  --accent: #3c3e60;
+  --accent-deep: #d3d9ff;
+  --accent-light: #2d3046;
+  --rose: #463639;
+  --amber: #d6b78e;
+  --danger: #ffaaa2;
+  --hero-muted: #aaa9b2;
+  --avatar: #303034;
+  --rose-ink: #f1d0c7;
+  --rose-muted: #dcc2bc;
+  --star: #daa48e;
+  --art-line: #a8b3f0;
+  --rose-line: #d5aaa0;
+  --card-divider: #ffffff1f;
+  --scrim: #000000b3;
+  --dialog-shadow: #00000080;
+  --dock-shadow: #00000059;
+  --material: #29292de6;
+  --material-solid: #29292d;
+  --material-edge: #ffffff1f;
+  --control-track: #17171c;
+  --control-thumb: #44444c;
+  --control-shadow: #00000066;
+  --control-highlight: #ffffff24;
+  --button-hover: #d4d4de;
+  --press-shadow: #00000066;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --canvas: #151517;
+    --surface: #222225;
+    --ink: #f1f1f3;
+    --muted: #b5b4bc;
+    --faint: #aaa9b1;
+    --line: #3d3d43;
+    --accent: #3c3e60;
+    --accent-deep: #d3d9ff;
+    --accent-light: #2d3046;
+    --rose: #463639;
+    --amber: #d6b78e;
+    --danger: #ffaaa2;
+    --hero-muted: #aaa9b2;
+    --avatar: #303034;
+    --rose-ink: #f1d0c7;
+    --rose-muted: #dcc2bc;
+    --star: #daa48e;
+    --art-line: #a8b3f0;
+    --rose-line: #d5aaa0;
+    --card-divider: #ffffff1f;
+    --scrim: #000000b3;
+    --dialog-shadow: #00000080;
+    --dock-shadow: #00000059;
+    --material: #29292de6;
+    --material-solid: #29292d;
+    --material-edge: #ffffff1f;
+    --control-track: #17171c;
+    --control-thumb: #44444c;
+    --control-shadow: #00000066;
+    --control-highlight: #ffffff24;
+    --button-hover: #d4d4de;
+    --press-shadow: #00000066;
+    color-scheme: dark;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -141,7 +235,7 @@ label select {
   left: 20px;
   z-index: 100;
   background: var(--ink);
-  color: #fff;
+  color: var(--surface);
   padding: 12px;
   border-radius: 8px;
 }
@@ -167,7 +261,7 @@ label select {
 .button.primary,
 .button.dark {
   background: var(--ink);
-  color: #fff;
+  color: var(--surface);
 }
 .button.subtle {
   background: var(--surface);
@@ -230,10 +324,10 @@ label select {
 }
 /* Orbit: a spatial, asymmetrical canvas with oversized grotesk type. */
 .orbit-workspace {
-  --orbit-bg: #f5f4f1;
-  --orbit-text: #282828;
-  --orbit-blue: #c1cafa;
-  --orbit-rose: #ebd9d4;
+  --orbit-bg: var(--canvas);
+  --orbit-text: var(--ink);
+  --orbit-blue: var(--accent);
+  --orbit-rose: var(--rose);
   background: var(--orbit-bg);
   color: var(--orbit-text);
   font-family: "Arial", sans-serif;
@@ -263,7 +357,7 @@ label select {
   place-items: center;
   width: 35px;
   height: 35px;
-  background: #e9e5e0;
+  background: var(--avatar);
   border-radius: 50%;
   font-size: 9px;
 }
@@ -286,7 +380,7 @@ label select {
   letter-spacing: -6px;
 }
 .orbit-hero h1 > span {
-  color: #777570;
+  color: var(--hero-muted);
 }
 .orbit-hero-note {
   display: flex;
@@ -297,13 +391,13 @@ label select {
 .orbit-mini-star {
   font-size: 60px;
   line-height: 1;
-  color: #c97c60;
+  color: var(--star);
 }
 .orbit-hero-note p {
   font-size: 12px;
   line-height: 1.9;
   margin: 0;
-  color: #777570;
+  color: var(--hero-muted);
 }
 .orbit-hero-note strong {
   color: var(--orbit-text);
@@ -372,7 +466,7 @@ label select {
 .orbit-art i {
   position: absolute;
   inset: 0;
-  border: 1px solid #6673b8;
+  border: 1px solid var(--art-line);
   border-radius: 50%;
   transform: rotateX(55deg);
 }
@@ -384,7 +478,7 @@ label select {
 }
 .orbit-steps {
   padding: 24px 22px;
-  background: #fff;
+  background: var(--surface);
   border-radius: 24px;
   display: flex;
   flex-direction: column;
@@ -400,7 +494,7 @@ label select {
 }
 .orbit-steps-title > span {
   font-size: 9px;
-  color: #888780;
+  color: var(--muted);
 }
 .orbit-steps article {
   display: flex;
@@ -408,11 +502,11 @@ label select {
   justify-content: space-between;
   gap: 20px;
   padding: 20px 0;
-  border-bottom: 1px solid #e7e6e2;
+  border-bottom: 1px solid var(--line);
 }
 .orbit-steps article > div > span {
   font-size: 9px;
-  color: #85847f;
+  color: var(--muted);
 }
 .orbit-steps h3 {
   font-size: 14px;
@@ -453,12 +547,12 @@ label select {
 }
 .orbit-learning h2 em {
   font-style: normal;
-  color: #977168;
+  color: var(--rose-ink);
 }
 .orbit-learning p {
   font-size: 10px;
   line-height: 1.9;
-  color: #7e6e69;
+  color: var(--rose-muted);
 }
 .orbit-learning button {
   display: flex;
@@ -484,7 +578,7 @@ label select {
 .orbit-symbol i {
   position: absolute;
   inset: 0;
-  border: 1px solid #a37669;
+  border: 1px solid var(--rose-line);
   border-radius: 50%;
 }
 .orbit-symbol i:nth-child(2) {
@@ -506,7 +600,7 @@ label select {
 .orbit-footer p {
   font-size: 12px;
   line-height: 1.8;
-  color: #888780;
+  color: var(--muted);
 }
 .orbit-footer strong {
   font-size: 17px;
@@ -515,7 +609,7 @@ label select {
 }
 .orbit-footer > span {
   font-size: 9px;
-  color: #888780;
+  color: var(--muted);
 }
 .orbit-dock {
   position: fixed;
@@ -524,11 +618,11 @@ label select {
   transform: translateX(-50%);
   display: flex;
   gap: 8px;
-  background: #fff;
+  background: var(--surface);
   padding: 7px;
   border-radius: 16px;
-  box-shadow: 0 8px 30px #0000000c;
-  border: 1px solid #e5e3de;
+  box-shadow: 0 8px 30px var(--dock-shadow);
+  border: 1px solid var(--line);
   z-index: 40;
 }
 .orbit-dock button {
@@ -539,12 +633,12 @@ label select {
   padding: 0 16px;
   font-size: 11px;
   border-radius: 10px;
-  color: #777570;
+  color: var(--hero-muted);
   min-width: 95px;
 }
 .orbit-dock button[aria-current] {
-  background: #282828;
-  color: #fff;
+  background: var(--ink);
+  color: var(--surface);
 }
 .orbit-workspace {
   max-width: 1600px;
@@ -582,7 +676,7 @@ label select {
 }
 .orbit-dock button[aria-current] {
   background: var(--ink);
-  color: #fff;
+  color: var(--surface);
 }
 .orbit-brief {
   padding: 0;
@@ -631,7 +725,7 @@ label select {
 }
 .orbit-brief-actions {
   padding: 8px 25px 12px;
-  border-top: 1px solid #2828281a;
+  border-top: 1px solid var(--card-divider);
 }
 .orbit-brief-actions .text-button {
   justify-content: space-between;
@@ -895,7 +989,7 @@ label select {
 }
 .priority-tag.high {
   background: var(--rose);
-  color: #654a44;
+  color: var(--rose-ink);
 }
 .task-date {
   display: flex;
@@ -1008,10 +1102,10 @@ label select {
   border-radius: 24px;
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 24px 80px #28282826;
+  box-shadow: 0 24px 80px var(--dialog-shadow);
 }
 .editor::backdrop {
-  background: #28282855;
+  background: var(--scrim);
   backdrop-filter: blur(5px);
 }
 .editor .section-heading {
@@ -1134,7 +1228,7 @@ label select {
 @media (hover: hover) and (pointer: fine) {
   .button.primary:hover,
   .button.dark:hover {
-    background: #444;
+    background: var(--button-hover);
   }
   .button.subtle:hover,
   .icon-button:hover {
@@ -1405,4 +1499,305 @@ button:active:not(:disabled) {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+/* Apple-inspired materials communicate hierarchy; Orbit's layout remains the identity. */
+body {
+  transition:
+    background-color 180ms var(--ease),
+    color 180ms var(--ease);
+}
+.brand-symbol {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(145deg, var(--control-highlight), transparent),
+    var(--surface);
+  box-shadow: 0 1px 2px var(--control-shadow);
+  color: var(--ink);
+}
+.brand-symbol svg {
+  stroke-width: 1.7;
+}
+.orbit-header > a {
+  gap: 10px;
+}
+.orbit-avatar {
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 var(--control-highlight);
+  transition: background-color 0.16s var(--ease);
+}
+.appearance-switch {
+  display: inline-flex;
+  align-items: center;
+  isolation: isolate;
+  background: var(--control-track);
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 2px var(--control-shadow);
+}
+.appearance-switch button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  min-width: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  padding: 0;
+  isolation: isolate;
+  transition: color 0.16s var(--ease);
+}
+.appearance-switch button svg,
+.appearance-switch button > span:not(.appearance-thumb) {
+  position: relative;
+  z-index: 1;
+}
+.appearance-switch button[aria-pressed="true"] {
+  color: var(--ink);
+}
+.appearance-thumb {
+  position: absolute;
+  inset: 0;
+  background: var(--control-thumb);
+  border: 1px solid var(--material-edge);
+  border-radius: inherit;
+  box-shadow:
+    0 1px 4px var(--control-shadow),
+    inset 0 1px 0 var(--control-highlight);
+  pointer-events: none;
+  z-index: 0;
+}
+.appearance-switch.expanded {
+  width: 100%;
+  border-radius: 14px;
+  margin: 18px 0 8px;
+  padding: 4px;
+}
+.appearance-switch.expanded button {
+  width: auto;
+  flex: 1;
+  border-radius: 10px;
+  gap: 8px;
+  min-height: 44px;
+}
+.appearance-switch.expanded button > span:not(.appearance-thumb) {
+  font-size: 12px;
+  font-weight: 500;
+}
+.appearance-panel {
+  grid-column: 1/-1;
+  max-width: none;
+}
+.appearance-panel .appearance-switch {
+  max-width: 450px;
+}
+.orbit-workspace .orbit-dock {
+  background: var(--material);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--material-edge);
+  box-shadow:
+    0 10px 35px var(--dock-shadow),
+    inset 0 1px 0 var(--control-highlight);
+}
+.orbit-dock button {
+  position: relative;
+  transition:
+    background-color 0.18s var(--ease),
+    color 0.18s var(--ease);
+  border: 1px solid transparent;
+}
+.orbit-dock button[aria-current] {
+  box-shadow:
+    0 2px 5px var(--control-shadow),
+    inset 0 1px 0 var(--control-highlight);
+  border-color: var(--material-edge);
+}
+.button.primary,
+.button.dark {
+  border: 1px solid var(--material-edge);
+  box-shadow:
+    0 2px 4px var(--control-shadow),
+    inset 0 1px 0 var(--control-highlight);
+}
+.button.subtle {
+  box-shadow:
+    0 1px 2px var(--control-shadow),
+    inset 0 1px 0 var(--control-highlight);
+}
+.button:active:not(:disabled),
+.appearance-switch button:active,
+.icon-button:active:not(:disabled) {
+  box-shadow: inset 0 2px 5px var(--press-shadow);
+}
+.panel,
+.module-card,
+.orbit-steps {
+  box-shadow: inset 0 1px 0 var(--control-highlight);
+}
+.editor {
+  border-color: var(--material-edge);
+  box-shadow:
+    0 24px 80px var(--dialog-shadow),
+    inset 0 1px 0 var(--control-highlight);
+}
+.editor .icon-button {
+  background: var(--control-track);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+}
+input,
+textarea,
+select {
+  box-shadow: inset 0 1px 2px var(--control-shadow);
+}
+.search-field input {
+  box-shadow: none;
+}
+.check-button {
+  border-radius: 50%;
+}
+.task-row.done .check-button {
+  background: var(--accent-light);
+}
+@media (hover: hover) and (pointer: fine) {
+  .appearance-switch button:hover {
+    color: var(--ink);
+  }
+  .brand-symbol:hover {
+    border-color: var(--muted);
+  }
+  .icon-button:hover {
+    background: var(--control-track);
+  }
+}
+@media (max-width: 1050px) {
+  .orbit-account > span {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .orbit-account {
+    gap: 7px;
+  }
+  .orbit-header > a {
+    font-size: 23px;
+    gap: 7px;
+  }
+  .brand-symbol {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+  }
+  .brand-symbol svg {
+    width: 23px;
+    height: 23px;
+  }
+  .appearance-switch button {
+    min-width: 44px;
+    width: 44px;
+    min-height: 44px;
+    height: 44px;
+  }
+  .appearance-switch {
+    padding: 2px;
+  }
+  .appearance-switch button {
+    border-radius: 50%;
+  }
+  .orbit-account .orbit-avatar {
+    width: 36px;
+    min-width: 36px;
+    height: 40px;
+  }
+  .orbit-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .orbit-account .icon-button[aria-label="Sign out"] {
+    display: none;
+  }
+  .appearance-switch.expanded button {
+    min-height: 48px;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .orbit-workspace .orbit-dock {
+    background: var(--material-solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .brand-symbol {
+    background: var(--surface);
+  }
+}
+@media (prefers-contrast: more) {
+  :root,
+  :root[data-theme] {
+    --muted: var(--ink);
+    --faint: var(--ink);
+    --hero-muted: var(--ink);
+  }
+  .orbit-workspace .orbit-dock {
+    background: var(--material-solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1px solid var(--ink);
+  }
+  .button,
+  .icon-button,
+  .appearance-switch,
+  .panel,
+  .module-card,
+  .editor,
+  .task-list,
+  .orbit-steps {
+    border: 1px solid var(--ink);
+  }
+}
+@media (forced-colors: active) {
+  .appearance-switch button[aria-pressed="true"],
+  .orbit-dock button[aria-current] {
+    outline: 2px solid Highlight;
+  }
+  .appearance-thumb {
+    border: 1px solid ButtonText;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+  .appearance-thumb {
+    transform: none !important;
+  }
+}
+.orbit-workspace,
+.orbit-steps,
+.orbit-learning,
+.orbit-brief,
+.panel,
+.module-card,
+.task-list,
+.signin-panel,
+.focus-workspace,
+.editor,
+.orbit-workspace .orbit-dock {
+  transition:
+    background-color 180ms var(--ease),
+    color 180ms var(--ease),
+    border-color 180ms var(--ease);
 }
