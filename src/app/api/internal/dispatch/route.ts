@@ -16,6 +16,8 @@ import {
   requireCronSecret,
 } from "../../../../server/http";
 import { SupabaseJobStore } from "../../../../server/job-store";
+import { createBriefingHandler } from "../../../../modules/briefing/handler";
+import { createModuleExecutor } from "../../../../jobs/worker";
 import { processNextJob } from "../../../../jobs/worker";
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -32,7 +34,17 @@ export const POST = endpoint(async (request) => {
   const deliveries = new SupabaseNotificationOutboxStore(admin);
   const stages = await dispatchStages(
     [
-      { name: "jobs", budgetMs: 23000, run: () => processNextJob(jobs) },
+      {
+        name: "jobs",
+        budgetMs: 23000,
+        run: () =>
+          processNextJob(
+            jobs,
+            createModuleExecutor(
+              new Map([["briefing", createBriefingHandler(admin)]]),
+            ),
+          ),
+      },
       {
         name: "events",
         budgetMs: 15000,

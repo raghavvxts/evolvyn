@@ -1,7 +1,7 @@
 # LifeOS Briefing
 
-Daily priorities, deadlines, reminders and pending actions.
+Implemented manual-input deterministic handler and first website slice. See [BRIEFING-WEBSITE.md](../../../docs/BRIEFING-WEBSITE.md).
 
-Integration: Internal user records; optional cloud AI.
+Strict resource settings contain priorities, deadlines and reminders. Read the latest 100 open owner items; summarize ten, without notes. Rank importance then actual due instant and stable ID. AI optional and currently unused. No personal memory or skill promotion. Shared jobs/lease fences/results/events/outbox own persistence, retry, deduplication, history and channels. No effects outside fenced completion. Schedule uses existing interval/time-zone configuration; production dispatcher remains pending. Telegram/email remain unregistered, not tested live.
 
-Status: registered foundation; integration execution pending. Shared configuration includes enablement, interval/time zone, and independent Telegram/email toggles. Module-specific validated settings will be added with its adapter. Shared services own durable execution, history, errors, notifications and health. No fabricated results.
+Keep all original modules registered. Extend schema, trust-boundary/owner tests and source setup instructions with future integrations; never fabricate source data or delivery status.

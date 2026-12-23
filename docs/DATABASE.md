@@ -81,3 +81,7 @@ User-JWT owner API isolation and simultaneous expected-version writes now pass. 
 ## Hosted domain concurrency checkpoint — 2026-12-21
 
 Event-consumer consolidation/lease replacement, digest exclusive claims/policy revocation, and personal-memory correction/erase races passed on the disposable Mumbai project with independent CLI backends. See [HOSTED-DOMAIN-RACES.md](HOSTED-DOMAIN-RACES.md) for exact evidence, cleanup fix and coverage limits. No migrations, provider activation or UI changes.
+
+## Manual Briefing inputs
+
+First website slice reuses resources and its existing owner CRUD RLS/composite module-config FK; no migration/grant added. Queries filter owner/module/source and cursor-order created_at/id. Existing unique(user_id,module_id,source,external_id) covers the filter prefix; bounded personal queries sort remaining candidates. No speculative GIN or extra index added. Profile representative larger tenants before adding a pagination index. Conditional updated_at prevents stale edits. Source deletion retains existing briefing snapshots; no memory payload/consent scope is added. See BRIEFING-WEBSITE.md.

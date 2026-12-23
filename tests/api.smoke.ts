@@ -116,15 +116,20 @@ test("production HTTP routes enforce auth, CSRF, worker secret and validation", 
     assert.equal(ignored.status, 200);
     assert.deepEqual(await ignored.json(), { ok: true });
     const root = await fetch(base);
-    assert.match(root.headers.get("content-type") ?? "", /application\/json/);
+    assert.match(root.headers.get("content-type") ?? "", /text\/html/);
     assert.equal(root.headers.get("x-content-type-options"), "nosniff");
-    assert.equal(root.headers.get("cache-control"), "no-store");
-    assert.equal((await root.json()).service, "LifeOS Test");
+    assert.match(root.headers.get("cache-control") ?? "", /no-store/);
+    const html = await root.text();
+    assert.match(html, /LifeOS Test/);
+    assert.match(html, /A little clarity/);
+    assert.match(root.headers.get("content-security-policy") ?? "", /nonce-/);
+    assert.ok(!html.includes("fixture-server"));
     const health = await fetch(`${base}/api/v1/health`);
     assert.equal(health.status, 200);
     assert.equal((await health.json()).liveConnectivity, "not_checked");
     for (const path of [
       "/api/v1/session",
+      "/api/v1/briefing/items",
       "/api/v1/notification-preferences",
       "/api/v1/notification-setup",
       "/api/v1/notification-digests",

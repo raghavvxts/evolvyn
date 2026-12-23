@@ -15,3 +15,7 @@ Telegram/Resend plain-text transport classes now have mocked HTTP coverage; they
 [Hosted Auth verification](docs/HOSTED-AUTH-CONCURRENCY.md) now covers real JWT sign-in, SSR restoration, owner RPC/RLS, refresh/sign-out and concurrent API version writes. [Independent-session queue races](docs/HOSTED-QUEUE-RACES.md) now pass for claims, version contention, lease replacement and module disable; fixtures are removed. No UI or provider activation.
 
 Hosted domain concurrency (2026-12-21): six independent-session event/digest/memory races and guarded cleanup verified; see [report](docs/HOSTED-DOMAIN-RACES.md). `npm run verify:hosted:domains` requires an empty explicitly selected disposable target. No provider activation or UI work.
+
+## First website
+
+The root renders the responsive LifeOS workspace. Manual priorities/deadlines/reminders, Briefing handler, history and all-eleven module library are implemented; see [website setup and limits](docs/BRIEFING-WEBSITE.md). Production cloud/Auth/dispatcher/channel setup remains pending; missing configuration is shown clearly. Use npm run dev only for development previews, never production automation. UI checks: npm run build, then npm run test:ui (install Chromium with playwright install chromium first).

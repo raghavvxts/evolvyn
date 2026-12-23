@@ -1,0 +1,7 @@
+# LifeOS interface
+
+User approved UI building and relevant installed specialists, Apple-inspired design, subtle colors, Framer Motion and 21st.dev patterns. Operate mode: a quiet personal workspace with warm off-white canvas, white content surfaces, graphite typography and muted sage accents. System SF-style font stack avoids external font dependencies. Generous whitespace, thin dividers, precise icon strokes and restrained shadows. Primary reading surface is the briefing; supporting task and module controls remain subordinate. No decorative metrics, glows or continuous animation.
+
+Motion: Framer Motion, 180–240 ms opacity/transform transitions, critically damped active-tab movement; reducedMotion=user plus explicit reduced-motion alternatives. Frequent task/keyboard operations remain immediate. Accessible labels/focus, semantic buttons, native dialog focus management, input font >=16px, 44px touch controls, responsive sidebar/nav and content overflow wrapping.
+
+Structure reference: https://21st.dev/@arunjdass/components/dashboard-sidebar (Arun J Dass). Adapted sidebar grouping and micro-contrast; no copied mock workspace, billing, metrics or inaccessible div controls. Source retrieved through 21st; no paid generation or allowance upgrade. Other consulted skills: ui-building, emil-design-eng, apple-design, impeccable, animate and mobile-native. Supporting Impeccable launcher/resources unavailable; project context captured directly. No claim to use every installed skill or to run unavailable tools.

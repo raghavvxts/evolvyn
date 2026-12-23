@@ -12,7 +12,8 @@ export const GET = endpoint(async (request) => {
   return json({
     modules: modules.map((module) => ({
       ...module.register(),
-      integrationStatus: "setup_required",
+      integrationStatus:
+        module.id === "briefing" ? "available" : "setup_required",
       configuration: data?.find((row) => row.module_id === module.id) ?? null,
     })),
   });

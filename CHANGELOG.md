@@ -75,3 +75,7 @@
 Hosted domain concurrency (2026-12-21): six independent-session event/digest/memory races and guarded cleanup verified; see [report](docs/HOSTED-DOMAIN-RACES.md). `npm run verify:hosted:domains` requires an empty explicitly selected disposable target. No provider activation or UI work.
 
 Product delivery order updated: prioritize one working Briefing module plus authenticated website; preserve all eleven module instructions and acceptance requirements in docs/FIRST-PRODUCT-MILESTONE.md. UI specialist selection pending; no runtime or visual changes.
+
+## 2026-12-24 — First website and manual Briefing
+
+Added responsive Apple-inspired sage workspace, Framer Motion transitions/reduced motion, native item editor and mobile navigation, sign-in/setup states, latest briefing/history/module library/status pages. Added strict owner resource CRUD APIs, conditional updates/deletes and deterministic Briefing handler wired to fenced dispatcher results/events. Added nonce HTML CSP while retaining strict API/Auth policy. Reused existing RLS/resources; no migration. Added handler/RLS and Chromium browser tests. All other module requirements preserved; live cloud/channel setup pending.

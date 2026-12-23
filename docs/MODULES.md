@@ -12,18 +12,20 @@
 - **10 Subscription Guardian** (`subscription-guardian`): Manual subscriptions, renewal reminders and cost summaries. Integration: User records; never banking credentials or payments.
 - **11 Domain & Deployment Watcher** (`domain-deployment`): Domain expiry, DNS, TLS and hosting deployment changes. Integration: RDAP, DNS, Vercel and authorized registrar APIs.
 
-Contract: `src/core/module.ts`. All modules register immediately, default disabled, validate shared settings, delegate execute/status/history to injected application services. Handlers are foundation contracts, not completed integrations. Next: module-specific schemas and real adapters. API responses expose registry metadata, honest integration setup state and owner configuration; history is cursor-paginated. Bot integration remains pending.
+Contract: `src/core/module.ts`. All modules register immediately, default disabled, validate shared settings, delegate execute/status/history to injected application services. Briefing now has a deterministic manual-resource handler; the other ten handlers are foundation contracts, not completed integrations. Next: module-specific schemas and real adapters. API responses expose registry metadata, honest integration setup state and owner configuration; history is cursor-paginated. Bot integration remains pending.
 
 Execution: authorize owner, validate versioned config, enqueue durable job, claim lease, bounded adapter call, persist artifacts and notification outbox atomically, complete job. Exceptions become sanitized diagnostics and retry/dead-letter state. Every handler must accept cancellation and use idempotency keys. Never report success for an unconfigured source.
 
-Worker execution now carries a stable idempotencyKey in ExecutionContext, preserved across manual retries. The dispatcher currently has no adapter handlers: enabled runs are recorded blocked/setup_required. Shared interval schedules operate in SQL; module-specific config and all real adapters remain pending.
+Worker execution now carries a stable idempotencyKey in ExecutionContext, preserved across manual retries. The dispatcher registers Briefing’s manual-resource handler; other modules still record setup_required. Shared interval schedules operate in SQL; other module-specific config and external adapters remain pending.
 
 ## Six-system ownership (planned metadata)
 
 The original eleven IDs are preserved. PRODUCT-SYSTEMS.md maps each to one system; Growth has no schedulable module yet and Innovation's existing feed/scout are registered but not integrated. Add extra schedulable capabilities only when implemented, in the existing registry/catalog/queue. Before expanding, replace exact-eleven assertions with an immutable required-original-ID subset plus uniqueness checks and remove the hardcoded API row limit. Group-level controls must preserve child settings and gate execution/delivery consistently. No grouping or new capability code is implemented in this documentation checkpoint.
 
-Handlers may now return bounded data and typed module.finding/v1 events. Buffer results and use shared fenced completion; never publish/write effects before it. Domain notification consumers/relays do not add new automation IDs, so the original eleven registrations remain unchanged. No actual source adapter is implemented by this coordination milestone; setup_required still produces no result/event. See EVENTS-OUTBOX.md for fields, limits and retry identity.
+Handlers may now return bounded data and typed module.finding/v1 events. Buffer results and use shared fenced completion; never publish/write effects before it. Domain notification consumers/relays do not add new automation IDs, so the original eleven registrations remain unchanged. The initial coordination milestone had no source adapters; Briefing now reads actual manual resources. Unconfigured handlers still produce no result/event. See EVENTS-OUTBOX.md for fields, limits and retry identity.
 
 ## Incremental product delivery
 
 User requests one working module plus the website first. Briefing is the recommended first slice. All eleven module requirements and individual next acceptance steps remain tracked in [FIRST-PRODUCT-MILESTONE.md](FIRST-PRODUCT-MILESTONE.md). Other registry entries must show honest unconfigured status until implemented.
+
+Current first website/Briefing behavior and setup limits: [BRIEFING-WEBSITE.md](BRIEFING-WEBSITE.md). All other module records remain preserved.

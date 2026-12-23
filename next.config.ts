@@ -11,11 +11,6 @@ const config: NextConfig = {
           { key: "Referrer-Policy", value: "no-referrer" },
           { key: "Strict-Transport-Security", value: "max-age=31536000" },
           {
-            key: "Content-Security-Policy",
-            value:
-              "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
-          },
-          {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
