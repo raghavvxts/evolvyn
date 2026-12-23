@@ -19,11 +19,11 @@ See docs/BRIEFING-WEBSITE.md, PRODUCT.md and DESIGN.md for acceptance, architect
 - Briefing test applies all seven migrations, checks owner CRUD and forged ownership denial, stale timestamp updates, executes real handler/executor against test-only source transport, and persists through actual fenced SQL completion; owner B cannot read result. New model test covers ordering, completed exclusion, bounded content and no notes in result.
 - Manual rendered desktop and 390px mobile checks via browser. Initial date hydration mismatch found and fixed with stable server label/localization after mount. Physical phone checks not executed.
 - 21st read-only review: zero errors, two warnings. Keep Framer Motion per explicit user request; autofocus is in a user-opened native dialog. Root token declarations are deliberate. No final specialized security audit run while broader implementation/hardening remains incomplete.
-- Dependency audit and final docs/whitespace checks recorded with publication below. CI now installs Chromium dependencies and runs test:ui after full checks.
+- Dependency audit: zero vulnerabilities. Final formatting and whitespace checks passed. CI now installs Chromium dependencies and runs test:ui after full checks.
 
 ## Cloud/provider state
 
-Canonical repo https://github.com/raghavvxts/evolvyn.git, main, normal pushes. Prior checkpoint a0d3ac9; source implementation/CI publication recorded below. Keep history intact.
+Canonical repo https://github.com/raghavvxts/evolvyn.git, main, normal pushes. Implementation 6a3fb14 was normally pushed to evolvyn/main with local/remote equality verified. [CI 51458587630](https://github.com/raghavvxts/evolvyn/actions/runs/51458587630) passed clean install, full checks, Chromium installation, all three browser tests and dependency audit. This docs-only follow-up records the verified result; prior checkpoint a0d3ac9 is preserved. Keep history intact.
 
 Existing free disposable Mumbai/ap-south-1 Supabase qwssgukypaxlnqdvqtsf remains a verification target, not production. Seven canonical migrations unchanged. Previous RLS/Auth/queue/domain race passes and cleanup remain recorded in docs/HOSTED-*.md; no new cloud verification claimed this milestone and no new fixtures inserted. Keep dispatch off on that target.
 
@@ -40,3 +40,5 @@ No production Vercel linkage, production database/runtime env, SMTP/PKCE email-l
 ## Files and documentation
 
 Added root layout/page/styles, proxy, component/view/state/API helpers, Briefing model/handler/resource routes, PRODUCT.md/DESIGN.md, docs/BRIEFING-WEBSITE.md, playwright.config.ts, tests/briefing.test.ts and tests/ui/workspace.spec.ts. Updated dispatcher, module availability, Auth callback, Next config, package/lockfile, CI, API smoke and ignore patterns. Updated AGENTS.md, README.md, CHANGELOG.md, roadmap/module/architecture/database/deployment/notification/decision docs and first milestone. Removed only superseded src/app/route.ts. All preexisting module directories and immutable migrations preserved.
+
+Development preview opened at http://127.0.0.1:3100 for visual review only; no production or continuous automation depends on it. The preview has no configured account/backend and shows setup state. CI retains only the existing non-blocking checkout/setup-node action-runtime deprecation annotation; application checks run Node 24.

@@ -1,6 +1,6 @@
 # Installed UI skill options
 
-Actual installed host metadata inspected for this milestone. Selection is pending. These descriptions summarize metadata; discovery is not approval or proof that a tool/server dependency is connected. ui-building entry instructions were read, plus initial specialist inspection. Read selected instructions fully before applying them.
+Actual installed host metadata inspected for this milestone. User approved visual work and relevant installed skills on 2026-12-24; the selection gate is satisfied. See DESIGN.md and BRIEFING-WEBSITE.md for skills actually applied and unavailable supporting resources. These descriptions summarize metadata; discovery is not approval or proof that a tool/server dependency is connected. ui-building entry instructions were read, plus initial specialist inspection. Read selected instructions fully before applying them.
 
 | Installed name               | Purpose                                                                                            |
 | ---------------------------- | -------------------------------------------------------------------------------------------------- |
