@@ -29,3 +29,7 @@ Handlers may now return bounded data and typed module.finding/v1 events. Buffer 
 User requests one working module plus the website first. Briefing is the recommended first slice. All eleven module requirements and individual next acceptance steps remain tracked in [FIRST-PRODUCT-MILESTONE.md](FIRST-PRODUCT-MILESTONE.md). Other registry entries must show honest unconfigured status until implemented.
 
 Current first website/Briefing behavior and setup limits: [BRIEFING-WEBSITE.md](BRIEFING-WEBSITE.md). All other module records remain preserved.
+
+## Approved Orbit website
+
+User selected Orbit as the actual interface. The root uses open layout, large typography, asymmetric tiles and floating Today/Focus/Modules/History/Preferences navigation. Existing owner API/session/queue contracts retained; no schema/grant/provider changes. Prototype route/data/picker removed. Production cloud/Auth/dispatcher/delivery setup remains pending. See [UI-DIRECTIONS.md](UI-DIRECTIONS.md) and DESIGN.md.

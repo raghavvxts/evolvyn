@@ -49,3 +49,7 @@ Transport boundary: native-fetch Telegram and replaceable Resend classes are imp
 ## First website and Briefing slice — 2026-12-24
 
 Root now renders the workspace; only Briefing has a manual-source handler registered in the existing dispatcher. Owner resources/APIs, bounded deterministic results, native dialog forms, responsive navigation, history and module library are implemented. No migration or provider activation. HTML CSP now uses per-request script nonces; API/Auth CSP stays default-deny. Deployment/auth/dispatcher and real channels are still pending. See [BRIEFING-WEBSITE.md](BRIEFING-WEBSITE.md) for behavior, verification, dependencies and limits.
+
+## Approved Orbit website
+
+User selected Orbit as the actual interface. The root uses open layout, large typography, asymmetric tiles and floating Today/Focus/Modules/History/Preferences navigation. Existing owner API/session/queue contracts retained; no schema/grant/provider changes. Prototype route/data/picker removed. Production cloud/Auth/dispatcher/delivery setup remains pending. See [UI-DIRECTIONS.md](UI-DIRECTIONS.md) and DESIGN.md.

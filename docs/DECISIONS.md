@@ -67,3 +67,7 @@ Root now renders the workspace; only Briefing has a manual-source handler regist
 ## Evolvyn product identity
 
 User confirmed Evolvyn as final project/website name and rejected the prior sage/leaf styling. Defaults, metadata, module labels, npm metadata, environment example, docs and memory-export filenames now use Evolvyn. UI uses cool neutrals, blue accents, Helvetica Neue/Arial typography and an e monogram. Keep APP_NAME configurable. Applied migrations, original module IDs, test-only SQL GUCs/reserved fixture namespaces and disabled scheduler/vault identifiers retain their existing internal names for compatibility; they are not product branding. Do not rewrite migration history or rename the physical checkout as part of a visual rebrand.
+
+## Approved Orbit website
+
+User selected Orbit as the actual interface. The root uses open layout, large typography, asymmetric tiles and floating Today/Focus/Modules/History/Preferences navigation. Existing owner API/session/queue contracts retained; no schema/grant/provider changes. Prototype route/data/picker removed. Production cloud/Auth/dispatcher/delivery setup remains pending. See [UI-DIRECTIONS.md](UI-DIRECTIONS.md) and DESIGN.md.

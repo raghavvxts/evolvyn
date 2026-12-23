@@ -6,7 +6,6 @@ import { api, ApiError, errorMessage } from "./api";
 import type { Config, Result, Execution, ModuleView, Module } from "./types";
 export function useWorkspace(initialDate: string) {
   const [dateLabel, setDateLabel] = useState(initialDate);
-  const mobileDialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     setDateLabel(
       new Intl.DateTimeFormat(undefined, {
@@ -18,12 +17,6 @@ export function useWorkspace(initialDate: string) {
   }, []);
 
   const [view, setModuleView] = useState<ModuleView>("today");
-  const [mobile, setMobile] = useState(false);
-  useEffect(() => {
-    if (mobile) mobileDialog.current?.showModal();
-    else mobileDialog.current?.close();
-  }, [mobile]);
-  const [compact, setCompact] = useState(false);
   const [user, setUser] = useState<{ email?: string } | null>(null);
   const [auth, setAuth] = useState<
     "loading" | "signed-out" | "setup" | "signed-in"
@@ -31,6 +24,7 @@ export function useWorkspace(initialDate: string) {
   const [items, setItems] = useState<ItemRow[]>([]);
   const [nextItems, setNextItems] = useState<string | null>(null);
   const [configs, setConfigs] = useState<Record<string, Config>>({});
+  const [focusedId, setFocusedId] = useState<string | null>(null);
   const [results, setResults] = useState<Result[]>([]);
   const [history, setHistory] = useState<Execution[]>([]);
   const [nextHistory, setNextHistory] = useState<string | null>(null);
@@ -90,10 +84,18 @@ export function useWorkspace(initialDate: string) {
       active = false;
     };
   }, [load]);
+  const requestedSearch = useRef(false);
+  useEffect(() => {
+    if (view === "today" && requestedSearch.current) {
+      searchRef.current?.focus();
+      requestedSearch.current = false;
+    }
+  }, [view]);
   useEffect(() => {
     const handle = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
+        requestedSearch.current = true;
         setModuleView("today");
         searchRef.current?.focus();
       }
@@ -169,17 +171,18 @@ export function useWorkspace(initialDate: string) {
   }
   const navigate = (next: ModuleView) => {
     setModuleView(next);
-    setMobile(false);
     setMessage("");
   };
+  const focusedItem = open.find((item) => item.id === focusedId) ?? open[0];
+  const focusOn = (id: string) => {
+    setFocusedId(id);
+    navigate("focus");
+  };
   return {
+    focusedItem,
+    focusOn,
     dateLabel,
-    mobileDialog,
     view,
-    mobile,
-    setMobile,
-    compact,
-    setCompact,
     user,
     auth,
     items,

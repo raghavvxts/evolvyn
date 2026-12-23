@@ -75,3 +75,7 @@ Hosted domain concurrency (2026-12-21): six independent-session event/digest/mem
 ## Website checkpoint
 
 User approved visual implementation and relevant installed skills on 2026-12-24, requesting subtle Apple-inspired design, Framer Motion and 21st.dev elements. Initial selection gate is satisfied. Read PRODUCT.md, DESIGN.md and docs/BRIEFING-WEBSITE.md. Maintain existing tokens, reduced motion, per-request nonce HTML CSP and strict API headers. Briefing is the first implemented manual-resource handler; preserve all other module records. Never turn browser test fixtures into product data. Run npm run test:ui after build for UI changes; it uses isolated API fixtures and is separate from live Auth/provider verification. Production deployment and delivery remain unconfigured.
+
+## Approved Orbit direction
+
+User explicitly chose Orbit (direction 3). DESIGN.md now defines the actual product UI: open layout, oversized grotesk typography, neutral/periwinkle/rose tiles and floating dock. Refine that direction; do not restore prior sidebar/palette or prototype samples. /prototypes/directions and all exploration code are retired. Reuse owner APIs and queue; Focus uses real priority state, never sample tasks or implied skill claims. UI selection is complete.

@@ -95,7 +95,7 @@ test("briefing input, editing, completion, queue request and history use the API
   await connected(page);
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "Your day. Moving forward." }),
+    page.getByRole("heading", { name: "Your next starts here." }),
   ).toBeVisible();
   await page
     .getByRole("button", { name: "Enable Briefing", exact: true })
@@ -112,7 +112,9 @@ test("briefing input, editing, completion, queue request and history use the API
   await dialog.getByRole("button", { name: "Save item" }).click();
   await expect(dialog).not.toBeVisible();
   await expect(
-    page.getByText("Finish the useful thing", { exact: true }),
+    page
+      .locator(".task-list")
+      .getByText("Finish the useful thing", { exact: true }),
   ).toBeVisible();
   await page
     .getByRole("button", { name: "Edit Finish the useful thing", exact: true })
@@ -142,27 +144,32 @@ test("briefing input, editing, completion, queue request and history use the API
   await expect(page.locator(".module-card")).toHaveCount(11);
   expect(errors).toEqual([]);
 });
-test("mobile navigation traps focus, closes with Escape and avoids horizontal overflow", async ({
+test("mobile Orbit dock and native editor keep keyboard focus and avoid overflow", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await connected(page);
   await page.goto("/");
-  await page.getByRole("button", { name: "Open navigation" }).click();
-  const nav = page.getByRole("dialog", { name: "Navigation", exact: true });
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
   await expect(nav).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(nav).not.toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Open navigation" }),
-  ).toBeFocused();
-  await page.getByRole("button", { name: "Open navigation" }).click();
   await nav.getByRole("button", { name: "Your modules", exact: true }).click();
+  await expect(page.locator(".module-card")).toHaveCount(11);
+  await nav.getByRole("button", { name: "Today", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Enable Briefing", exact: true })
+    .click();
+  const add = page.getByRole("button", { name: "Add an item", exact: true });
+  await add.click();
+  const dialog = page.getByRole("dialog", { name: "A little intention." });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(add).toBeFocused();
+  await nav.getByRole("button", { name: "Focus", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Make room for more." }),
+    page.getByRole("heading", { name: "Start with one thing." }),
   ).toBeVisible();
-  await expect(nav).not.toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -189,4 +196,82 @@ test("unconfigured deployment is explicit and never pretends saving or delivery 
       { exact: false },
     ),
   ).toBeVisible();
+});
+
+test("Orbit opens saved backend results and Focus completes the selected real item", async ({
+  page,
+}) => {
+  await connected(page);
+  await page.route("**/api/v1/briefing", (route) =>
+    route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        results: [
+          {
+            id: "fixture-result",
+            module_id: "briefing",
+            created_at: "2026-12-21T09:00:00Z",
+            data: {
+              openItems: 1,
+              items: [
+                {
+                  title: "Stored fixture briefing item",
+                  kind: "priority",
+                  priority: "high",
+                  dueAt: null,
+                  done: false,
+                },
+              ],
+              bounded: false,
+            },
+          },
+        ],
+      }),
+    }),
+  );
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Open saved briefing", exact: true })
+    .click();
+  const saved = page.getByRole("dialog", { name: "Here’s what matters." });
+  await expect(saved.getByText("Stored fixture briefing item")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(saved).not.toBeVisible();
+  await page
+    .getByRole("button", { name: "Enable Briefing", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Add an item", exact: true }).click();
+  const editor = page.getByRole("dialog", { name: "A little intention." });
+  await editor
+    .getByLabel("What’s on your mind?")
+    .fill("Focus on a real saved priority");
+  await editor.getByRole("button", { name: "Save item" }).click();
+  await page
+    .getByRole("button", {
+      name: "Focus on Focus on a real saved priority",
+      exact: true,
+    })
+    .click();
+  await expect(page.locator(".focus-workspace h2")).toHaveText(
+    "Focus on a real saved priority",
+  );
+  await page
+    .getByRole("button", { name: "Mark complete", exact: true })
+    .click();
+  await expect(page.locator(".focus-workspace h2")).toHaveText(
+    "Start with one thing.",
+  );
+});
+test("retired comparison route and illustrative content are absent from the product", async ({
+  page,
+}) => {
+  const response = await page.goto("/prototypes/directions?v=3");
+  expect(response?.status()).toBe(404);
+  await page.goto("/");
+  await expect(
+    page.getByRole("navigation", { name: "Prototype variants" }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByText("Outline your next project", { exact: true }),
+  ).toHaveCount(0);
 });

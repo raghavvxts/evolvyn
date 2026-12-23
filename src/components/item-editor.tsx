@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, useId, type FormEvent } from "react";
 import { Plus, X, ArrowUpRight, Pencil } from "lucide-react";
 import type { ItemRow, BriefingItem } from "../modules/briefing/model";
 export function ItemEditor({
@@ -11,6 +11,7 @@ export function ItemEditor({
   onSave: (item: BriefingItem, row?: ItemRow) => Promise<void>;
   disabled: boolean;
 }) {
+  const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const editing = row;
   const [busy, setBusy] = useState(false);
@@ -63,7 +64,7 @@ export function ItemEditor({
       <dialog
         ref={dialog}
         className="editor"
-        aria-labelledby="editor-title"
+        aria-labelledby={titleId}
         onCancel={(e) => {
           if (busy) e.preventDefault();
         }}
@@ -72,7 +73,7 @@ export function ItemEditor({
           <div className="section-heading">
             <div>
               <p className="muted small">Make room for what matters</p>
-              <h2 id="editor-title">A little intention.</h2>
+              <h2 id={titleId}>A little intention.</h2>
             </div>
             <button
               type="button"

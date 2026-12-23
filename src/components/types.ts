@@ -35,4 +35,4 @@ export function date(value: string) {
   });
 }
 
-export type ModuleView = "today" | "history" | "modules" | "settings";
+export type ModuleView = "today" | "focus" | "history" | "modules" | "settings";

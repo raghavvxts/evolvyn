@@ -87,3 +87,7 @@ Renamed product defaults, website metadata, module labels, npm package, document
 ## 2026-12-24 — Three UI directions for selection
 
 Added isolated /prototypes/directions: Atelier editorial journal, Signal dense dark operations and Orbit visual canvas/dock. Interactive labelled sample content, fixed picker, URL/keyboard switching and reset; no account requests or writes. Two new Chromium tests cover variants and mobile/keyboard behavior. Main workspace remains unchanged pending explicit user choice.
+
+## 2026-12-24 — Orbit promoted to the actual website
+
+Integrated selected Orbit layout/typography/cards/dock with existing Briefing APIs; added real selected-item Focus and saved snapshot dialog, retaining item controls, pagination, module enable/pause, history, preferences and authentication/setup states. Refactored priority/history views and unique dialog IDs. Removed prototype routes/picker/sample code/tests and obsolete sidebar styling. No backend service, schema or provider changes.

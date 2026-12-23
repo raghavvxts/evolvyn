@@ -121,7 +121,7 @@ test("production HTTP routes enforce auth, CSRF, worker secret and validation", 
     assert.match(root.headers.get("cache-control") ?? "", /no-store/);
     const html = await root.text();
     assert.match(html, /Evolvyn Test/);
-    assert.match(html, /Your day. Moving forward/);
+    assert.match(html, /Your next/);
     assert.match(root.headers.get("content-security-policy") ?? "", /nonce-/);
     assert.ok(!html.includes("fixture-server"));
     const health = await fetch(`${base}/api/v1/health`);

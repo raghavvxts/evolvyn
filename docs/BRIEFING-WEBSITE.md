@@ -4,7 +4,7 @@ Implemented 2026-12-24. This is application code and verified test behavior, not
 
 ## Website
 
-The root now renders a responsive authenticated-workspace interface instead of the old JSON foundation response (health remains /api/v1/health). Today contains a saved briefing, priorities, reminders and deadlines. Users can enable/pause Briefing, add/edit/complete/reopen/delete items, search loaded items, paginate, queue execution, inspect history and explore all eleven module records. Preferences currently shows account/module/schedule status and explicit channel setup state; full preference editing remains a later slice.
+The root now renders a responsive authenticated-workspace interface instead of the old JSON foundation response (health remains /api/v1/health). Today now uses the approved Orbit canvas: saved briefing, real priority preview, focus encouragement and the full editable priority list. Users can enable/pause Briefing, add/edit/complete/reopen/delete items, search loaded items, paginate, queue execution, inspect history and explore all eleven module records. Focus opens a selected real item and completes it via the same timestamp-fenced resource API. The floating dock exposes Today, Focus, Modules, History and Preferences on desktop/mobile. Preferences currently shows account/module/schedule status and explicit channel setup state; full preference editing remains a later slice.
 
 The existing email-link sign-in uses the existing Auth endpoint, PKCE and Secure/HttpOnly cookies. Existing accounts only; no public sign-up added. HTML Auth callbacks redirect to the configured exact APP_URL root; non-HTML callers retain JSON. Account creation, SMTP/link delivery and deployed auth redirects still require real cloud setup and verification. No credentials, personal fixtures or user data are shipped in frontend code. Missing configuration shows a setup state and disables authenticated mutations. No local storage or browser worker is used for persistence or automation.
 
@@ -32,7 +32,7 @@ Approved skills: ui-building with relevant emil-design-eng, apple-design, impecc
 
 21st reference: [Dashboard Sidebar by Arun J Dass](https://21st.dev/@arunjdass/components/dashboard-sidebar). Adapted grouped sidebar structure and micro-contrast, using original Evolvyn tokens, semantic controls and real setup states. No imported demo metrics/workspaces, registry installer or extra UI framework. Framer Motion and Lucide are production dependencies; Playwright is development-only.
 
-Cool canvas, progress-blue accents, Helvetica Neue/Arial typography, restrained surface depth and 200 ms transitions. MotionConfig honors reduced motion; native dialogs manage focus/escape/return focus; CSS covers safe areas, input size, touch feedback and keyboard outlines. Date label initially uses a server-provided stable string then localizes after hydration. The initial browser hydration mismatch was fixed and browser tests assert zero page errors on the connected fixture flow.
+Approved Orbit styling uses a warm neutral canvas, periwinkle and rose tiles, oversized Arial/grotesk typography, asymmetric cards and a floating dock with 160–200 ms transitions. MotionConfig honors reduced motion; native dialogs manage focus/escape/return focus; CSS covers safe areas, input size, touch feedback and keyboard outlines. Date label initially uses a server-provided stable string then localizes after hydration. The initial browser hydration mismatch was fixed and browser tests assert zero page errors on the connected fixture flow.
 
 HTML gets per-request nonce script CSP via Next proxy; APIs/Auth retain default-src none. Only same-origin connections/assets allowed; no inline script allowance. Inline styles are permitted for React/Framer Motion. No third-party font or remote runtime code. Dynamic root avoids caching personalized HTML/nonces. Existing security headers remain.
 
@@ -45,3 +45,7 @@ Three Chromium browser tests cover connected fixture add/edit/complete/queue/his
 21st read-only UI review returned no errors. Its no-framer-motion warning conflicts with the explicit user request and was intentionally retained. Autofocus is scoped to a user-opened native dialog, not page load. Color-token suggestions include token declarations; future visual work should keep all styling centralized.
 
 Run npm run check, then npm run test:ui after installing Chromium with playwright install chromium. CI installs browser dependencies and runs the same UI suite. Temporary preview servers are development/test tools only; never production hosting.
+
+## Orbit promotion — 2026-12-24
+
+User selected Orbit; comparison route/picker and all sample code removed. Main components use existing use-workspace owner API state. Source handlers/auth/RLS/jobs/events/outbox were not changed. Native snapshot dialog contains actual stored results; its separate generation control still queues work. Current Focus is a productivity view, not a new automation module or a proficiency assessment. Root /prototypes/directions now returns 404. See DESIGN.md and UI-DIRECTIONS.md.
