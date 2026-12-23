@@ -83,3 +83,7 @@ Added responsive Apple-inspired sage workspace, Framer Motion transitions/reduce
 ## 2026-12-24 — Evolvyn identity
 
 Renamed product defaults, website metadata, module labels, npm package, documentation and export files to Evolvyn. Replaced sage/leaf visuals and wordmark with cool ink/blue tokens, Helvetica Neue/Arial typography, e monogram and progress-oriented copy. Existing migration history and operational identifiers preserved.
+
+## 2026-12-24 — Three UI directions for selection
+
+Added isolated /prototypes/directions: Atelier editorial journal, Signal dense dark operations and Orbit visual canvas/dock. Interactive labelled sample content, fixed picker, URL/keyboard switching and reset; no account requests or writes. Two new Chromium tests cover variants and mobile/keyboard behavior. Main workspace remains unchanged pending explicit user choice.

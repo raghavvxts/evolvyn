@@ -1,5 +1,7 @@
 # Evolvyn interface
 
+**Selection pending:** user rejected the existing workspace UI, including its overall feel. The blue identity below describes the current implementation, not an approved final direction. Three isolated alternatives now live at /prototypes/directions: Atelier (editorial serif journal), Signal (dense dark monospace operations), Orbit (asymmetric visual canvas and floating dock). Wait for the user’s selection before promoting one; see docs/UI-DIRECTIONS.md. No automatic favorite or palette-only iteration.
+
 User approved UI building and relevant installed specialists, Apple-inspired design, subtle colors, Framer Motion and 21st.dev patterns. Operate mode: an Evolvyn workspace with cool off-white canvas, crisp white surfaces, deep ink typography and restrained progress-blue accents. Helvetica Neue/Arial typography replaces the original system SF styling without external font dependencies. Generous whitespace, thin dividers, precise icon strokes and restrained shadows. Primary reading surface is the briefing; supporting task and module controls remain subordinate. No decorative metrics, glows or continuous animation.
 
 Motion: Framer Motion, 180–240 ms opacity/transform transitions, critically damped active-tab movement; reducedMotion=user plus explicit reduced-motion alternatives. Frequent task/keyboard operations remain immediate. Accessible labels/focus, semantic buttons, native dialog focus management, input font >=16px, 44px touch controls, responsive sidebar/nav and content overflow wrapping.

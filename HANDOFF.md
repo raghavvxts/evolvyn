@@ -2,7 +2,13 @@
 
 Updated: 2026-12-24, Asia/Kolkata (client date verified).
 
-## Current identity correction
+## Current UI exploration
+
+User rejected the current UI and explicitly requested three substantially different directions. Built isolated /prototypes/directions with Atelier, Signal and Orbit (one component per variant), a fixed prototype-skill picker, URL v=1/2/3 persistence, number/arrow shortcuts and R reset. Shared illustrative priorities, task completion, briefing dialog, Focus and eleven-module library work locally; no API/Auth/account requests or writes. Production workspace/backend unchanged. Choice pending; do not promote a variant or interpret picker browsing as final approval. After explicit selection, integrate the winner and remove prototype surface unless user asks to keep it. DESIGN.md records the rejection; docs/UI-DIRECTIONS.md records axes/tradeoffs.
+
+Node 24 npm run check passed 110 tests, two HTTP smoke tests, typecheck/lint/format/build. All five Chromium UI tests passed, including two new direction tests for all three variants, dialogs/task state/module library, zero API requests/page errors, deep-link persistence, keyboard exclusion in inputs and 390px/reduced-motion overflow. 21st review: zero errors; runtime-motion warnings retained per requested Framer Motion. No new dependencies, schema, grants, cloud fixtures or provider activation. Manually rendered and captured all three desktop directions; checked mobile layout and restored normal viewport. Comparison preview is open at /prototypes/directions?v=1; no direction selected for promotion. Formatting and whitespace checks passed; normal source publication follows.
+
+## Prior identity correction
 
 User confirmed Evolvyn as project/website name and rejected the prior product typography/colors. Applied Evolvyn branding across defaults, metadata, module labels, npm/lockfile, environment example, docs and memory-export filenames. Replaced sage/leaf visuals with cool ink/blue tokens, Helvetica Neue/Arial, e monogram and progress copy. Preserve this direction in DESIGN.md; do not restore the old wordmark or palette. Applied migrations, original module IDs and legacy internal fixture/GUC/scheduler/vault identifiers are deliberately unchanged for compatibility. No database/service changes. Rebrand verified with Node 24 full checks: 110 tests, two HTTP smoke tests, three Chromium UI tests, typecheck/lint/format/build; all passed. Rendered preview title and wordmark show Evolvyn with the new palette. 21st review: zero errors, one existing Framer Motion warning retained per user request. No new hosted Auth/provider tests. Publication recorded below.
 
